@@ -973,7 +973,7 @@ function renderAll(){renderKpi();renderQueue();renderOut();renderStock();renderL
   if(!$('#pickMain').innerHTML)renderPick();if(!$('#retMain').innerHTML)renderRet()}
 renderChat();
 /* ---------- Supabase boot ---------- */
-const SBLIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+const SBLIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lss=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 function syncCol(col){let a=[...M[col].values()];if(col==='logs')a=a.sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,600);S[col]=a;
   if(col==='config'){const q=M.config.get('qr'),c=M.config.get('clear');if(q){const v={...q};delete v.id;Object.assign(QC,QD,v);showQC()}if(c){const v={...c};delete v.id;Object.assign(CR,v);showCR()}}schedule()}
