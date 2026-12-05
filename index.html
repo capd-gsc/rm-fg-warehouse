@@ -432,6 +432,7 @@ function findItems(code,{loc,status}={}){
   if(loc){const f=m.filter(i=>norm(i.loc)===norm(loc));if(f.length)m=f}
   return m;
 }
+const same=a=>a.length>1&&new Set(a.map(i=>[i.cat,norm(i.name),norm(i.lot),norm(i.ishida),+i.kg,+(i.outKg??0),i.date,norm(i.color),norm(i.loc||i.lastLoc)].join('|'))).size===1;
 const itemLine=i=>`${esc(i.name)}${i.color?' · '+esc(i.color):''}${i.ishida?' · Ishida '+esc(i.ishida):''}${i.lot?' · Lot '+esc(i.lot):''} · ${kgf(i.kg)} kg · เข้า ${dmy(i.date)}`;
 
 /* ---------- scanning: keyboard-wedge scanner or photo ---------- */
@@ -500,6 +501,7 @@ function renderPick(){
     m=m.filter(i=>norm(i.name)===norm(j.name));if(!m.length)return bad(`ถุงนี้ไม่ใช่ ${j.name} อย่าหยิบผิดตัว`);
     if(j.lot){m=m.filter(i=>norm(i.lot)===norm(j.lot));if(!m.length)return bad(`Lot ไม่ตรง ต้องเป็น Lot ${j.lot}`)}
     const atRack=m.filter(i=>norm(i.loc)===P.rack);if(!atRack.length)return bad(`ถุงนี้ไม่ได้อยู่ใน Rack ${P.rack} ตามระบบ`);
+    if(atRack.length>1&&same(atRack)){P.item=atRack.sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];P.choices=null;P.m2=null;renderPick();$('#pOk')?.focus();return}
     if(atRack.length>1){P.choices=atRack.sort((a,b)=>String(a.date).localeCompare(String(b.date)));P.msg=null;renderPick();return}
     P.item=atRack[0];P.choices=null;P.m2=null;renderPick();$('#pOk')?.focus();
   };
@@ -541,7 +543,7 @@ function renderOut(){
   $('#outList').innerHTML=o.length?o.map(i=>`<button class="job" data-ret="${esc(i.id)}"><span class="nm">${esc(i.name)}${i.lot?` <span class="mut">Lot ${esc(i.lot)}</span>`:''}</span><span class="kg">${kgf(i.outKg??i.kg)} kg</span><span class="row"><span class="tag">${esc(i.lastLoc||'?')}</span><span class="mut">${esc(i.outBy||'')} ${i.outT?hm(i.outT):''} ${esc(i.outFor||'')}</span></span></button>`).join(''):`<div class="empty">ไม่มีถุงที่เบิกค้าง</div>`;
 }
 $('#outList').addEventListener('click',e=>{const b=e.target.closest('[data-ret]');if(!b)return;Object.assign(R,RCLR,{item:S.items.find(i=>i.id===b.dataset.ret)});renderRet();setTimeout(()=>$('#rKg')?.focus(),50)});
-const RCLR={item:null,nw:null,remain:'',rack:null,msg:null,choices:null,m1:null,newName:''};
+const RCLR={item:null,nw:null,remain:'',rack:null,msg:null,choices:null,m1:null,newName:'',n:'1'};
 function qLine(q){return [q.kind==='FG'?'FG':'RM',q.name&&esc(q.name),q.ishida&&'Ishida '+esc(q.ishida),q.lot&&'Lot '+esc(q.lot),q.color&&esc(q.color),q.doc&&esc(q.doc),q.owner&&esc(q.owner)].filter(Boolean).join(' · ')}
 function renderRet(){
   const nw=R.nw;const it=R.item&&S.items.find(i=>i.id===R.item.id)||R.item;const s1=!!(it||nw);const before=it?+(it.outKg??it.kg):0;const rem=R.remain===''?null:+R.remain;const s2=rem!==null&&(nw?rem>0:rem>=0);const s3=!!R.rack;
@@ -550,22 +552,23 @@ function renderRet(){
   const ready=nw?(s2&&s3&&!!nm):(s1&&s2&&(s3||rem===0));
   $('#retMain').innerHTML=`<div class="ticket">
    <div class="thead"><div><div class="mut">${nw?'รับถุงใหม่เข้าคลัง':it?'คืนของเข้า Rack':'รับเข้า / คืน'}</div><div class="big">${s1?esc(nm||'Ishida '+nw.ishida):'สแกนสติกเกอร์ที่ถุง'}</div>${it?`<div class="row" style="margin-top:6px"><span class="mut">เดิมอยู่</span><span class="tag">${esc(it.lastLoc||it.loc||'?')}</span>${it.lot?`<span class="mut">Lot ${esc(it.lot)}</span>`:''}</div>`:nw?`<div class="mut" style="margin-top:6px">${qLine(nw)}</div>`:''}</div><div class="w">${s1&&(rem!==null||it)?kgf(rem!==null?rem:before)+' kg':''}</div></div>
-   <div class="step ${s1?'done':''}"><span class="n">${s1?'✓':'1'}</span><div><h3>สแกน QR ที่ถุง</h3>${it?`<div class="msg ok">${itemLine(it)}${it.status!=='เบิกออก'?' (ถุงนี้ไม่ได้อยู่ในสถานะเบิกออก)':''}</div>`:nw?`<div class="msg ok">ถุงใหม่ ยังไม่มีในระบบ: ${qLine(nw)}</div>${nw.dup?`<div class="msg bad">${esc(nw.dup)}</div>`:''}${nw.name?'':`<label for="rName" style="margin-top:8px">Ishida ${esc(nw.ishida||'')} ยังไม่มีชื่อ RM ในระบบ ใส่ชื่อ</label><input id="rName" value="${esc(R.newName)}" list="names">`}`:scanBox('sRet','ยิง QR ที่ถุง')+(R.m1?`<div class="msg bad">${esc(R.m1)}</div>${R.m1code?`<button class="btn blu sm" id="rNew" data-code="${esc(R.m1code)}" style="margin-top:8px">ลงทะเบียนเองเป็นถุงใหม่</button>`:''}`:'')}${R.choices?`<div class="pick"><span class="mut">พบหลายถุง เลือกถุงที่ถืออยู่</span>${R.choices.map(i=>`<button class="btn sec" data-rc="${esc(i.id)}">${itemLine(i)} · ${esc(i.status)}</button>`).join('')}</div>`:''}</div></div>
-   <div class="step ${s2?'done':s1?'':'wait'}"><span class="n">${s2?'✓':'2'}</span><div><h3>${nw?'น้ำหนักถุง (kg)':'ชั่งแล้วเหลือกี่ kg'}</h3>${s1?`<div class="sr"><input id="rKg" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(R.remain)}" placeholder="${nw?'น้ำหนักถุง':'น้ำหนักที่เหลือ'}" style="font:600 20px 'IBM Plex Mono',monospace">${nw?'':'<button class="btn sec sm" id="rZero" type="button">ใช้หมด</button>'}</div><p class="mut" id="rUsed" style="margin:6px 0 0">${(nw||it)?.cat==='FG'&&rem>0?`แบ่งใส่ถุงซิป ${Math.ceil(rem/(+CR.bag||5))} ถุง (ถุงละ ${kgf(CR.bag)} kg) · `:''}${nw?(nw.kg?`น้ำหนักบนสติกเกอร์ ${kgf(nw.kg)} kg แก้ได้ถ้าชั่งจริงไม่ตรง`:'ชั่งแล้วใส่น้ำหนัก'):s2?`ใช้ไป ${kgf(before-rem)} kg จาก ${kgf(before)} kg`:`เบิกออกไป ${kgf(before)} kg`}</p>`:''}</div></div>
+   <div class="step ${s1?'done':''}"><span class="n">${s1?'✓':'1'}</span><div><h3>สแกน QR ที่ถุง</h3>${it?`<div class="msg ok">${itemLine(it)}${it.status!=='เบิกออก'?' (ถุงนี้ไม่ได้อยู่ในสถานะเบิกออก)':''}</div>`:nw?`<div class="msg ok">ถุงใหม่ ยังไม่มีในระบบ: ${qLine(nw)}</div>${nw.dup?`<div class="msg">${esc(nw.dup)}</div>`:''}${nw.name?'':`<label for="rName" style="margin-top:8px">Ishida ${esc(nw.ishida||'')} ยังไม่มีชื่อ RM ในระบบ ใส่ชื่อ</label><input id="rName" value="${esc(R.newName)}" list="names">`}`:scanBox('sRet','ยิง QR ที่ถุง')+(R.m1?`<div class="msg bad">${esc(R.m1)}</div>${R.m1code?`<button class="btn blu sm" id="rNew" data-code="${esc(R.m1code)}" style="margin-top:8px">ลงทะเบียนเองเป็นถุงใหม่</button>`:''}`:'')}${R.choices?`<div class="pick"><span class="mut">พบหลายถุง เลือกถุงที่ถืออยู่</span>${R.choices.map(i=>`<button class="btn sec" data-rc="${esc(i.id)}">${itemLine(i)} · ${esc(i.status)}</button>`).join('')}</div>`:''}</div></div>
+   <div class="step ${s2?'done':s1?'':'wait'}"><span class="n">${s2?'✓':'2'}</span><div><h3>${nw?'น้ำหนักถุง (kg)':'ชั่งแล้วเหลือกี่ kg'}</h3>${s1?`<div class="sr"><input id="rKg" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(R.remain)}" placeholder="${nw?'น้ำหนักถุง':'น้ำหนักที่เหลือ'}" style="font:600 20px 'IBM Plex Mono',monospace">${nw?'':'<button class="btn sec sm" id="rZero" type="button">ใช้หมด</button>'}</div>${nw?`<div class="row" style="margin-top:8px;align-items:center"><label for="rN" style="margin:0">จำนวนถุง</label><input id="rN" type="number" min="1" max="50" inputmode="numeric" value="${esc(R.n)}" style="width:90px"><span class="mut">ถุง (น้ำหนักเท่ากันทุกถุง)${+R.n>1&&rem>0?` รวม ${kgf(rem*R.n)} kg`:''}</span></div>`:''}<p class="mut" id="rUsed" style="margin:6px 0 0">${(nw||it)?.cat==='FG'&&rem>0?`แบ่งใส่ถุงซิป ${Math.ceil(rem/(+CR.bag||5))} ถุง (ถุงละ ${kgf(CR.bag)} kg) · `:''}${nw?(nw.kg?`น้ำหนักบนสติกเกอร์ ${kgf(nw.kg)} kg แก้ได้ถ้าชั่งจริงไม่ตรง`:'ชั่งแล้วใส่น้ำหนัก'):s2?`ใช้ไป ${kgf(before-rem)} kg จาก ${kgf(before)} kg`:`เบิกออกไป ${kgf(before)} kg`}</p>`:''}</div></div>
    <div class="step ${s3?'done':s2&&rem>0?'':'wait'}"><span class="n">${s3?'✓':'3'}</span><div><h3>สแกน QR ที่ Rack ที่วาง</h3>${s3?`<div class="msg ok">วางที่ ${esc(R.rack)}</div>`:s2&&rem>0?scanBox('sRetRack','ยิง QR ที่ Rack')+(it?.lastLoc?`<p class="mut" style="margin:6px 0 0">ที่เดิม ${esc(it.lastLoc)}</p>`:nw?.loc?`<p class="mut" style="margin:6px 0 0">สติกเกอร์ระบุ ${esc(nw.loc)}</p>`:''):s2&&rem===0?'<p class="mut" style="margin:0">ใช้หมดแล้ว ไม่ต้องวางคืน</p>':''}${m}
-    <div class="row" style="margin-top:10px"><button class="btn" id="rOk" ${ready?'':'disabled'}>${nw?'บันทึกรับเข้าคลัง':rem===0?'บันทึกว่าใช้หมด':'บันทึกคืนเข้าคลัง'}</button><button class="btn sec sm" id="rReset">เริ่มใหม่</button></div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="rOk" ${ready?'':'disabled'}>${nw?'บันทึกรับเข้าคลัง'+(+R.n>1?` ${R.n} ถุง`:''):rem===0?'บันทึกว่าใช้หมด':'บันทึกคืนเข้าคลัง'}</button><button class="btn sec sm" id="rReset">เริ่มใหม่</button></div></div></div>
   </div>`;
   H.sRet=v=>{
     const all=findItems(v);const out=all.filter(i=>i.status==='เบิกออก');const q=parseQR(v);
     Object.assign(R,{choices:null,msg:null,m1:null,m1code:null});
     if(out.length===1){R.item=out[0];renderRet();$('#rKg')?.focus();return}
+    if(out.length>1&&same(out)){R.item=out[0];renderRet();$('#rKg')?.focus();return}
     if(out.length>1){R.choices=out;renderRet();return}
     if(q){const inS=all.filter(i=>i.status==='ในคลัง');
-      if(q.kind==='FG'&&inS.length){R.m1=`FG Lot ${q.lot} อยู่ในคลังแล้วที่ ${inS.map(i=>i.loc).join(', ')} ถ้าเป็นถุงซ้ำให้ตรวจสติกเกอร์`;renderRet();$('#sRet')?.focus();return}
-      R.nw={...q,dup:inS.length?`Lot ${q.lot||'-'} นี้มีในคลังอีก ${inS.length} ถุง (${inS.map(i=>i.loc).join(', ')})`:''};R.remain=q.kg?String(q.kg):'';R.newName='';renderRet();setTimeout(()=>(q.name?$('#rKg'):$('#rName'))?.focus(),30);return}
+      R.nw={...q,dup:inS.length?`Lot ${q.lot||'-'} นี้มีในคลังแล้ว ${inS.length} ถุง (${[...new Set(inS.map(i=>i.loc))].join(', ')}) ถ้าเป็นถุงเพิ่มของ Lot เดียวกัน บันทึกต่อได้เลย`:''};R.remain=q.kg?String(q.kg):'';R.newName='';renderRet();setTimeout(()=>(q.name?$('#rKg'):$('#rName'))?.focus(),30);return}
     R.m1=all.length?`ถุงนี้อยู่ในคลังแล้วที่ ${all.map(i=>i.loc||i.lastLoc).join(', ')} ไม่ได้เบิกออก`:`อ่านรหัส ${v} ไม่ออก ไม่ใช่รูปแบบสติกเกอร์ FG/RM และไม่พบในระบบ`;R.m1code=all.length?null:v;renderRet();$('#sRet')?.focus()};
-  H.sRetRack=v=>{const r=norm(v);const known=S.items.some(i=>norm(i.loc)===r||norm(i.lastLoc)===r);R.rack=r;const cat=(R.nw||R.item||{}).cat,fl=fgLocs(),cap=fl.cap(r),cur=(rackLoad()[r]?.kg||0)+(+R.remain||0);R.msg=cat==='FG'&&cap&&fl.has(r,true)&&cur>cap+0.001?['bad',`Rack ${r} จะมี ${kgf(cur)} kg เกินความจุ ${kgf(cap)} kg หา Rack อื่นหรือเคลียร์ก่อน`]:R.nw?.loc&&R.nw.loc!==r?['bad',`สติกเกอร์ระบุ ${R.nw.loc} แต่สแกนได้ ${r} ตรวจว่าวางถูกช่อง`]:known?null:['bad',`${r} ยังไม่เคยมีในระบบ ตรวจว่าสแกน QR ของ Rack ถูกต้อง`];renderRet();$('#rOk')?.focus()};
+  H.sRetRack=v=>{const r=norm(v);const known=S.items.some(i=>norm(i.loc)===r||norm(i.lastLoc)===r);R.rack=r;const cat=R.nw?R.nw.kind:R.item?.cat,fl=fgLocs(),cap=fl.cap(r),cur=(rackLoad()[r]?.kg||0)+(+R.remain||0)*(R.nw?(+R.n||1):1);R.msg=cat==='FG'&&cap&&fl.has(r,true)&&cur>cap+0.001?['bad',`Rack ${r} จะมี ${kgf(cur)} kg เกินความจุ ${kgf(cap)} kg หา Rack อื่นหรือเคลียร์ก่อน`]:R.nw?.loc&&R.nw.loc!==r?['bad',`สติกเกอร์ระบุ ${R.nw.loc} แต่สแกนได้ ${r} ตรวจว่าวางถูกช่อง`]:known?null:['bad',`${r} ยังไม่เคยมีในระบบ ตรวจว่าสแกน QR ของ Rack ถูกต้อง`];renderRet();$('#rOk')?.focus()};
   const n=$('#rName');if(n)n.addEventListener('change',()=>{R.newName=n.value.trim();setTimeout(()=>{renderRet();$('#rKg')?.focus()})});
+  const rn=$('#rN');if(rn)rn.addEventListener('change',()=>{R.n=String(Math.max(1,Math.min(50,Math.floor(+rn.value)||1)));setTimeout(()=>renderRet())});
   const k=$('#rKg');if(k){k.addEventListener('input',()=>{R.remain=k.value;if(nw)return;const r=+k.value;$('#rUsed').textContent=k.value===''?'':r>before?`มากกว่าที่เบิกไป ${kgf(r-before)} kg ตรวจน้ำหนักอีกครั้ง`:`ใช้ไป ${kgf(before-r)} kg จาก ${kgf(before)} kg`});k.addEventListener('keydown',e=>{if(e.key==='Enter'&&k.value!==''){e.preventDefault();k.blur()}});k.addEventListener('change',()=>{const r=+k.value;if(!nw&&k.value!==''&&(r<0||r>before+0.05)){R.remain='';R.msg=['bad',`น้ำหนักที่เหลือ ${kgf(r)} kg มากกว่าที่เบิกออก ${kgf(before)} kg ชั่งใหม่หรือแก้ในแท็บคลัง`];setTimeout(()=>{renderRet();$('#rKg')?.focus()});return}R.remain=k.value;R.msg=null;setTimeout(()=>{renderRet();$('#sRetRack')?.focus()})})}
 }
 $('#retMain').addEventListener('click',async e=>{
@@ -580,8 +583,9 @@ $('#retMain').addEventListener('click',async e=>{
   try{
     if(R.nw){const q=R.nw,name=q.name||R.newName;
       const v={cat:q.kind,name,lot:q.lot||'',ishida:q.ishida||'',doc:q.doc||'',color:q.color||'',loc:R.rack,kg,type:q.type||'',owner:q.owner||'',remark:q.remark||'',sendTo:q.sendTo||'',date:today(),status:'ในคลัง',qr:'',lastLoc:'',inBy:me(),inT:Date.now()};
-      const id2=uid();await put('items',id2,v);await log({act:'รับเข้า',itemId:id2,name,lot:v.lot,loc:R.rack,kgBefore:0,kgMove:kg,kgAfter:kg,note:[q.doc,q.color].filter(Boolean).join(' ')});
-      toast(`รับ ${name} ${kgf(kg)} kg เข้า ${R.rack} แล้ว`);
+      const n=Math.max(1,Math.min(50,+R.n||1));
+      for(let c=0;c<n;c++){const id2=uid();await put('items',id2,{...v});await log({act:'รับเข้า',itemId:id2,name,lot:v.lot,loc:R.rack,kgBefore:0,kgMove:kg,kgAfter:kg,note:[q.doc,q.color,n>1?`ถุง ${c+1}/${n}`:''].filter(Boolean).join(' ')})}
+      toast(n>1?`รับ ${name} ${n} ถุง × ${kgf(kg)} kg เข้า ${R.rack} แล้ว`:`รับ ${name} ${kgf(kg)} kg เข้า ${R.rack} แล้ว`);
     }else{
       const it=S.items.find(i=>i.id===R.item.id);if(!it)return;const before=+(it.outKg??it.kg);
       const nx={...strip(it),kg,status:kg>0?'ในคลัง':'หมด',loc:kg>0?R.rack:'',lastLoc:kg>0?'':(it.lastLoc||it.loc||''),date:kg>0?today():it.date,retBy:me(),retT:Date.now()};delete nx.outKg;delete nx.outFor;
