@@ -2,6 +2,8 @@
 -- วิธีใช้: Supabase Dashboard → SQL Editor → New query → วางทั้งไฟล์ → Run (รันซ้ำได้ ไม่ลบข้อมูลเดิม)
 -- ทุกตารางขึ้นต้นด้วย wh_ เพื่อไม่ชนกับตารางอื่นในโปรเจกต์ (เช่น ระบบซ่อมบำรุง)
 
+grant usage on schema public to authenticated;
+
 do $$
 declare t text;
 begin
@@ -12,6 +14,9 @@ begin
       created_at timestamptz not null default now(),
       updated_at timestamptz not null default now())', t);
     execute format('create index if not exists %I on public.%I (created_at desc)', t||'_created_idx', t);
+    -- ให้สิทธิ์เฉพาะผู้ที่ล็อกอิน (จำเป็นเมื่อไม่ได้ติ๊ก "Grant API access to new tables automatically") ไม่ให้ anon
+    execute format('revoke all on public.%I from anon', t);
+    execute format('grant select, insert, update, delete on public.%I to authenticated', t);
     -- เปิด Row Level Security: เฉพาะผู้ที่ล็อกอินแล้วเท่านั้นที่อ่าน/เขียนได้
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists wh_authenticated_all on public.%I', t);
@@ -49,3 +54,5 @@ select id,
   data->>'list' as fg_list, data->>'date' as date_in, data->>'status' as status,
   data->>'remark' as remark, created_at, updated_at
 from public.wh_items;
+revoke all on public.wh_items_view from anon;
+grant select on public.wh_items_view to authenticated;
