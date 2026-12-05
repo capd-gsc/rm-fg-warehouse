@@ -993,7 +993,9 @@ async function startData(session){
   ch.subscribe(st=>{$('#mode').textContent=st==='SUBSCRIBED'?'ออนไลน์ ซิงก์ทุกเครื่อง':st==='CHANNEL_ERROR'||st==='TIMED_OUT'?'ซิงก์สดขาด (ข้อมูลอาจไม่อัปเดต)':'กำลังเชื่อมต่อ…'});
 }
 async function boot(){
-  const url=window.WH_CONFIG?.supabaseUrl||lsg('whSbUrl'),key=window.WH_CONFIG?.supabaseKey||lsg('whSbKey');
+  let url=String(window.WH_CONFIG?.supabaseUrl||lsg('whSbUrl')).trim(),key=String(window.WH_CONFIG?.supabaseKey||lsg('whSbKey')).trim();
+  if(!/^https?:/i.test(url)&&/^https?:/i.test(key))[url,key]=[key,url];
+  url=url.replace(/\/(rest|auth)\/v1\/?.*$/i,'').replace(/\/+$/,'');
   if(lsg('whDemoMode')==='1'&&!url){gate(null);loadLocal();$('#mode').textContent='โหมดทดลองในเครื่องนี้';renderAll();return}
   if(!url||!key){gate('gSetup');return}
   if(/^sb_secret_/.test(key)||(()=>{try{return JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch(e){return false}})()){gate('gSetup');$('#gErr1').innerHTML='<div class="msg bad">นี่คือ service_role / secret key ห้ามใช้ในหน้าเว็บ ให้ใช้ anon / publishable key แทน และควรเปลี่ยน (rotate) key นั้นใน Supabase</div>';return}
