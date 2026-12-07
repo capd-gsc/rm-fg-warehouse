@@ -15,16 +15,16 @@
    COLOUR safety yellow band, black ink, steel blue for racks, green ok, red stop
    TYPE IBM Plex Sans Thai + IBM Plex Mono for codes and weights
    LAYOUT laptop: queue left, active ticket right; phone: ticket first, one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#dfe2e7,#2a2f38);--pan:light-dark(#f4f5f7,#1a1d23);--yel:#ffc400;--yelD:light-dark(#ffc400,#e5b000);--blu:light-dark(#1d5fd1,#6c9cff);--ok:light-dark(#11804a,#4fd08a);--okb:light-dark(#e3f6ea,#123322);--bad:light-dark(#c62828,#ff7a73);--badb:light-dark(#fdecec,#3a1717)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--page:#f3f5f8;--bg:#ffffff;--ink:#1b2430;--mut:#5b6575;--line:#dde2e9;--pan:#f7f8fa;--blu:#1f5fbf;--blub:#e8f0fc;--ok:#167a3e;--okb:#e6f4eb;--bad:#c0352b;--badb:#fdeceb;--warn:#8a5300;--warnb:#fff2d6;--warnc:#e19a00;--head:#1e293b;--tagb:#eef2f8;--tagl:#c5cfdd;--acc:#f5b800}
+:root[data-theme=dark]{color-scheme:dark;--page:#111418;--bg:#1a1e25;--ink:#e7eaef;--mut:#9ba5b3;--line:#2f3641;--pan:#20252d;--blu:#7aa7ff;--blub:#1d2a44;--ok:#56c27f;--okb:#15301f;--bad:#ff7d73;--badb:#3b1b19;--warn:#f3b64c;--warnb:#3a2d12;--warnc:#f3b64c;--head:#0c0f13;--tagb:#262d38;--tagl:#3a4352}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-.gate{position:fixed;inset:0;z-index:20;background:var(--yelD);display:grid;place-items:center;padding:16px;overflow:auto}
-.gate form{background:var(--bg);color:var(--ink);border:2px solid #14171c;border-radius:16px;padding:22px;width:min(440px,100%);display:grid;gap:12px}
+.gate{position:fixed;inset:0;z-index:20;background:var(--page);display:grid;place-items:center;padding:16px;overflow:auto}
+.gate form{background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 30px rgba(15,23,42,.08);border-radius:16px;padding:22px;width:min(440px,100%);display:grid;gap:12px}
 .gate h2{font-size:26px;margin:0}
 #camDlg video{width:100%;max-height:70vh;border-radius:10px;background:#000;display:block}
-.camBox{position:relative}.camBox::after{content:'';position:absolute;inset:18% 22%;border:3px solid var(--yel);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
-input[type=checkbox]{width:22px;height:22px;min-height:22px;padding:0;accent-color:#14171c;flex:none}
+.camBox{position:relative}.camBox::after{content:'';position:absolute;inset:18% 22%;border:3px solid var(--acc);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+input[type=checkbox]{width:22px;height:22px;min-height:22px;padding:0;accent-color:var(--blu);flex:none}
 .ck{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;margin:0}
 .rack.over{border-color:var(--bad);background:var(--badb)}.rack.over .bar i{background:var(--bad)}
 .big2{font:600 clamp(30px,4vw,44px)/1.05 "IBM Plex Mono",monospace}
@@ -33,47 +33,47 @@ input[type=checkbox]{width:22px;height:22px;min-height:22px;padding:0;accent-col
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chips button{min-height:40px}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--page);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-header{background:var(--yelD);color:#14171c;padding:14px max(4vw,16px) 0}
+header{background:var(--bg);color:var(--ink);padding:14px max(4vw,16px) 0;border-bottom:1px solid var(--line)}
 .top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+h1{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,28px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
 .who{display:flex;gap:8px;align-items:center;font-size:14px}
-.who input{width:150px;background:#fff;color:#14171c;border:2px solid #14171c}
-.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:#14171c;color:var(--yel);white-space:nowrap}
-.kpi{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;font-size:14px}
+.who input{width:150px}
+.chip{font:13px "IBM Plex Sans Thai",sans-serif;padding:4px 10px;border-radius:99px;background:var(--pan);color:var(--mut);border:1px solid var(--line);white-space:nowrap}button.chip{cursor:pointer;min-height:32px}
+.kpi{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;font-size:14px;color:var(--mut)}.kpi b{color:var(--ink)}
 .kpi b{font:600 20px "IBM Plex Mono",monospace;margin-inline-end:4px}
 nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
-nav button{flex:none;border:0;background:transparent;color:#14171c;font:500 16px inherit;font-family:inherit;padding:10px 16px;border-radius:10px 10px 0 0;min-height:44px;cursor:pointer}
-nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700}
+nav button{flex:none;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--mut);font:500 16px inherit;font-family:inherit;padding:10px 14px;min-height:46px;cursor:pointer}nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--blu);border-bottom-color:var(--blu);font-weight:700}
 main{padding:20px max(4vw,16px) 48px;max-width:1320px;margin:0 auto}
 .view{display:none}.view.on{display:block}
 .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
 h2{font-size:20px;margin:0 0 10px;line-height:1.2}
 h3{font-size:16px;margin:0 0 6px}
-.pan{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pan{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
 .mut{color:var(--mut);font-size:14px}
 input,select,textarea{font:16px "IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
 label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.btn{font:700 16px "IBM Plex Sans Thai",sans-serif;border:0;border-radius:10px;min-height:48px;padding:10px 18px;cursor:pointer;background:#14171c;color:var(--yel)}
-.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn{font:700 16px "IBM Plex Sans Thai",sans-serif;border:0;border-radius:10px;min-height:48px;padding:10px 18px;cursor:pointer;background:var(--blu);color:#fff}:root[data-theme=dark] .btn:not(.sec){color:#0c1220}
+.btn.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
 .btn.blu{background:var(--blu);color:#fff}
 .btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tag{display:inline-flex;align-items:center;font:600 13px "IBM Plex Mono",monospace;background:var(--yel);color:#14171c;border:2px solid #14171c;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;font:600 13px "IBM Plex Mono",monospace;background:var(--tagb);color:var(--ink);border:1px solid var(--tagl);border-radius:6px;padding:1px 8px;white-space:nowrap}
 .st{font-size:13px;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
 .st.in{background:var(--okb);color:var(--ok);border-color:transparent}.st.out{background:color-mix(in srgb,var(--blu) 15%,transparent);color:var(--blu);border-color:transparent}.st.zero{color:var(--mut)}
 .job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;margin-bottom:8px;width:100%;text-align:start;color:var(--ink);font:inherit}
-.job:hover{border-color:var(--ink)}.job.sel{border-color:var(--ink);box-shadow:inset 6px 0 0 var(--yel)}
+.job:hover{border-color:var(--ink)}.job.sel{border-color:var(--ink);box-shadow:inset 5px 0 0 var(--blu)}
 .job .nm{font-weight:700;font-size:18px}
 .job .kg{font:600 22px "IBM Plex Mono",monospace;grid-row:span 2;align-self:center;white-space:nowrap}
-.ticket{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--bg)}
-.thead{background:#14171c;color:#fff;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.ticket{border:1px solid var(--line);box-shadow:0 2px 10px rgba(15,23,42,.05);border-radius:16px;overflow:hidden;background:var(--bg)}
+.thead{background:var(--head);color:#fff;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
 .thead .big{font-size:clamp(24px,3.2vw,32px);font-weight:700;line-height:1.1}
-.thead .w{font:600 clamp(28px,4vw,40px) "IBM Plex Mono",monospace;color:var(--yel);white-space:nowrap}
+.thead .w{font:600 clamp(28px,4vw,40px) "IBM Plex Mono",monospace;color:#ffd166;white-space:nowrap}
 .thead .mut{color:#b8bfcc}
 .step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px;border-top:1px solid var(--line)}
 .step .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid var(--ink)}
@@ -88,43 +88,72 @@ label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
 .pick button{text-align:start}
 .empty{padding:28px 16px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:14px}
 .racks{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-bottom:18px}
-.rack{border:2px solid var(--blu);border-radius:10px;padding:8px 10px 10px;background:var(--bg);cursor:pointer;text-align:start;color:var(--ink);font:inherit;min-height:44px}
+.rack{border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;background:var(--bg);cursor:pointer;text-align:start;color:var(--ink);font:inherit;min-height:44px}
 .rack:hover,.rack.sel{background:color-mix(in srgb,var(--blu) 10%,var(--bg))}
 .rack .rl{display:block;margin-bottom:6px}
 .rack .rk{font:600 18px "IBM Plex Mono",monospace}
 .bar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blu)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:start;font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink);padding:8px 8px;white-space:nowrap}
+th{text-align:start;font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--line);padding:8px 8px;white-space:nowrap}
 td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
 td.num,th.num{text-align:end;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;margin-bottom:12px}
-dialog{border:2px solid var(--ink);border-radius:16px;padding:0;width:min(640px,94vw);background:var(--bg);color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(640px,94vw);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(10,12,16,.55)}
 dialog form{padding:18px;display:grid;gap:12px}
 details{margin-top:18px}
 summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
 .chat{display:grid;gap:10px;max-height:56vh;overflow-y:auto;padding:4px 2px 10px}
 .bub{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.55}
-.bub.u{background:#14171c;color:#fff;justify-self:end}
+.bub.u{background:var(--head);color:#fff;justify-self:end}
 .bub.a{background:var(--pan);border:1px solid var(--line)}
 .sug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14171c;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:9;max-width:92vw;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--head);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:9;max-width:92vw;transition:opacity .2s}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+body[data-v=dash] #kpi{display:none}
+.brand{width:14px;height:22px;border-radius:3px;background:var(--acc);box-shadow:8px 0 0 var(--head);margin-inline-end:10px;flex:none}
+.dsearch{display:flex;gap:8px}.dsearch input{font-size:18px;min-height:52px;border-width:2px}
+.dfil{margin:10px 0 16px;gap:10px}.dfil select{width:auto;min-width:150px;max-width:260px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.seg button{border:0;background:transparent;color:var(--mut);font:500 15px "IBM Plex Sans Thai",sans-serif;padding:0 16px;min-height:42px;cursor:pointer}.seg button+button{border-inline-start:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--blub);color:var(--blu);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:start;color:var(--ink);font:inherit}
+button.tile{cursor:pointer}button.tile:hover{border-color:var(--mut)}button.tile[aria-pressed=true]{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.tile .l{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}.tile .v{font:600 26px/1.15 "IBM Plex Mono",monospace;margin:4px 0 2px}.tile .s{font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}.dot.ok{background:var(--blu)}.dot.warn{background:var(--warnc)}.dot.over{background:var(--bad)}.dot.none{background:var(--line);border:1px solid var(--mut)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:18px;align-items:start}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}.legend span{display:inline-flex;align-items:center;gap:6px}
+#dMap{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-start}.zone{flex:1 1 calc(var(--n,1)*120px + (var(--n,1) - 1)*8px);max-width:100%;min-width:120px}.zone h3{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}.zone h3{flex-wrap:wrap;align-items:baseline}.zone h3 .mut{font-weight:400;font-size:12px;white-space:nowrap}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.rk2{position:relative;display:grid;gap:2px;text-align:start;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-inline-start:4px solid var(--line);border-radius:8px;padding:7px 9px 8px;cursor:pointer;font:inherit;min-height:44px}
+.rk2:hover{border-color:var(--mut)}.rk2.sel{outline:3px solid var(--blu);outline-offset:1px}
+.rk2.ok{border-inline-start-color:var(--blu)}.rk2.warn{border-inline-start-color:var(--warnc);background:var(--warnb)}.rk2.over{border-inline-start-color:var(--bad);background:var(--badb)}
+.rk2 .nm{font:600 13px "IBM Plex Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk2 .kg{font:600 17px "IBM Plex Mono",monospace}.rk2 .kg small{font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--mut)}
+.rk2 .sub{font-size:12px;color:var(--mut)}.rk2 .stt{font-size:12px;font-weight:600}.rk2.warn .stt{color:var(--warn)}.rk2.over .stt{color:var(--bad)}
+.rk2 .bar{height:5px;margin-top:3px}.rk2.ok .bar i{background:var(--blu)}.rk2.warn .bar i{background:var(--warnc)}.rk2.over .bar i{background:var(--bad)}
+.rk2 .hitn{position:absolute;top:-7px;inset-inline-end:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--blu);color:#fff;font:700 12px/22px "IBM Plex Mono",monospace;text-align:center;padding:0 5px}
+:root[data-theme=dark] .rk2 .hitn{color:#0c1220}
+.dside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.dside h2{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;color:var(--ink);font:inherit;cursor:pointer}
+.drow:hover{background:var(--pan)}.drow .tag{max-width:120px;overflow:hidden;text-overflow:ellipsis;justify-content:flex-start}.drow .k{font:600 15px "IBM Plex Mono",monospace;white-space:nowrap}.drow .d{font-size:13px;color:var(--mut)}
+@media(max-width:960px){.dgrid{grid-template-columns:minmax(0,1fr)}.dside{position:static;max-height:none}.dgrid.has .dside{order:-1}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.has #pickSide{order:2}.has #pickMain{order:1}}
 @media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters>:first-child{grid-column:1/-1}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:end}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:start;font-family:"IBM Plex Sans Thai",sans-serif}.stack td:empty{display:none}.who input{width:120px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body data-v="dash">
 <header>
   <div class="top">
-    <h1>คลัง RM / FG เบิก-คืน</h1>
-    <div class="who"><label for="who" style="margin:0">ผู้ทำรายการ</label><input id="who" placeholder="ชื่อผู้ช่วย"><span class="chip" id="mode">กำลังเชื่อมต่อ…</span><button type="button" class="chip" id="logout" hidden style="border:0;cursor:pointer">ออกจากระบบ</button></div>
+    <h1><span class="brand" aria-hidden="true"></span>คลัง RM / FG เบิก-คืน</h1>
+    <div class="who"><label for="who" style="margin:0">ผู้ทำรายการ</label><input id="who" placeholder="ชื่อผู้ช่วย"><button type="button" class="chip" id="themeT" title="สลับธีมสว่าง / มืด">ธีมมืด</button><span class="chip" id="mode">กำลังเชื่อมต่อ…</span><button type="button" class="chip" id="logout" hidden style="border:0;cursor:pointer">ออกจากระบบ</button></div>
   </div>
   <div class="kpi" id="kpi"></div>
   <nav role="tablist">
-    <button role="tab" data-v="pick" aria-selected="true">เบิกออก</button>
+    <button role="tab" data-v="dash" aria-selected="true">ภาพรวม</button>
+    <button role="tab" data-v="pick" aria-selected="false">เบิกออก</button>
     <button role="tab" data-v="ret" aria-selected="false">รับเข้า / คืน</button>
     <button role="tab" data-v="stock" aria-selected="false">คลัง &amp; Rack</button>
     <button role="tab" data-v="stk" aria-selected="false">สติกเกอร์ QR</button>
@@ -133,7 +162,17 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
   </nav>
 </header>
 <main>
-  <section class="view on" id="v-pick">
+  <section class="view on" id="v-dash">
+    <div class="dsearch"><input id="dQ" type="search" placeholder="ค้นหา RM / FG: ชื่อ, Lot, Ishida, สี, เจ้าของ, Rack หรือยิง QR" autocomplete="off" enterkeyhint="search" aria-label="ค้นหา RM / FG"><button type="button" class="cam" data-for="dQ">สแกนกล้อง</button></div>
+    <div class="row dfil"><div class="seg" id="dCat" role="group" aria-label="ประเภท"><button type="button" data-c="" aria-pressed="true">ทั้งหมด</button><button type="button" data-c="RM" aria-pressed="false">RM</button><button type="button" data-c="FG" aria-pressed="false">FG</button></div><select id="dOwn" aria-label="เจ้าของ"></select><button type="button" class="btn sec sm" id="dClear" hidden>ล้างการค้นหา</button><span class="mut" id="dInfo"></span></div>
+    <div class="tiles" id="dTiles"></div>
+    <div class="dgrid" id="dGrid">
+      <div><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">แผนผัง Rack</h2><div class="legend"><span><i class="dot ok"></i>ปกติ</span><span><i class="dot warn"></i>ใกล้เต็ม ≥80%</span><span><i class="dot over"></i>เกินความจุ</span><span><i class="dot none"></i>ไม่จำกัดความจุ</span></div></div><div id="dMap"></div></div>
+      <aside class="pan dside" id="dSide"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-pick">
     <div class="grid2">
       <div id="pickSide">
         <h2>ใบเบิกรอหยิบ</h2>
@@ -417,7 +456,8 @@ function parseQR(raw){
   const t=s.split(sep).map(x=>x.trim());if(t.length<2)return null;
   const kind=/^[A-Z]{1,4}-[A-Z]{1,4}-\d{4}-\d+$/i.test(t[0])?'FG':ISH.test(t[0])?'RM':sep==='|'?'FG':'RM';
   const o={kind,raw:s},keys=(kind==='FG'?QC.fg:QC.rm).split(/[\s|,]+/).filter(Boolean);let ki=0;
-  for(const v of t){if(v===''||v==='-'){ki++;continue}while(ki<keys.length&&!acc(keys[ki],v))ki++;if(ki<keys.length)o[keys[ki++]]=v}
+  if(t.length>=keys.length)keys.forEach((k,n)=>{const v=t[n];if(v!==''&&v!=='-')o[k]=v}); // full sticker: fixed positions (colors like R-300R contain digits)
+  else for(const v of t){if(v===''||v==='-'){ki++;continue}while(ki<keys.length&&!acc(keys[ki],v))ki++;if(ki<keys.length)o[keys[ki++]]=v}
   if(o.kg!==undefined)o.kg=+String(o.kg).replace(/[^\d.]/g,'')||0;
   if(o.loc)o.loc=norm(o.loc);
   if(kind==='FG')o.name=o.grade||o.name||'';else if(!o.name&&o.ishida)o.name=ishidaName(o.ishida);
@@ -605,6 +645,66 @@ $('#retMain').addEventListener('click',async e=>{
     Object.assign(R,RCLR);renderRet();setTimeout(()=>$('#sRet')?.focus(),30);
   }catch(err){fail(err);e.target.disabled=false}
 });
+
+/* ---------- DASHBOARD ---------- */
+let dSel='',dCat='',dOver=false;
+const zoneOf=l=>l?(String(l).replace(/[\s_-]*\d+[A-Z]?$/i,'').trim()||l):'ไม่ระบุที่';
+function dMatch(){const raw=$('#dQ').value.trim(),q=parseQR(raw),ow=$('#dOwn').value;
+  let base=S.items.filter(i=>i.status==='ในคลัง'||i.status==='เบิกออก');
+  if(dCat)base=base.filter(i=>i.cat===dCat);if(ow)base=base.filter(i=>own(i)===ow);
+  if(raw){if(q&&(q.lot||q.ishida)){const ids=new Set(findItems(raw).map(i=>i.id));base=base.filter(i=>ids.has(i.id))}
+    else{const tk=norm(raw).split(/\s+/).filter(Boolean);base=base.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.owner,i.list,i.loc,i.lastLoc,i.doc,i.type,i.remark].map(norm).join(' ');return tk.every(t=>h.includes(t))})}}
+  return{list:base,active:!!(raw||dCat||ow)}}
+function rackState(k,kg){const fl=fgLocs(),cap=fl.has(k)?fl.cap(k):0;if(!cap)return{st:'none',cap:0};const r=kg/cap;return{st:r>1.0001?'over':r>=.8?'warn':'ok',cap,r}}
+function renderDash(){
+  if(!$('#dMap'))return;
+  const ow=[...new Set(S.items.map(own).filter(Boolean))].sort(natural),co=$('#dOwn').value;
+  $('#dOwn').innerHTML='<option value="">ทุกเจ้าของ</option>'+ow.map(o=>`<option${o===co?' selected':''}>${esc(o)}</option>`).join('');
+  const by=rackLoad(),{list,active}=dMatch(),inS=S.items.filter(i=>i.status==='ในคลัง');
+  const hit={};list.filter(i=>i.status==='ในคลัง').forEach(i=>{const k=i.loc?norm(i.loc):'';hit[k]=(hit[k]||0)+1});
+  const keys=Object.keys(by).sort(natural),stOf={};keys.forEach(k=>stOf[k]=rackState(k,by[k].kg));
+  const over=keys.filter(k=>stOf[k].st==='over'),warn=keys.filter(k=>stOf[k].st==='warn');
+  const rm=inS.filter(i=>i.cat==='RM'),fg=inS.filter(i=>i.cat==='FG'),sum=a=>a.reduce((s,i)=>s+(+i.kg||0),0);
+  const pend=S.jobs.filter(j=>j.state==='รอเบิก').length,out=S.items.filter(i=>i.status==='เบิกออก').length,cj=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length;
+  $('#dTiles').innerHTML=[
+    ['ถุงในคลัง',inS.length.toLocaleString(),`RM ${rm.length.toLocaleString()} · FG ${fg.length.toLocaleString()}`],
+    ['น้ำหนักในคลัง (kg)',kgf(sum(inS)),`RM ${kgf(sum(rm))} · FG ${kgf(sum(fg))}`],
+    ['Rack ที่ใช้งาน',keys.length.toLocaleString(),`${new Set(keys.map(zoneOf)).size} โซน`],
+    ['<i class="dot over"></i>Rack เกินความจุ',over.length,warn.length?`ใกล้เต็มอีก ${warn.length} ช่อง · กดเพื่อดู`:'กดเพื่อดูเฉพาะช่องนี้','over'],
+    ['ใบเบิกรอหยิบ',pend,`ถุงเบิกออกอยู่ ${out}`],
+    ['ใบงานเคลียร์รอ',cj,cj?'ดูที่แท็บเคลียร์คลัง':'ไม่มีงานค้าง']
+  ].map(([l,v,s2,f])=>f?`<button type="button" class="tile" id="dOverT" aria-pressed="${dOver}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s2}</div></button>`:`<div class="tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`).join('');
+  // map
+  let show=keys;if(dOver)show=show.filter(k=>stOf[k].st==='over'||stOf[k].st==='warn');if(active)show=show.filter(k=>hit[k]);
+  const zones={};show.forEach(k=>(zones[zoneOf(k)]=zones[zoneOf(k)]||[]).push(k));
+  const zk=Object.keys(zones).sort(natural);
+  $('#dInfo').textContent=active?`พบ ${list.length.toLocaleString()} ถุง ใน ${show.length} Rack${hit['']?` (ไม่ระบุที่ ${hit['']})`:''}`:'';
+  $('#dClear').hidden=!active&&!dOver;$('#dGrid').classList.toggle('has',active||!!dSel);
+  $('#dMap').innerHTML=zk.length?zk.map(z=>{const ks=zones[z],kg=ks.reduce((s,k)=>s+by[k].kg,0);
+    return `<div class="zone" style="--n:${Math.min(ks.length,6)}"><h3><span>${esc(z)}</span><span class="mut">${ks.length} ช่อง · ${kgf(kg)} kg</span></h3><div class="rgrid">${ks.map(k=>{const r=by[k],st=stOf[k];
+      return `<button type="button" class="rk2 ${st.st}${dSel===k?' sel':''}" data-dr="${esc(k)}" title="${esc(k)}: ${esc([...r.names].join(', '))}"><span class="nm">${esc(k)}</span><span class="kg">${kgf(r.kg)}${st.cap?` <small>/ ${kgf(st.cap)} kg</small>`:' <small>kg</small>'}</span><span class="sub">${r.n} ถุง</span>${st.cap?`<span class="bar"><i style="width:${Math.min(100,Math.round(st.r*100))}%"></i></span>${st.st==='over'?`<span class="stt">เกิน ${kgf(r.kg-st.cap)} kg</span>`:st.st==='warn'?'<span class="stt">ใกล้เต็ม</span>':''}`:''}${active&&hit[k]?`<span class="hitn">${hit[k]}</span>`:''}</button>`}).join('')}</div></div>`}).join('')
+    :`<div class="empty">${active?'ไม่พบ RM / FG ที่ตรงกับการค้นหาในคลัง':dOver?'ไม่มี Rack ที่เกินหรือใกล้เต็ม':'ยังไม่มีของในคลัง นำเข้าข้อมูลที่แท็บ คลัง &amp; Rack'}</div>`;
+  // side panel
+  const row=(i,nt)=>`<button type="button" class="drow" data-di="${esc(i.id)}">${nt?'<span></span>':`<span class="tag">${esc(i.loc||i.lastLoc||'ไม่ระบุ')}</span>`}<span><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''}<br><span class="d">${i.cat}${i.lot?' · Lot '+esc(i.lot):''}${i.ishida?' · Ishida '+esc(i.ishida):''}${own(i)?' · '+esc(own(i)):''}${i.date?' · เข้า '+dmy(i.date):''}${i.status!=='ในคลัง'?' · <span class="st out">'+esc(i.status)+'</span>':''}</span></span><span class="k">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}</span></button>`;
+  let side;
+  if(dSel&&by[dSel]){const st=stOf[dSel],its=inS.filter(i=>norm(i.loc)===dSel).sort((a,b)=>natural(a.name||'',b.name||'')||String(a.date).localeCompare(String(b.date)));
+    side=`<h2><span>Rack <span class="tag" style="font-size:16px">${esc(dSel)}</span></span><button type="button" class="btn sec sm" id="dBack">ปิด</button></h2><p class="mut" style="margin:0 0 8px">${kgf(by[dSel].kg)} kg · ${its.length} ถุง${st.cap?` · ความจุ ${kgf(st.cap)} kg${st.st==='over'?` · <b style="color:var(--bad)">เกิน ${kgf(by[dSel].kg-st.cap)} kg</b>`:st.st==='warn'?' · <b style="color:var(--warn)">ใกล้เต็ม</b>':''}`:''}</p>${its.map(i=>row(i,1)).join('')}<p class="mut" style="margin:10px 0 0">แตะรายการเพื่อแก้ไขข้อมูลถุง</p>`}
+  else if(active){const a=list.slice().sort((x,y)=>natural(x.loc||'\uffff',y.loc||'\uffff')||natural(x.name||'',y.name||'')),lim=200;
+    side=`<h2><span>ผลการค้นหา</span><span class="mut">${a.length.toLocaleString()} ถุง · ${kgf(sum(a))} kg</span></h2>${a.slice(0,lim).map(i=>row(i)).join('')}${a.length>lim?`<p class="mut">แสดง ${lim} แรก พิมพ์คำค้นให้ละเอียดขึ้น</p>`:''}`}
+  else{const top=[...over.sort((a,b)=>(by[b].kg-stOf[b].cap)-(by[a].kg-stOf[a].cap)),...warn].slice(0,12);
+    side=`<h2><span>Rack ที่ต้องดูแล</span></h2>${top.length?top.map(k=>`<button type="button" class="drow" data-dr="${esc(k)}"><span class="tag">${esc(k)}</span><span>${stOf[k].st==='over'?`<b style="color:var(--bad)">เกิน ${kgf(by[k].kg-stOf[k].cap)} kg</b>`:'<b style="color:var(--warn)">ใกล้เต็ม</b>'}<br><span class="d">${by[k].n} ถุง · ${esc([...by[k].names].slice(0,3).join(', '))}</span></span><span class="k">${kgf(by[k].kg)}</span></button>`).join('')+'<p class="mut" style="margin:10px 0 0">ส่งเคลียร์ได้ที่แท็บ เคลียร์คลัง</p>':'<div class="empty">ทุก Rack อยู่ในความจุ</div>'}<p class="mut" style="margin:14px 0 0">พิมพ์หรือยิง QR ในช่องค้นหาด้านบนเพื่อหาว่า RM / FG อยู่ Rack ไหน แตะ Rack เพื่อดูของในช่อง</p>`}
+  $('#dSide').innerHTML=side}
+let dT;$('#dQ').addEventListener('input',()=>{clearTimeout(dT);dT=setTimeout(()=>{dSel='';renderDash()},150)});
+$('#dQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(dT);dSel='';renderDash();$('#dQ').select()}});
+H.dQ=v=>{$('#dQ').value=v;dSel='';renderDash()};
+$('#dOwn').addEventListener('change',()=>{dSel='';renderDash()});
+$('#dCat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;dCat=b.dataset.c;$('#dCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dSel='';renderDash()});
+$('#dClear').addEventListener('click',()=>{$('#dQ').value='';$('#dOwn').value='';dCat='';dOver=false;dSel='';$('#dCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!x.dataset.c));renderDash();$('#dQ').focus()});
+$('#v-dash').addEventListener('click',e=>{
+  if(e.target.closest('#dOverT')){dOver=!dOver;dSel='';renderDash();return}
+  if(e.target.closest('#dBack')){dSel='';renderDash();return}
+  const r=e.target.closest('[data-dr]');if(r){dSel=dSel===r.dataset.dr?'':r.dataset.dr;renderDash();if(dSel&&matchMedia('(max-width:960px)').matches)$('#dSide').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const it=e.target.closest('[data-di]');if(it){const i=S.items.find(x=>x.id===it.dataset.di);if(i)openEdit(i)}});
 
 /* ---------- STOCK ---------- */
 let rackSel='',showAll=false;
@@ -987,9 +1087,9 @@ async function ask(){
 $('#aiF').addEventListener('submit',e=>{e.preventDefault();ask()});
 
 /* ---------- tabs & boot ---------- */
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;document.body.dataset.v=b.dataset.v;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
   if(b.dataset.v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(b.dataset.v==='ai')renderChat();if(b.dataset.v==='stk')renderStk();if(b.dataset.v==='clr')showCMode()});
-function renderAll(){renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
+function renderAll(){renderDash();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
   if(P.jobId&&!S.jobs.some(j=>j.id===P.jobId&&j.state==='รอเบิก')){Object.assign(P,{jobId:null,rack:null,item:null});renderPick()}
   if(!$('#pickMain').innerHTML)renderPick();if(!$('#retMain').innerHTML)renderRet()}
 renderChat();
@@ -1035,6 +1135,8 @@ $('#gLogin').addEventListener('submit',async e=>{e.preventDefault();$('#gGo').di
   if(error){$('#gErr2').innerHTML=`<div class="msg bad">${/invalid/i.test(error.message)?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':esc(error.message)}</div>`;return}startData(data.session)});
 $('#gReset').addEventListener('click',()=>{lss('whSbUrl','');lss('whSbKey','');location.reload()});
 $('#logout').addEventListener('click',async()=>{await sb?.auth.signOut();location.reload()});
+(()=>{const t=lsg('whTheme')==='dark'?'dark':'light',set=v=>{document.documentElement.dataset.theme=v;$('#themeT').textContent=v==='dark'?'ธีมสว่าง':'ธีมมืด'};set(t);
+  $('#themeT').addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';lss('whTheme',v==='dark'?'dark':'');set(v)})})();
 renderAll();boot();
 
 }
