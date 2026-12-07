@@ -56,3 +56,9 @@ select id,
 from public.wh_items;
 revoke all on public.wh_items_view from anon;
 grant select on public.wh_items_view to authenticated;
+
+-- ใช้กันโปรเจกต์ฟรีถูกพักเมื่อไม่มีคนใช้ 7 วัน: GitHub Actions เรียกฟังก์ชันนี้ทุก 3 วัน
+-- คืนค่าแค่เวลาปัจจุบัน ไม่อ่านหรือแก้ข้อมูลคลัง
+create or replace function public.wh_ping() returns timestamptz
+language sql stable as $$ select now() $$;
+grant execute on function public.wh_ping() to anon, authenticated;
