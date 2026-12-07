@@ -148,7 +148,7 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
             <div><label for="jNote">ส่งที่ / หมายเหตุ</label><input id="jNote" placeholder="เช่น Line 3"></div>
           </div>
           <p class="mut" id="jHint" style="margin:8px 0"></p>
-          <button class="btn" id="jAdd" type="button">ส่งใบเบิก</button>
+          <div class="row"><button class="btn" id="jAdd" type="button">ส่งใบเบิก</button><button class="btn sec sm" id="jEditX" type="button" hidden>ยกเลิกการแก้ไข</button></div>
         </details>
       </div>
       <div id="pickMain"></div>
@@ -491,7 +491,7 @@ function renderPick(){
    <div class="thead"><div><div class="mut">ใบเบิก · ${esc(j.note||'')} · ${esc(j.by||'')}</div><div class="big">${esc(j.name)}</div><div class="row" style="margin-top:6px"><span class="tag">${esc(j.loc||'ไม่ระบุ')}</span>${j.lot?`<span class="mut">Lot ${esc(j.lot)}</span>`:''}</div></div><div class="w">${kgf(j.kg)} kg</div></div>
    <div class="step ${s1?'done':''}"><span class="n">${s1?'✓':'1'}</span><div><h3>สแกน QR ที่ Rack ${esc(j.loc||'')}</h3>${s1?`<div class="msg ok">ถูกช่อง: ${esc(P.rack)}</div>`:scanBox('sRack','ยิง QR ที่ Rack')+(here.length?`<p class="mut" style="margin:6px 0 0">ในช่องนี้มี ${esc(j.name)} ${here.length} ถุง รวม ${kgf(here.reduce((s,i)=>s+(+i.kg||0),0))} kg</p>`:cand.length?`<div class="msg bad">ไม่พบในช่องนี้ แต่มีที่ ${esc([...new Set(cand.map(i=>i.loc))].join(', '))}</div>`:`<div class="msg bad">ไม่พบ ${esc(j.name)} ในคลังเลย</div>`)+(P.m1?`<div class="msg bad">${esc(P.m1)}</div>`:'')}</div></div>
    <div class="step ${s2?'done':s1?'':'wait'}"><span class="n">${s2?'✓':'2'}</span><div><h3>สแกน QR ที่ถุง</h3>${s2?`<div class="msg ok">${itemLine(P.item)}</div>${(+P.item.kg)<(+j.kg)?`<div class="msg bad">ถุงนี้มี ${kgf(P.item.kg)} kg น้อยกว่าที่ขอ ${kgf(j.kg)} kg ต้องหยิบเพิ่มอีกถุงหลังยืนยัน</div>`:''}`:s1?scanBox('sBag','ยิง QR ที่ถุง')+(P.m2?`<div class="msg bad">${esc(P.m2)}</div>`:''):''}${P.choices?`<div class="pick"><span class="mut">มีหลายถุง เลือกถุงที่หยิบ (เรียงจากเข้าก่อน)</span>${P.choices.map(i=>`<button class="btn sec" data-choose="${esc(i.id)}">${itemLine(i)}</button>`).join('')}</div>`:''}</div></div>
-   <div class="step ${s2?'':'wait'}"><span class="n">3</span><div><h3>ยืนยันตัดออกจากคลัง</h3>${m}<div class="row" style="margin-top:8px"><button class="btn" id="pOk" ${s2?'':'disabled'}>ยืนยันเบิก ${s2?esc(P.item.name)+' '+kgf(P.item.kg)+' kg':''}</button><button class="btn sec sm" id="pReset">เริ่มสแกนใหม่</button><button class="btn sec sm" id="pCancel">ยกเลิกใบเบิก</button></div></div></div>
+   <div class="step ${s2?'':'wait'}"><span class="n">3</span><div><h3>ยืนยันตัดออกจากคลัง</h3>${m}<div class="row" style="margin-top:8px"><button class="btn" id="pOk" ${s2?'':'disabled'}>ยืนยันเบิก ${s2?esc(P.item.name)+' '+kgf(P.item.kg)+' kg':''}</button><button class="btn sec sm" id="pReset">เริ่มสแกนใหม่</button><button class="btn sec sm" id="pEdit">แก้ไขใบเบิก</button><button class="btn sec sm" id="pCancel">ยกเลิกใบเบิก</button></div></div></div>
   </div>`;
   H.sRack=v=>{if(norm(v)===norm(j.loc)||!j.loc){P.rack=norm(v);P.m1=null;renderPick();setTimeout(()=>$('#sBag')?.focus(),50)}else{P.m1=`Rack ไม่ตรง: สแกนได้ ${norm(v)} ต้องเป็น ${j.loc}`;renderPick();$('#sRack')?.focus()}};
   H.sBag=v=>{
@@ -510,6 +510,8 @@ $('#pickMain').addEventListener('click',async e=>{
   const j=S.jobs.find(x=>x.id===P.jobId);if(!j)return;
   const ch=e.target.closest('[data-choose]');if(ch){P.item=S.items.find(i=>i.id===ch.dataset.choose);P.choices=null;renderPick();return}
   if(e.target.id==='pReset'){Object.assign(P,{rack:null,item:null,msg:null,choices:null,m1:null,m2:null});renderPick();$('#sRack')?.focus();return}
+  if(e.target.id==='pEdit'){editJob=j.id;$('#jName').value=j.name||'';$('#jLot').value=j.lot||'';$('#jLoc').value=j.loc||'';$('#jKg').value=j.kg||'';$('#jNote').value=j.note||'';
+    $('#newJob').open=true;$('#newJob summary').textContent='แก้ไขใบเบิก';$('#jAdd').textContent='บันทึกการแก้ไข';$('#jEditX').hidden=false;$('#newJob').scrollIntoView({behavior:'smooth',block:'center'});$('#jKg').focus();return}
   if(e.target.id==='pCancel'){if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='กดอีกครั้งเพื่อยกเลิก';return}try{await put('jobs',j.id,{...strip(j),state:'ยกเลิก',doneBy:me(),doneT:Date.now()});P.jobId=null;renderPick();toast('ยกเลิกใบเบิกแล้ว')}catch(err){fail(err)}return}
   if(e.target.id==='pOk'&&P.item){
     if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
@@ -529,11 +531,18 @@ function jobHint(){const n=$('#jName').value,c=S.items.filter(i=>i.status==='ใ
   if(!c.length){$('#jHint').textContent='ไม่พบชื่อนี้ในคลัง';return}
   const byLoc={};c.forEach(i=>{byLoc[i.loc]=(byLoc[i.loc]||0)+(+i.kg||0)});
   $('#jHint').textContent='มีที่ '+Object.entries(byLoc).map(([l,k])=>`${l} ${kgf(k)} kg`).join(', ');
-  if(!$('#jLoc').value){const o=c.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];$('#jLoc').value=o.loc;if(o.lot&&!$('#jLot').value)$('#jLot').value=o.lot}}
+  setTimeout(()=>{const af=document.activeElement;if(!$('#jLoc').value&&af!==$('#jLoc')){const o=c.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];$('#jLoc').value=o.loc;if(o.lot&&!$('#jLot').value&&af!==$('#jLot'))$('#jLot').value=o.lot}},0)}
 $('#jName').addEventListener('change',jobHint);
 $('#jLot').addEventListener('change',()=>{const l=$('#jLot').value.trim();if(!l)return;const i=S.items.find(x=>x.status==='ในคลัง'&&norm(x.lot)===norm(l));if(!i){$('#jHint').textContent='ไม่พบ Lot นี้ในคลัง';return}$('#jName').value=i.name;$('#jLoc').value=i.loc;if(!$('#jKg').value&&i.cat==='FG')$('#jKg').value=i.kg;$('#jHint').textContent=`${i.cat} ${i.name}${i.color?' '+i.color:''} · ${kgf(i.kg)} kg ที่ ${i.loc}`});
+let editJob=null;
+const endEdit=()=>{editJob=null;['#jName','#jLot','#jLoc','#jKg','#jNote'].forEach(s=>$(s).value='');$('#jHint').textContent='';$('#newJob summary').textContent='แจ้งเบิกใหม่ (พนักงานผลิต)';$('#jAdd').textContent='ส่งใบเบิก';$('#jEditX').hidden=true};
+$('#jEditX').addEventListener('click',()=>{endEdit();$('#newJob').open=false});
 $('#jAdd').addEventListener('click',async()=>{
   const name=$('#jName').value.trim(),kg=+$('#jKg').value;if(!name||!(kg>0)){toast('ใส่ชื่อและน้ำหนัก');return}
+  if(editJob){const j=S.jobs.find(x=>x.id===editJob);if(!j||j.state!=='รอเบิก'){toast('ใบเบิกนี้ถูกเบิกหรือยกเลิกไปแล้ว แก้ไม่ได้');endEdit();return}
+    const v={name,lot:$('#jLot').value.trim(),loc:norm($('#jLoc').value),kg,note:$('#jNote').value.trim()};
+    try{await put('jobs',j.id,{...strip(j),...v,editBy:me()||'-',editT:Date.now()});await log({act:'แก้ใบเบิก',name,lot:v.lot,loc:v.loc,kgBefore:+j.kg||0,kgMove:0,kgAfter:kg,note:[j.name!==name?'เดิม '+j.name:'',v.note].filter(Boolean).join(' ')});
+      if(P.jobId===j.id)Object.assign(P,{rack:null,item:null,msg:null,choices:null,m1:null,m2:null});endEdit();$('#newJob').open=false;renderPick();toast('แก้ไขใบเบิกแล้ว')}catch(err){fail(err)}return}
   try{await put('jobs',uid(),{name,lot:$('#jLot').value.trim(),loc:norm($('#jLoc').value),kg,note:$('#jNote').value.trim(),by:me()||'ฝ่ายผลิต',t:Date.now(),state:'รอเบิก'});['#jName','#jLot','#jLoc','#jKg','#jNote'].forEach(s=>$(s).value='');$('#jHint').textContent='';toast('ส่งใบเบิกแล้ว')}catch(err){fail(err)}
 });
 
@@ -862,18 +871,18 @@ async function makeReq(sel){
   try{await put('clears',no,{no,owner:$('#cOwn').value||'ทุกเจ้าของ',by:me(),t:Date.now(),why:$('#cWhy').value.trim(),state:'รอเคลียร์',items:uniq});
     cChk.clear();cPreFor='';$('#cWhy').value='';toast(`ส่งใบงาน ${no} (${uniq.length} รายการ) ให้ผู้ช่วยแล้ว`);renderClr();renderJobs()}catch(err){fail(err)}
 }
-const jobCard=c=>`<button class="job${cJobSel===c.no?' sel':''}" data-cj="${esc(c.no)}"><span class="nm">${esc(c.no)}</span><span class="kg">${kgf(freeOf(c))} kg</span><span class="mut">${esc(c.owner)} · แจ้งโดย ${esc(c.by)} · ${hm(c.t)} · ทำแล้ว ${(c.items||[]).filter(i=>i.st).length}/${(c.items||[]).length}</span></button>`;
+const jobCard=c=>`<button class="job${cJobSel===c.no?' sel':''}" data-cj="${esc(c.no)}"><span class="nm">${esc(c.no)}</span><span class="kg">${kgf(freeOf(c))} kg</span><span class="mut">${esc(c.owner)} · แจ้งโดย ${esc(c.by)} · ${hm(c.t)} · ทำแล้ว ${(c.items||[]).filter(i=>i.st).length}/${(c.items||[]).length}${c.state!=='รอเคลียร์'?' · '+esc(c.state):''}</span></button>`;
 function renderJobs(force){
   const all=(S.clears||[]).slice().sort((a,b)=>b.t-a.t),pend=all.filter(c=>c.state==='รอเคลียร์'),done=all.filter(c=>c.state!=='รอเคลียร์');
   $('#cJobN').textContent=pend.length?`(${pend.length})`:'';
-  $('#cJobs').innerHTML=(pend.length?pend.map(jobCard).join(''):'<div class="empty">ไม่มีใบงานรอเคลียร์</div>')+(done.length?'<h3 style="margin-top:16px">เคลียร์แล้ว</h3>'+done.slice(0,15).map(jobCard).join(''):'');
+  $('#cJobs').innerHTML=(pend.length?pend.map(jobCard).join(''):'<div class="empty">ไม่มีใบงานรอเคลียร์</div>')+(done.length?'<h3 style="margin-top:16px">ใบงานที่ปิดแล้ว</h3>'+done.slice(0,15).map(jobCard).join(''):'');
   const c=all.find(x=>x.no===cJobSel);const sig=c?JSON.stringify(c):'none';if(!force&&sig===cSig)return;cSig=sig;
   if(!c){$('#cJob').innerHTML='<div class="empty">เลือกใบงานเพื่อเริ่มเคลียร์</div>';return}
   const open=c.state==='รอเคลียร์',rows=(c.items||[]).slice().sort((a,b)=>natural(a.loc||'~',b.loc||'~'));
   $('#cJob').innerHTML=`<div class="ticket"><div class="thead"><div><div class="mut">ใบงานเคลียร์คลัง · ${esc(c.owner)} · แจ้งโดย ${esc(c.by)} ${hm(c.t)}</div><div class="big">${esc(c.no)}</div>${c.why?`<div class="mut">${esc(c.why)}</div>`:''}</div><div class="w">${kgf(freeOf(c))} kg</div></div>
-   <div style="padding:16px;border-bottom:1px solid var(--line)"><div class="row"><button class="btn" id="cjPdf" type="button">พิมพ์ใบงาน</button>${open?'<button class="btn sec sm" id="cjClose" type="button">ปิดใบงาน (ที่เหลือ = ไม่พบ)</button>':`<span class="st in">${esc(c.state)} ${c.doneT?hm(c.doneT):''} ${esc(c.doneBy||'')}</span>`}</div>
+   <div style="padding:16px;border-bottom:1px solid var(--line)"><div class="row"><button class="btn" id="cjPdf" type="button">พิมพ์ใบงาน</button>${open?'<button class="btn sec sm" id="cjClose" type="button">ปิดใบงาน (ที่เหลือ = ไม่พบ)</button><button class="btn sec sm" id="cjCancel" type="button">ยกเลิกใบงาน</button>':`<span class="st in">${esc(c.state)} ${c.doneT?hm(c.doneT):''} ${esc(c.doneBy||'')}</span>`}</div>
    ${open?`<label for="sClr" style="margin-top:12px">สแกน QR ถุงที่หยิบออกไปทิ้ง</label>${scanBox('sClr','ยิง QR ที่ถุง')}<div id="cjMsg"></div>`:''}</div>
-   ${rows.map(it=>`<div class="crow" style="padding:10px 16px"><span class="tag">${esc(it.loc||'?')}</span><span><b>${esc(it.name)}</b>${it.color?' · '+esc(it.color):''}${it.lot?' · Lot '+esc(it.lot):''}<br><span class="mut">${kgTxt(it)}</span></span><span>${it.st==='done'?`<span class="st in">เคลียร์แล้ว</span>`:it.st==='miss'?'<span class="st zero">ไม่พบ</span>':open?`<span class="row"><button class="btn sm" data-cdo="${esc(it.id)}" type="button">ทิ้งแล้ว</button><button class="btn sec sm" data-cmiss="${esc(it.id)}" type="button">ไม่พบ</button></span>`:''}</span></div>`).join('')}</div>`;
+   ${rows.map(it=>`<div class="crow" style="padding:10px 16px"><span class="tag">${esc(it.loc||'?')}</span><span><b>${esc(it.name)}</b>${it.color?' · '+esc(it.color):''}${it.lot?' · Lot '+esc(it.lot):''}<br><span class="mut">${kgTxt(it)}</span></span><span>${it.st==='done'?`<span class="st in">เคลียร์แล้ว</span>`:it.st==='miss'?'<span class="st zero">ไม่พบ</span>':open?`<span class="row"><button class="btn sm" data-cdo="${esc(it.id)}" type="button">ทิ้งแล้ว</button><button class="btn sec sm" data-cmiss="${esc(it.id)}" type="button">ไม่พบ</button><button class="btn sec sm" data-crm="${esc(it.id)}" type="button" title="ไม่ต้องเคลียร์ถุงนี้">เอาออก</button></span>`:''}</span></div>`).join('')}</div>`;
   H.sClr=v=>{const cur=(S.clears||[]).find(x=>x.no===cJobSel);if(!cur)return;const ids=new Set(cur.items.filter(i=>!i.st).map(i=>i.id));const m=findItems(v).filter(i=>ids.has(i.id));const box=$('#cjMsg');
     if(!m.length){box.innerHTML=`<div class="msg bad">ถุงนี้ไม่อยู่ในใบงาน หรือเคลียร์ไปแล้ว อย่าทิ้ง</div>`;$('#sClr').value='';return}
     if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
@@ -915,6 +924,14 @@ $('#cJob').addEventListener('click',e=>{const c=(S.clears||[]).find(x=>x.no===cJ
   const d=e.target.closest('[data-cdo]'),m=e.target.closest('[data-cmiss]');
   if((d||m)&&!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
   if(d){d.disabled=true;cjAct(c.no,d.dataset.cdo,'done');return}if(m){m.disabled=true;cjAct(c.no,m.dataset.cmiss,'miss');return}
+  const rm=e.target.closest('[data-crm]');
+  if(rm){if(!rm.dataset.sure){rm.dataset.sure=1;rm.textContent='กดอีกครั้ง';return}rm.disabled=true;
+    cQ=cQ.then(async()=>{const cur=(S.clears||[]).find(x=>x.no===c.no);if(!cur)return;const it=cur.items.find(i=>i.id===rm.dataset.crm);if(!it||it.st)return;
+      const items=cur.items.filter(i=>i.id!==it.id),left=items.filter(i=>!i.st).length;
+      await put('clears',cur.no,{...strip(cur),items,...(items.length?(left?{}:{state:'เคลียร์แล้ว',doneT:Date.now(),doneBy:me()}):{state:'ยกเลิก',doneT:Date.now(),doneBy:me()})});
+      await log({act:'เอาออกจากใบงานเคลียร์',itemId:it.id,name:it.name,lot:it.lot||'',loc:it.loc||'',kgBefore:+it.kg||0,kgMove:0,kgAfter:+it.kg||0,note:cur.no});toast(`เอา ${it.name} ออกจากใบงานแล้ว ถุงยังอยู่ในคลัง`)}).catch(fail);return}
+  if(e.target.id==='cjCancel'){if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='กดอีกครั้งเพื่อยกเลิกใบงาน';return}e.target.disabled=true;
+    cQ=cQ.then(async()=>{await put('clears',c.no,{...strip(c),state:'ยกเลิก',doneT:Date.now(),doneBy:me()});await log({act:'ยกเลิกใบงานเคลียร์',name:c.no,lot:'',loc:'',kgBefore:0,kgMove:0,kgAfter:0,note:`${(c.items||[]).filter(i=>!i.st).length} รายการที่ยังไม่เคลียร์กลับเป็นปกติ`});toast(`ยกเลิกใบงาน ${c.no} แล้ว ถุงที่ยังไม่เคลียร์อยู่ในคลังตามเดิม`)}).catch(fail);return}
   if(e.target.id==='cjClose'){if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='กดอีกครั้งเพื่อปิดใบงาน';return}
     cQ=cQ.then(()=>put('clears',c.no,{...strip(c),items:c.items.map(i=>i.st?i:{...i,st:'miss'}),state:'ปิดแล้ว',doneT:Date.now(),doneBy:me()})).catch(fail)}
 });
