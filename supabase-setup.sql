@@ -62,3 +62,4 @@ grant select on public.wh_items_view to authenticated;
 create or replace function public.wh_ping() returns timestamptz
 language sql stable as $$ select now() $$;
 grant execute on function public.wh_ping() to anon, authenticated;
+notify pgrst, 'reload schema';
