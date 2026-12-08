@@ -134,6 +134,7 @@ body[data-v=dash] #kpi{display:none}
 :root[data-theme=dark] .cell .hitn{color:#0c1220}
 .zgrid{display:flex;flex-wrap:wrap;gap:14px 18px}.zgrid .zone{flex:1 1 calc(var(--n,1)*118px + (var(--n,1) - 1)*8px);min-width:118px;max-width:100%}
 .zgrid .zone h3{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}.zgrid .zone h3 .mut{font-weight:400;font-size:12px}
+.ztab td,.ztab th{padding:6px 8px}.ztab input{width:90px;text-align:end;padding:6px 8px;min-height:36px}.ztab tr.cus td:first-child{font-weight:600}
 .kstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}
 .tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:start;color:var(--ink);font:inherit}
 button.tile{cursor:pointer}button.tile:hover{border-color:var(--mut)}button.tile[aria-pressed=true]{border-color:var(--blu);box-shadow:inset 0 0 0 1px var(--blu)}
@@ -187,7 +188,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
 <main>
   <section class="view on" id="v-dash">
     <div class="pan sov" id="dOv">
-      <div class="sovh"><h2>ภาพรวมพื้นที่เก็บ</h2><span class="mut" id="dOvSum"></span></div>
+      <div class="sovh"><h2>ภาพรวมพื้นที่เก็บ</h2><span><span class="mut" id="dOvSum"></span> <button type="button" class="lk" data-go="cap">ตั้งความจุ</button></span></div>
       <div class="sbar" id="dOvBar"></div>
       <div class="schips" id="dOvChips" role="group" aria-label="กรอง Rack ตามสถานะ"></div>
       <div id="dMap"></div>
@@ -325,13 +326,17 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
           <h2>กติกาพื้นที่</h2>
           <div class="f">
             <div><label for="cBag">ถุงซิป FG (kg/ถุง)</label><input id="cBag" type="number" step="0.5" min="0.5" value="5"></div>
-            <div><label for="cRack">1 Rack FG รับได้ (kg)</label><input id="cRack" type="number" step="0.5" min="1" value="10"></div>
+            <div><label for="cRack">ความจุเริ่มต้นต่อ Rack (kg)</label><input id="cRack" type="number" step="0.5" min="1" value="10"></div>
             <div><label for="cKeep">เก็บ FG ต่อ Lot ไม่เกิน (kg)</label><input id="cKeep" type="number" step="0.5" min="0" value="10"></div>
             <div><label for="cAge">เก็บนานเกิน (เดือน)</label><input id="cAge" type="number" min="1" value="6"></div>
-            <div style="grid-column:1/-1"><label for="cLocs">Rack ที่จำกัดความจุ: <b>*</b> = ทุก Rack ที่มี FG · <b>!COD-*</b> = ยกเว้น · <b>FG-A1=20</b> = Rack นี้รับได้ 20 kg (คั่นด้วย ,)</label><input id="cLocs" placeholder="*, !COD-*, FG-A1=20"></div>
+            <div style="grid-column:1/-1"><label for="cLocs">ข้อยกเว้นราย Rack: <b>*</b> = ทุก Rack ใช้ค่าเริ่มต้น · <b>!COD-*</b> = ไม่จำกัด · <b>FG-A1=20</b> = Rack นี้รับได้ 20 kg (คั่นด้วย ,)</label><input id="cLocs" placeholder="*, !COD-*, FG-A1=20"></div>
           </div>
+          <details id="zBox" style="margin-top:10px"><summary><b>ความจุแยกตามโซน</b> <span class="mut" id="zSum"></span></summary>
+            <p class="mut" style="margin:6px 0">ใส่ความจุต่อ 1 ช่องของแต่ละโซน (kg) · เว้นว่าง = ใช้ค่าเริ่มต้น · 0 = ไม่จำกัด</p>
+            <div class="scroll" style="max-height:420px"><table class="ztab"><thead><tr><th>โซน</th><th class="num">ช่อง</th><th class="num">หนักสุดตอนนี้</th><th class="num">ความจุ/ช่อง</th></tr></thead><tbody id="zRows"></tbody></table></div>
+          </details>
           <button class="btn sm" id="cSave" type="button" style="margin-top:10px">บันทึกกติกา</button>
-          <p class="mut">กติกาใช้ร่วมกันทุกเครื่อง Rack ที่ระบุจะแสดงความจุในแผนผัง Rack และขึ้นสีแดงเมื่อเกิน ตอนรับเข้า FG ระบบเตือนถ้าวางแล้วเกิน</p>
+          <p class="mut">กติกาใช้ร่วมกันทุกเครื่อง ทุก Rack จะแสดงความจุในหน้าภาพรวมและขึ้นสีแดงเมื่อเกิน ตอนรับเข้าหรือคืนของ ระบบเตือนถ้าวางแล้วเกิน</p>
         </div>
       </div>
       <div>
@@ -643,7 +648,7 @@ function renderRet(){
     if(q){const inS=all.filter(i=>i.status==='ในคลัง');
       R.nw={...q,dup:inS.length?`Lot ${q.lot||'-'} นี้มีในคลังแล้ว ${inS.length} ถุง (${[...new Set(inS.map(i=>i.loc))].join(', ')}) ถ้าเป็นถุงเพิ่มของ Lot เดียวกัน บันทึกต่อได้เลย`:''};R.remain=q.kg?String(q.kg):'';R.newName='';renderRet();setTimeout(()=>(q.name?$('#rKg'):$('#rName'))?.focus(),30);return}
     R.m1=all.length?`ถุงนี้อยู่ในคลังแล้วที่ ${all.map(i=>i.loc||i.lastLoc).join(', ')} ไม่ได้เบิกออก`:`อ่านรหัส ${v} ไม่ออก ไม่ใช่รูปแบบสติกเกอร์ FG/RM และไม่พบในระบบ`;R.m1code=all.length?null:v;renderRet();$('#sRet')?.focus()};
-  H.sRetRack=v=>{const r=norm(v);const known=S.items.some(i=>norm(i.loc)===r||norm(i.lastLoc)===r);R.rack=r;const cat=R.nw?R.nw.kind:R.item?.cat,fl=fgLocs(),cap=fl.cap(r),cur=(rackLoad()[r]?.kg||0)+(+R.remain||0)*(R.nw?(+R.n||1):1);R.msg=cat==='FG'&&cap&&fl.has(r,true)&&cur>cap+0.001?['bad',`Rack ${r} จะมี ${kgf(cur)} kg เกินความจุ ${kgf(cap)} kg หา Rack อื่นหรือเคลียร์ก่อน`]:R.nw?.loc&&R.nw.loc!==r?['bad',`สติกเกอร์ระบุ ${R.nw.loc} แต่สแกนได้ ${r} ตรวจว่าวางถูกช่อง`]:known?null:['bad',`${r} ยังไม่เคยมีในระบบ ตรวจว่าสแกน QR ของ Rack ถูกต้อง`];renderRet();$('#rOk')?.focus()};
+  H.sRetRack=v=>{const r=norm(v);const known=S.items.some(i=>norm(i.loc)===r||norm(i.lastLoc)===r);R.rack=r;const cat=R.nw?R.nw.kind:R.item?.cat,fl=fgLocs(),cap=fl.cap(r),cur=(rackLoad()[r]?.kg||0)+(+R.remain||0)*(R.nw?(+R.n||1):1);R.msg=cap&&cur>cap+0.001?['bad',`Rack ${r} จะมี ${kgf(cur)} kg เกินความจุ ${kgf(cap)} kg หา Rack อื่นหรือเคลียร์ก่อน`]:R.nw?.loc&&R.nw.loc!==r?['bad',`สติกเกอร์ระบุ ${R.nw.loc} แต่สแกนได้ ${r} ตรวจว่าวางถูกช่อง`]:known?null:['bad',`${r} ยังไม่เคยมีในระบบ ตรวจว่าสแกน QR ของ Rack ถูกต้อง`];renderRet();$('#rOk')?.focus()};
   const n=$('#rName');if(n)n.addEventListener('change',()=>{R.newName=n.value.trim();setTimeout(()=>{renderRet();$('#rKg')?.focus()})});
   const rn=$('#rN');if(rn)rn.addEventListener('change',()=>{R.n=String(Math.max(1,Math.min(50,Math.floor(+rn.value)||1)));setTimeout(()=>renderRet())});
   const k=$('#rKg');if(k){k.addEventListener('input',()=>{R.remain=k.value;if(nw)return;const r=+k.value;$('#rUsed').textContent=k.value===''?'':r>before?`มากกว่าที่เบิกไป ${kgf(r-before)} kg ตรวจน้ำหนักอีกครั้ง`:`ใช้ไป ${kgf(before-r)} kg จาก ${kgf(before)} kg`});k.addEventListener('keydown',e=>{if(e.key==='Enter'&&k.value!==''){e.preventDefault();k.blur()}});k.addEventListener('change',()=>{const r=+k.value;if(!nw&&k.value!==''&&(r<0||r>before+0.05)){R.remain='';R.msg=['bad',`น้ำหนักที่เหลือ ${kgf(r)} kg มากกว่าที่เบิกออก ${kgf(before)} kg ชั่งใหม่หรือแก้ในแท็บคลัง`];setTimeout(()=>{renderRet();$('#rKg')?.focus()});return}R.remain=k.value;R.msg=null;setTimeout(()=>{renderRet();$('#sRetRack')?.focus()})})}
@@ -693,7 +698,7 @@ function renderDash(){
   if(!$('#dRes'))return;
   const owl=[...new Set(S.items.map(own).filter(Boolean))].sort(natural),co=$('#dOwn').value;
   $('#dOwn').innerHTML='<option value="">ทุกเจ้าของ</option>'+(S.items.some(i=>!own(i))?`<option value="-"${co==='-'?' selected':''}>(ไม่ระบุเจ้าของ)</option>`:'')+owl.map(o=>`<option${o===co?' selected':''}>${esc(o)}</option>`).join('');
-  const by=rackLoad(),{list,active}=dMatch(),inS=S.items.filter(i=>i.status==='ในคลัง'),pend=pendingIds();
+  const by=rackLoad(),{list,active}=dMatch(),inS=S.items.filter(i=>i.status==='ในคลัง'),pend=pendingIds(),jw=jobWant();
   const keys=Object.keys(by).sort(natural),stOf={};keys.forEach(k=>stOf[k]=rackState(k,by[k].kg));
   const over=keys.filter(k=>stOf[k].st==='over').sort((a,b)=>(by[b].kg-stOf[b].cap)-(by[a].kg-stOf[a].cap)),warn=keys.filter(k=>stOf[k].st==='warn');
   const rm=inS.filter(i=>i.cat==='RM'),fg=inS.filter(i=>i.cat==='FG'),old=inS.filter(isOld);
@@ -710,19 +715,19 @@ function renderDash(){
   // ---- rack card ----
   if(dSel&&by[dSel]){const st=stOf[dSel],its=inS.filter(i=>norm(i.loc)===dSel).sort((a,b)=>natural(a.name||'',b.name||'')||String(a.date).localeCompare(String(b.date)));
     if(rChkFor!==dSel){rChkFor=dSel;rChk=new Set();if(st.st==='over'){let ex=by[dSel].kg-st.cap;for(const i of its.filter(i=>!pend.has(i.id)).sort((a,b)=>String(a.date||'0').localeCompare(String(b.date||'0')))){if(ex<=0.001)break;rChk.add(i.id);ex-=+i.kg||0}}}
-    [...rChk].forEach(id=>{if(!its.some(i=>i.id===id)||pend.has(id))rChk.delete(id)});
-    const allPend=its.length&&its.every(i=>pend.has(i.id));
+    [...rChk].forEach(id=>{if(!its.some(i=>i.id===id)||pend.has(id)||jw.has(id))rChk.delete(id)});
+    const allPend=its.length&&its.every(i=>pend.has(i.id)||jw.has(i.id));
     $('#dRack').innerHTML=`<div class="pan rcard"><h2><span>Rack <span class="tag" style="font-size:16px">${esc(dSel)}</span> <span class="mut" style="font-size:14px;font-weight:400">${kgf(by[dSel].kg)} kg · ${its.length} ถุง${st.cap?` · ความจุ ${kgf(st.cap)} kg`:''}${st.st==='over'?` · <b style="color:var(--bad)">เกิน ${kgf(by[dSel].kg-st.cap)} kg</b>`:st.st==='warn'?' · <b style="color:var(--warn)">ใกล้เต็ม</b>':''}</span></span><button type="button" class="btn sec sm" id="dBack">ปิด</button></h2>
-      <div class="scroll"><table class="dtab stack"><thead><tr><th></th><th>ชื่อ / สี</th><th>Lot / Ishida</th><th>เจ้าของ</th><th class="num">kg</th><th>เข้าคลัง</th></tr></thead><tbody>${its.map(i=>`<tr data-di="${esc(i.id)}"><td>${pend.has(i.id)?'<span class="st out">รอเคลียร์</span>':`<input type="checkbox" data-rk="${esc(i.id)}" aria-label="เลือก ${esc(i.name)}"${rChk.has(i.id)?' checked':''}>`}</td><td data-l="ชื่อ"><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span></td><td data-l="Lot">${esc(i.lot||'')}${i.ishida?` <span class="mut">Ishida ${esc(i.ishida)}</span>`:''}</td><td data-l="เจ้าของ">${esc(own(i))}</td><td class="num">${kgf(i.kg)}</td><td data-l="เข้าคลัง">${dmy(i.date)} <span class="mut">${ageTxt(i)}</span></td></tr>`).join('')}</tbody></table></div>
-      ${allPend?'<p class="mut" style="margin:8px 0 0">ทุกถุงใน Rack นี้อยู่ในใบงานเคลียร์แล้ว รอผู้ช่วยเคลียร์</p>':`<div class="dbar"><span class="mut">${st.st==='over'?'ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ · ':''}<span id="dClrInfo"></span></span><input id="dWhy" placeholder="เหตุผล เช่น พื้นที่เต็ม, จบ Trial" value="${esc($('#dWhy')?.value||'')}"><button type="button" class="btn" id="dGo">ส่งเคลียร์</button></div>`}</div>`}
+      <div class="scroll"><table class="dtab stack"><thead><tr><th></th><th>ชื่อ / สี</th><th>Lot / Ishida</th><th>เจ้าของ</th><th class="num">kg</th><th>เข้าคลัง</th></tr></thead><tbody>${its.map(i=>`<tr data-di="${esc(i.id)}"><td>${pend.has(i.id)?'<span class="st out">รอเคลียร์</span>':jw.has(i.id)?'<span class="st out">รอเบิก</span>':`<input type="checkbox" data-rk=""${esc(i.id)}" aria-label="เลือก ${esc(i.name)}"${rChk.has(i.id)?' checked':''}>`}</td><td data-l="ชื่อ"><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span></td><td data-l="Lot">${esc(i.lot||'')}${i.ishida?` <span class="mut">Ishida ${esc(i.ishida)}</span>`:''}</td><td data-l="เจ้าของ">${esc(own(i))}</td><td class="num">${kgf(i.kg)}</td><td data-l="เข้าคลัง">${dmy(i.date)} <span class="mut">${ageTxt(i)}</span></td></tr>`).join('')}</tbody></table></div>
+      ${allPend?'<p class="mut" style="margin:8px 0 0">ทุกถุงใน Rack นี้อยู่ในใบงานแล้ว รอผู้ช่วยดำเนินการ</p>':`<div class="dbar"><span class="mut">${st.st==='over'?'ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ · ':''}<span id="dClrInfo"></span></span><input id="dWhy" placeholder="หมายเหตุ: ส่งที่ Line / เหตุผลเคลียร์" value="${esc($('#dWhy')?.value||'')}"><button type="button" class="btn ${st.st==='over'?'sec':''}" id="dOut">เบิกเองเลย</button><button type="button" class="btn sec" id="dJob">ส่งใบเบิกให้พนักงาน</button><button type="button" class="btn ${st.st==='over'?'':'sec'}" id="dGo">ส่งเคลียร์</button></div>`}</div>`}
   else{dSel='';$('#dRack').innerHTML=''}
   // ---- results ----
   if(active){const rows=list.slice().sort((x,y)=>natural(x.loc||'￿',y.loc||'￿')||natural(x.name||'',y.name||'')),lim=dAll?rows.length:300;
-    [...dChk].forEach(id=>{if(!rows.some(i=>i.id===id&&i.status==='ในคลัง')||pend.has(id))dChk.delete(id)});
-    const canSel=i=>i.status==='ในคลัง'&&!pend.has(i.id);
+    [...dChk].forEach(id=>{if(!rows.some(i=>i.id===id&&i.status==='ในคลัง')||pend.has(id)||jw.has(id))dChk.delete(id)});
+    const canSel=i=>i.status==='ในคลัง'&&!pend.has(i.id)&&!jw.has(i.id);
     $('#dRes').innerHTML=`<div class="pan dres"><h2><span>${dOld?`เก็บนานเกิน ${+CR.age||0} เดือน`:'ผลการค้นหา'}</span><span class="mut">${rows.length.toLocaleString()} ถุง · ${kgf(sumKg(rows))} kg · ${new Set(rows.filter(i=>i.loc).map(i=>norm(i.loc))).size} Rack</span></h2>
-      ${rows.length?`<div class="scroll"><table class="dtab stack"><thead><tr><th><input type="checkbox" id="dAllChk" aria-label="เลือกทั้งหมดที่แสดง"></th><th>Rack</th><th>ชื่อ / สี</th><th>Lot / Ishida</th><th>เจ้าของ</th><th class="num">kg</th><th>เข้าคลัง</th><th>สถานะ</th></tr></thead><tbody>${rows.slice(0,lim).map(i=>`<tr data-di="${esc(i.id)}"><td>${canSel(i)?`<input type="checkbox" data-dk="${esc(i.id)}" aria-label="เลือก ${esc(i.name)}"${dChk.has(i.id)?' checked':''}>`:pend.has(i.id)?'<span class="st out">รอเคลียร์</span>':''}</td><td data-l="Rack">${tagB(i)}</td><td data-l="ชื่อ"><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span></td><td data-l="Lot">${esc(i.lot||'')}${i.ishida?` <span class="mut">Ishida ${esc(i.ishida)}</span>`:''}</td><td data-l="เจ้าของ">${esc(own(i))}</td><td class="num">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}</td><td data-l="เข้าคลัง">${dmy(i.date)} <span class="mut">${ageTxt(i)}</span></td><td data-l="สถานะ"><span class="st ${i.status==='ในคลัง'?'in':'out'}">${esc(i.status)}</span></td></tr>`).join('')}</tbody></table></div>${rows.length>lim?`<button type="button" class="lk" id="dMore">แสดงทั้งหมด ${rows.length.toLocaleString()} รายการ</button>`:''}
-      <div class="dbar"><span class="mut">ติ๊กถุงที่จะเคลียร์ · <span id="dSelInfo"></span></span><input id="dWhy2" placeholder="เหตุผล เช่น จบ Trial, เก็บนาน" value="${esc($('#dWhy2')?.value||'')}"><button type="button" class="btn" id="dGo2">ส่งเคลียร์</button></div>`:'<div class="empty">ไม่พบ RM / FG ที่ตรงกับการค้นหา</div>'}</div>`;
+      ${rows.length?`<div class="scroll"><table class="dtab stack"><thead><tr><th><input type="checkbox" id="dAllChk" aria-label="เลือกทั้งหมดที่แสดง"></th><th>Rack</th><th>ชื่อ / สี</th><th>Lot / Ishida</th><th>เจ้าของ</th><th class="num">kg</th><th>เข้าคลัง</th><th>สถานะ</th></tr></thead><tbody>${rows.slice(0,lim).map(i=>`<tr data-di="${esc(i.id)}"><td>${canSel(i)?`<input type="checkbox" data-dk="${esc(i.id)}" aria-label="เลือก ${esc(i.name)}"${dChk.has(i.id)?' checked':''}>`:pend.has(i.id)?'<span class="st out">รอเคลียร์</span>':jw.has(i.id)?'<span class="st out">รอเบิก</span>':''}</td><td data-l="Rack">${tagB(i)}</td><td data-l="ชื่อ"><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span></td><td data-l="Lot">${esc(i.lot||'')}${i.ishida?` <span class="mut">Ishida ${esc(i.ishida)}</span>`:''}</td><td data-l="เจ้าของ">${esc(own(i))}</td><td class="num">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}</td><td data-l="เข้าคลัง">${dmy(i.date)} <span class="mut">${ageTxt(i)}</span></td><td data-l="สถานะ"><span class="st ${i.status==='ในคลัง'?'in':'out'}">${esc(i.status)}</span></td></tr>`).join('')}</tbody></table></div>${rows.length>lim?`<button type="button" class="lk" id="dMore">แสดงทั้งหมด ${rows.length.toLocaleString()} รายการ</button>`:''}
+      <div class="dbar"><span class="mut">ติ๊กถุงที่ต้องการ · <span id="dSelInfo"></span></span><input id="dWhy2" placeholder="หมายเหตุ: ส่งที่ Line / เหตุผลเคลียร์" value="${esc($('#dWhy2')?.value||'')}"><button type="button" class="btn ${dOld?'sec':''}" id="dOut2">เบิกเองเลย</button><button type="button" class="btn sec" id="dJob2">ส่งใบเบิกให้พนักงาน</button><button type="button" class="btn ${dOld?'':'sec'}" id="dGo2">ส่งเคลียร์</button></div>`:'<div class="empty">ไม่พบ RM / FG ที่ตรงกับการค้นหา</div>'}</div>`;
     $('#dHome').innerHTML=''}
   else{$('#dRes').innerHTML='';
     // ---- home widgets ----
@@ -757,15 +762,29 @@ function renderDash(){
   const rat=k=>stOf[k].cap?stOf[k].r:-1/(1+by[k].kg);
   if(!show.length)$('#dMap').innerHTML=`<div class="empty">${!keys.length?'ยังไม่มีของในคลัง นำเข้าข้อมูลที่แท็บ ข้อมูลคลัง':f==='hit'?'ของที่ค้นหาไม่ได้อยู่ใน Rack ใด':'ไม่มี Rack ในกลุ่มนี้'}</div>`;
   else if(f==='all'){const zones={};show.forEach(k=>(zones[zoneOf(k)]=zones[zoneOf(k)]||[]).push(k));
-    $('#dMap').innerHTML=`<div class="zgrid">${Object.keys(zones).sort(natural).map(z=>{const ks=zones[z];return `<div class="zone" style="--n:${Math.min(ks.length,5)}"><h3><span>${esc(z)}</span><span class="mut">${ks.length} ช่อง</span></h3><div class="cgrid">${ks.map(cell).join('')}</div></div>`}).join('')}</div>`}
+    $('#dMap').innerHTML=`<div class="zgrid">${Object.keys(zones).sort(natural).map(z=>{const ks=zones[z];return `<div class="zone" style="--n:${Math.min(ks.length,5)}"><h3><span>${esc(z)}</span><span class="mut">${ks.length} ช่อง · ${(c=>c.length===1?(c[0]?kgf(c[0])+' kg/ช่อง':'ไม่จำกัด'):'ความจุหลายค่า')([...new Set(ks.map(k=>stOf[k].cap))])}</span></h3><div class="cgrid">${ks.map(cell).join('')}</div></div>`}).join('')}</div>`}
   else{const lim=dMapMore?1e9:innerWidth<700?9:18,srt=show.slice().sort((a,b)=>rat(b)-rat(a)||natural(a,b));
     $('#dMap').innerHTML=`<div class="cgrid">${srt.slice(0,lim).map(cell).join('')}</div>${srt.length>lim?`<button type="button" class="lk" id="dMapMore">ดูอีก ${srt.length-lim} ช่อง</button>`:dMapMore&&srt.length>9?'<button type="button" class="lk" id="dMapMore">ย่อ</button>':''}<p class="mut" style="margin:4px 0 0">เรียงจากเต็มมากไปน้อย · แตะช่องเพื่อดูของและส่งเคลียร์</p>`}
   dUpd()}
 function dUpd(){const by=rackLoad();
   const el=$('#dClrInfo');if(el&&dSel){const st=rackState(dSel,by[dSel]?.kg||0),k=S.items.filter(i=>rChk.has(i.id)).reduce((a,i)=>a+(+i.kg||0),0),after=(by[dSel]?.kg||0)-k;
-    el.textContent=`เลือก ${rChk.size} ถุง ${kgf(k)} kg${st.cap?` · เหลือใน Rack ${kgf(after)} / ${kgf(st.cap)} kg${after>st.cap+0.001?' (ยังเกิน)':''}`:''}`;const g=$('#dGo');g.disabled=!rChk.size;g.textContent=rChk.size?`ส่งเคลียร์ ${rChk.size} ถุง`:'ส่งเคลียร์'}
-  const e2=$('#dSelInfo');if(e2){const k=S.items.filter(i=>dChk.has(i.id)).reduce((a,i)=>a+(+i.kg||0),0);e2.textContent=`เลือก ${dChk.size} ถุง ${kgf(k)} kg`;const g=$('#dGo2');g.disabled=!dChk.size;g.textContent=dChk.size?`ส่งเคลียร์ ${dChk.size} ถุง`:'ส่งเคลียร์';
+    el.textContent=`เลือก ${rChk.size} ถุง ${kgf(k)} kg${st.cap?` · เหลือใน Rack ${kgf(after)} / ${kgf(st.cap)} kg${after>st.cap+0.001?' (ยังเกิน)':''}`:''}`;btnSet('',rChk.size)}
+  const e2=$('#dSelInfo');if(e2){const k=S.items.filter(i=>dChk.has(i.id)).reduce((a,i)=>a+(+i.kg||0),0);e2.textContent=`เลือก ${dChk.size} ถุง ${kgf(k)} kg`;btnSet('2',dChk.size);
     const all=$('#dAllChk'),bx=[...document.querySelectorAll('#dRes [data-dk]')];if(all){all.checked=bx.length>0&&bx.every(b=>b.checked);all.indeterminate=!all.checked&&bx.some(b=>b.checked)}}}
+const jobWant=()=>new Set(S.jobs.filter(j=>j.state==='รอเบิก'&&j.want).map(j=>j.want));
+function btnSet(x,n){[['dOut','เบิกเองเลย'],['dJob','ส่งใบเบิกให้พนักงาน'],['dGo','ส่งเคลียร์']].forEach(([id,t])=>{const g=$('#'+id+x);if(!g)return;g.disabled=!n;delete g.dataset.sure;g.textContent=n?`${t} ${n} ถุง`:t})}
+async function outNow(set,note,btn){const its=S.items.filter(i=>set.has(i.id)&&i.status==='ในคลัง');if(!its.length)return;
+  if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
+  if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent=`กดอีกครั้งเพื่อเบิก ${its.length} ถุง ${kgf(sumKg(its))} kg`;return}
+  btn.disabled=true;const t=Date.now();let n=0;
+  try{for(const it of its){await put('items',it.id,{...strip(it),status:'เบิกออก',lastLoc:it.loc,loc:'',outKg:+it.kg,outBy:me(),outT:t,outFor:note});
+      await log({act:'เบิก',itemId:it.id,name:it.name,lot:it.lot||'',loc:it.loc,kgBefore:+it.kg,kgMove:+it.kg,kgAfter:0,note:['เบิกเอง',note].filter(Boolean).join(' · ')});n++}
+    toast(`เบิก ${n} ถุง ${kgf(sumKg(its))} kg แล้ว ใช้เหลือให้คืนที่แท็บ รับเข้า / คืน`);set.clear();renderDash()}catch(err){fail(err);btn.disabled=false;renderDash()}}
+async function jobNow(set,note,btn){const its=S.items.filter(i=>set.has(i.id)&&i.status==='ในคลัง');if(!its.length)return;
+  if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
+  btn.disabled=true;const t=Date.now();
+  try{for(const[n,it]of its.entries())await put('jobs',uid(),{name:it.name,lot:it.lot||'',loc:norm(it.loc),kg:+it.kg,note,by:me(),t:t+n,state:'รอเบิก',want:it.id});
+    toast(`ส่งใบเบิก ${its.length} ใบให้พนักงานแล้ว ดูได้ที่แท็บ เบิกออก`);set.clear();renderDash()}catch(err){fail(err);btn.disabled=false}}
 function sendClr(set,why,btn){const its=S.items.filter(i=>set.has(i.id)&&i.status==='ในคลัง');if(!its.length)return;
   if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
   const ows=[...new Set(its.map(own).filter(Boolean))];btn.disabled=true;
@@ -785,10 +804,12 @@ $('#v-dash').addEventListener('click',e=>{
   if(e.target.matches('input'))return;
   const go=e.target.closest('[data-go]');if(go){const g=go.dataset.go;
     if(g==='old'){dOld=!dOld||go.classList.contains('lk');dReset();renderDash();if(dOld)$('#dRes').scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(g==='cap'){document.querySelector('nav [data-v=clr]').click();cMode='req';showCMode();$('#zBox').open=true;setTimeout(()=>$('#zBox').scrollIntoView({behavior:'smooth',block:'start'}),50);return}
     document.querySelector(`nav [data-v=${g}]`)?.click();if(g==='clr'){cMode='job';showCMode()}return}
   const mf=e.target.closest('[data-mf]');if(mf){dMapF=mf.dataset.mf;dMapMore=false;renderDash();return}
   if(e.target.closest('#dMapMore')){dMapMore=!dMapMore;renderDash();return}
   if(e.target.closest('#dBack')){dSel='';renderDash();return}
+  for(const x of ['','2']){const set=x?dChk:rChk,note=()=>$('#dWhy'+x).value.trim();const o=e.target.closest('#dOut'+x);if(o){outNow(set,note(),o);return}const jb=e.target.closest('#dJob'+x);if(jb){jobNow(set,note(),jb);return}}
   if(e.target.closest('#dGo')){sendClr(rChk,[$('#dWhy').value.trim(),'Rack '+dSel].filter(Boolean).join(' · '),e.target.closest('#dGo'));return}
   if(e.target.closest('#dGo2')){sendClr(dChk,$('#dWhy2').value.trim()||(dOld?`เก็บนานเกิน ${+CR.age||0} เดือน`:''),e.target.closest('#dGo2'));return}
   if(e.target.closest('#dMore')){dAll=true;renderDash();return}
@@ -801,13 +822,13 @@ $('#v-dash').addEventListener('click',e=>{
 
 /* ---------- STOCK ---------- */
 let rackSel='',showAll=false;
-const CRD={bag:5,rack:10,keep:10,age:6,locs:'*'};const CR={...CRD};
-/* กติกาความจุ Rack: * = ทุก Rack ที่มี FG · !COD-* = ยกเว้น · FG-A1=20 = Rack นี้รับได้ 20 kg */
+const CRD={bag:5,rack:10,keep:10,age:6,locs:'*',zones:{}};const CR={...CRD};
+/* ความจุ Rack: ข้อยกเว้นราย Rack (FG-A1=20, !COD-*) > ความจุของโซน > ค่าเริ่มต้น (ถ้ามี *) */
 const fgLocs=()=>{const rs=String(CR.locs||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const neg=x[0]==='!';x=x.replace(/^!\s*/,'');const m=x.match(/^(.*?)\s*=\s*([\d.]+)$/);return{neg,p:norm(m?m[1]:x),c:m?+m[2]:null}}).filter(r=>r.p);
-  const fr=new Set(S.items.filter(i=>i.cat==='FG'&&i.status==='ในคลัง'&&i.loc).map(i=>norm(i.loc)));
-  const mt=(p,k)=>p.endsWith('*')?k.startsWith(p.slice(0,-1)):k===p;
-  const cap=k=>{k=norm(k);let c=0,sp=-1;for(const r of rs)if(mt(r.p,k)){if(r.neg)return 0;const sc=r.p.endsWith('*')?r.p.length-1:999;if(sc>=sp){sp=sc;c=r.c??(+CR.rack||0)}}return c};
-  return{size:rs.filter(r=>!r.neg).length,cap,has:(k,fg)=>(fg||fr.has(norm(k)))&&cap(k)>0}};
+  const mt=(p,k)=>p.endsWith('*')?k.startsWith(p.slice(0,-1)):k===p,zs=CR.zones||{};
+  const cap=k=>{k=norm(k);let b=null,sp=-1;for(const r of rs)if(mt(r.p,k)){if(r.neg)return 0;const sc=r.p.endsWith('*')?r.p.length-1:999;if(sc>=sp){sp=sc;b=r}}
+    if(b&&b.c!=null)return b.c;const z=zs[norm(zoneOf(k))];if(z!==undefined&&z!==''&&z!==null)return +z||0;return b?(+CR.rack||0):0};
+  return{size:rs.filter(r=>!r.neg).length+Object.values(zs).filter(v=>+v>0).length,cap,has:k=>cap(k)>0}};
 const own=i=>norm(i.list||i.owner||'');
 function rackLoad(){const by={};S.items.filter(i=>i.status==='ในคลัง'&&i.loc).forEach(i=>{const k=norm(i.loc);(by[k]=by[k]||{n:0,kg:0,names:new Set()});by[k].n++;by[k].kg+=+i.kg||0;by[k].names.add(i.name)});return by}
 function stockRows(){const q=norm($('#q').value),c=$('#fCat').value,s=$('#fSt').value,o=$('#fOwn').value;
@@ -912,13 +933,19 @@ $('#impWipe').addEventListener('click',async e=>{const seeds=S.items.filter(i=>S
   try{await writeMany(seeds,i=>del('items',i.id));for(const j of ex)await del('jobs',j.id);toast('ลบข้อมูลตัวอย่างแล้ว');e.target.hidden=true}catch(err){fail(err)}});
 /* ---------- CLEAR STOCK ---------- */
 let cTab='rack';const cChk=new Set();let cRows=[];
-const showCR=()=>{$('#cBag').value=CR.bag;$('#cRack').value=CR.rack;$('#cKeep').value=CR.keep;$('#cAge').value=CR.age;$('#cLocs').value=CR.locs||''};
+const showCR=()=>{$('#cBag').value=CR.bag;$('#cRack').value=CR.rack;$('#cKeep').value=CR.keep;$('#cAge').value=CR.age;$('#cLocs').value=CR.locs||'';renderZones()};
+function renderZones(){if(!$('#zRows'))return;const by=rackLoad(),zs=CR.zones||{},zm={};
+  new Set(S.items.flatMap(i=>[i.loc,i.lastLoc]).filter(Boolean).map(norm)).forEach(k=>{const z=norm(zoneOf(k));(zm[z]=zm[z]||{n:0,max:0}).n++;zm[z].max=Math.max(zm[z].max,by[k]?.kg||0)});
+  Object.keys(zs).forEach(z=>zm[z]=zm[z]||{n:0,max:0});const zk=Object.keys(zm).sort(natural);
+  if(zk.some(z=>document.activeElement?.dataset?.zc===z))return;
+  $('#zRows').innerHTML=zk.map(z=>{const v=zs[z]??'';return `<tr class="${v!==''?'cus':''}"><td>${esc(z)}</td><td class="num">${zm[z].n}</td><td class="num">${kgf(zm[z].max)}</td><td class="num"><input type="number" min="0" step="0.5" inputmode="decimal" data-zc="${esc(z)}" value="${esc(v)}" placeholder="${kgf(+$('#cRack').value||CR.rack)}" aria-label="ความจุต่อช่อง โซน ${esc(z)}"></td></tr>`}).join('')||'<tr><td colspan="4" class="mut">ยังไม่มี Rack ในระบบ</td></tr>';
+  const nc=Object.values(zs).filter(v=>v!==''&&v!=null).length;$('#zSum').textContent=`${zk.length} โซน${nc?` · ตั้งเอง ${nc} โซน`:''}`}
 try{Object.assign(CR,JSON.parse(localStorage.getItem('whCR')||'{}'))}catch(e){}
 showCR();
 const ageM=d=>{if(!d)return null;const [y,m,dd]=d.split('-').map(Number);const t=new Date();return (t.getFullYear()-y)*12+(t.getMonth()+1-m)+(t.getDate()<dd?-1:0)};
 const oldest=(a,b)=>String(a.date||'0').localeCompare(String(b.date||'0'));
 function clearRules(){
-  const pend=pendingIds(),ow=$('#cOwn').value;const inS=S.items.filter(i=>i.status==='ในคลัง'&&!pend.has(i.id)&&(!ow||own(i)===ow)),fl=fgLocs();if(!fl.size)CT.rack[1]='ปิดกติกาความจุ Rack อยู่ ใส่ * ในช่อง Rack ที่จำกัดความจุ เพื่อใช้กับทุก Rack';else CT.rack[1]='Rack ที่น้ำหนักรวมเกินที่รับได้ ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ';const cap=+CR.rack||0,keep=+CR.keep||0,age=+CR.age||0,R0={rack:[],lot:[],age:[],mine:[],zero:[],dup:[],ish:[]};
+  const pend=pendingIds(),ow=$('#cOwn').value;const inS=S.items.filter(i=>i.status==='ในคลัง'&&!pend.has(i.id)&&(!ow||own(i)===ow)),fl=fgLocs();if(!fl.size)CT.rack[1]='ยังไม่ได้ตั้งความจุ Rack ใส่ * ในช่องข้อยกเว้น หรือใส่ความจุตามโซน';else CT.rack[1]='Rack ที่น้ำหนักรวมเกินที่รับได้ ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ';const cap=+CR.rack||0,keep=+CR.keep||0,age=+CR.age||0,R0={rack:[],lot:[],age:[],mine:[],zero:[],dup:[],ish:[]};
   const by={};inS.filter(i=>i.loc&&fl.has(norm(i.loc))).forEach(i=>(by[norm(i.loc)]=by[norm(i.loc)]||[]).push(i));
   for(const[l,a]of Object.entries(by)){const cap=fl.cap(l);if(!(cap>0))continue;const tot=a.reduce((s,i)=>s+(+i.kg||0),0);if(tot<=cap+0.001)continue;let ex=tot-cap;
     for(const i of a.sort(oldest)){const pre=ex>0.001;R0.rack.push({id:'r:'+i.id,act:'dispose',items:[i],free:+i.kg||0,pre,title:i.name,sub:`Rack ${l} มี ${kgf(tot)} kg เกิน ${kgf(tot-cap)} kg · Lot ${i.lot||'-'} · เข้า ${dmy(i.date)||'ไม่ทราบ'}`});ex-=+i.kg||0}}
@@ -935,7 +962,7 @@ function clearRules(){
     R0.ish.push({id:'i:'+k,act:'ish',items:a,free:0,pre:false,top,title:`Ishida ${k}`,sub:`มีหลายชื่อ: ${ns.map(n=>`${n||'(ว่าง)'} ×${c[n]}`).join(', ')} → เปลี่ยนทั้งหมดเป็น "${top}"`})}
   return R0;
 }
-const CT={rack:['Rack เกินความจุ','Rack ของ FG ที่น้ำหนักรวมเกินที่รับได้ ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ'],lot:['FG เกินต่อ Lot','Lot เดียวกันเก็บเกินกำหนด ระบบเก็บถุงใหม่สุดไว้ ส่วนเกินเปลี่ยนเป็นทิ้ง (ถ้าถุงสุดท้ายเกินจะลดน้ำหนักเหลือพอดี ให้แบ่งใส่ถุงซิปใหม่)'],age:['เก็บนาน','เก็บนานเกินกำหนด เลือกเองว่าจะทิ้งรายการไหน'],mine:['เลือกเองทั้งหมด','ของในคลังทั้งหมดของเจ้าของที่เลือก (เลือกเจ้าของก่อน) ติ๊กรายการที่ต้องการให้ผู้ช่วยไปเคลียร์'],zero:['น้ำหนัก 0 ค้าง','ของหมดแล้วแต่ยังอยู่ในคลัง ปิดเป็นสถานะหมด และเอาออกจาก Rack'],dup:['ข้อมูลซ้ำ','รายการที่เหมือนกันทุกช่อง เลือกแล้วระบบลบรายการซ้ำ เหลือไว้ 1'],ish:['Ishida หลายชื่อ','1 RM = 1 Ishida แก้ให้ทุกรายการใช้ชื่อเดียวกัน']};
+const CT={rack:['Rack เกินความจุ','Rack ที่น้ำหนักรวมเกินที่รับได้ ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ'],lot:['FG เกินต่อ Lot','Lot เดียวกันเก็บเกินกำหนด ระบบเก็บถุงใหม่สุดไว้ ส่วนเกินเปลี่ยนเป็นทิ้ง (ถ้าถุงสุดท้ายเกินจะลดน้ำหนักเหลือพอดี ให้แบ่งใส่ถุงซิปใหม่)'],age:['เก็บนาน','เก็บนานเกินกำหนด เลือกเองว่าจะทิ้งรายการไหน'],mine:['เลือกเองทั้งหมด','ของในคลังทั้งหมดของเจ้าของที่เลือก (เลือกเจ้าของก่อน) ติ๊กรายการที่ต้องการให้ผู้ช่วยไปเคลียร์'],zero:['น้ำหนัก 0 ค้าง','ของหมดแล้วแต่ยังอยู่ในคลัง ปิดเป็นสถานะหมด และเอาออกจาก Rack'],dup:['ข้อมูลซ้ำ','รายการที่เหมือนกันทุกช่อง เลือกแล้วระบบลบรายการซ้ำ เหลือไว้ 1'],ish:['Ishida หลายชื่อ','1 RM = 1 Ishida แก้ให้ทุกรายการใช้ชื่อเดียวกัน']};
 let cPreFor='';
 function renderClr(){
   {const ow=[...new Set(S.items.filter(i=>i.status==='ในคลัง').map(own).filter(Boolean))].sort(natural),cur=$('#cOwn').value;$('#cOwn').innerHTML='<option value="">ทุกเจ้าของ</option>'+ow.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('')}
@@ -958,7 +985,7 @@ $('#cOwn').addEventListener('change',()=>{cPreFor='';renderClr()});
 $('#cTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(b){cTab=b.dataset.ct;renderClr()}});
 $('#cList').addEventListener('change',e=>{const c=e.target.closest('[data-cid]');if(!c)return;c.checked?cChk.add(c.dataset.cid):cChk.delete(c.dataset.cid);updSel()});
 $('#cAll').addEventListener('change',e=>{cRows.forEach(x=>e.target.checked?cChk.add(x.id):cChk.delete(x.id));document.querySelectorAll('#cList [data-cid]').forEach(c=>c.checked=e.target.checked);updSel()});
-$('#cSave').addEventListener('click',async()=>{const v={bag:+$('#cBag').value||5,rack:+$('#cRack').value||0,keep:+$('#cKeep').value||0,age:+$('#cAge').value||0,locs:$('#cLocs').value.trim()};Object.assign(CR,v);try{localStorage.setItem('whCR',JSON.stringify(CR))}catch(e){}
+$('#cSave').addEventListener('click',async()=>{const zones={};document.querySelectorAll('#zRows [data-zc]').forEach(x=>{if(x.value.trim()!=='')zones[x.dataset.zc]=+x.value});const v={bag:+$('#cBag').value||5,rack:+$('#cRack').value||0,keep:+$('#cKeep').value||0,age:+$('#cAge').value||0,locs:$('#cLocs').value.trim(),zones};Object.assign(CR,v);try{localStorage.setItem('whCR',JSON.stringify(CR))}catch(e){}
   try{if(sb)await put('config','clear',v);toast('บันทึกกติกาแล้ว')}catch(err){fail(err)}cPreFor='';renderAll();renderClr()});
 const disposeOne=async(i,kgTo,why)=>{const before=+i.kg||0,tag=`เคลียร์ทิ้ง - ${dmy(today())}${why?' '+why:''}`;
   const nx=kgTo>0?{...strip(i),kg:kgTo,remark:[i.remark,`ตัดส่วนเกิน ${kgf(before-kgTo)} kg ${dmy(today())}`].filter(Boolean).join(' · ')}:{...strip(i),kg:0,status:'ทิ้งแล้ว',lastLoc:i.loc||i.lastLoc||'',loc:'',remark:[i.remark,tag].filter(Boolean).join(' · ')};
@@ -1182,7 +1209,7 @@ $('#aiF').addEventListener('submit',e=>{e.preventDefault();ask()});
 /* ---------- tabs & boot ---------- */
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;document.body.dataset.v=b.dataset.v;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
   if(b.dataset.v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(b.dataset.v==='ai')renderChat();if(b.dataset.v==='stk')renderStk();if(b.dataset.v==='clr')showCMode()});
-function renderAll(){renderDash();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
+function renderAll(){renderDash();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
   if(P.jobId&&!S.jobs.some(j=>j.id===P.jobId&&j.state==='รอเบิก')){Object.assign(P,{jobId:null,rack:null,item:null});renderPick()}
   if(!$('#pickMain').innerHTML)renderPick();if(!$('#retMain').innerHTML)renderRet()}
 renderChat();
