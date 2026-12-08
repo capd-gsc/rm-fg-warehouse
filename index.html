@@ -822,7 +822,9 @@ $('#v-dash').addEventListener('click',e=>{
 
 /* ---------- STOCK ---------- */
 let rackSel='',showAll=false;
-const CRD={bag:5,rack:10,keep:10,age:6,locs:'*',zones:{}};const CR={...CRD};
+const CRD={bag:5,rack:10,keep:10,age:6,locs:'*, SMR2*=60',zones:{},v:2};const CR={...CRD};
+/* v2: Rack ที่ขึ้นต้นด้วย SMR2 เก็บได้ 12 ถุง × 5 kg = 60 kg (เติมให้กติกาที่บันทึกไว้ก่อน v2 ครั้งเดียว) */
+const applyCR=o=>{Object.assign(CR,o);if(!(+o.v>=2)){if(!/SMR2/i.test(CR.locs||''))CR.locs=[String(CR.locs||'').trim(),'SMR2*=60'].filter(Boolean).join(', ');CR.v=2}};
 /* ความจุ Rack: ข้อยกเว้นราย Rack (FG-A1=20, !COD-*) > ความจุของโซน > ค่าเริ่มต้น (ถ้ามี *) */
 const fgLocs=()=>{const rs=String(CR.locs||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const neg=x[0]==='!';x=x.replace(/^!\s*/,'');const m=x.match(/^(.*?)\s*=\s*([\d.]+)$/);return{neg,p:norm(m?m[1]:x),c:m?+m[2]:null}}).filter(r=>r.p);
   const mt=(p,k)=>p.endsWith('*')?k.startsWith(p.slice(0,-1)):k===p,zs=CR.zones||{};
@@ -940,7 +942,7 @@ function renderZones(){if(!$('#zRows'))return;const by=rackLoad(),zs=CR.zones||{
   if(zk.some(z=>document.activeElement?.dataset?.zc===z))return;
   $('#zRows').innerHTML=zk.map(z=>{const v=zs[z]??'';return `<tr class="${v!==''?'cus':''}"><td>${esc(z)}</td><td class="num">${zm[z].n}</td><td class="num">${kgf(zm[z].max)}</td><td class="num"><input type="number" min="0" step="0.5" inputmode="decimal" data-zc="${esc(z)}" value="${esc(v)}" placeholder="${kgf(+$('#cRack').value||CR.rack)}" aria-label="ความจุต่อช่อง โซน ${esc(z)}"></td></tr>`}).join('')||'<tr><td colspan="4" class="mut">ยังไม่มี Rack ในระบบ</td></tr>';
   const nc=Object.values(zs).filter(v=>v!==''&&v!=null).length;$('#zSum').textContent=`${zk.length} โซน${nc?` · ตั้งเอง ${nc} โซน`:''}`}
-try{Object.assign(CR,JSON.parse(localStorage.getItem('whCR')||'{}'))}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('whCR')||'null');if(o)applyCR(o)}catch(e){}
 showCR();
 const ageM=d=>{if(!d)return null;const [y,m,dd]=d.split('-').map(Number);const t=new Date();return (t.getFullYear()-y)*12+(t.getMonth()+1-m)+(t.getDate()<dd?-1:0)};
 const oldest=(a,b)=>String(a.date||'0').localeCompare(String(b.date||'0'));
@@ -985,7 +987,7 @@ $('#cOwn').addEventListener('change',()=>{cPreFor='';renderClr()});
 $('#cTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(b){cTab=b.dataset.ct;renderClr()}});
 $('#cList').addEventListener('change',e=>{const c=e.target.closest('[data-cid]');if(!c)return;c.checked?cChk.add(c.dataset.cid):cChk.delete(c.dataset.cid);updSel()});
 $('#cAll').addEventListener('change',e=>{cRows.forEach(x=>e.target.checked?cChk.add(x.id):cChk.delete(x.id));document.querySelectorAll('#cList [data-cid]').forEach(c=>c.checked=e.target.checked);updSel()});
-$('#cSave').addEventListener('click',async()=>{const zones={};document.querySelectorAll('#zRows [data-zc]').forEach(x=>{if(x.value.trim()!=='')zones[x.dataset.zc]=+x.value});const v={bag:+$('#cBag').value||5,rack:+$('#cRack').value||0,keep:+$('#cKeep').value||0,age:+$('#cAge').value||0,locs:$('#cLocs').value.trim(),zones};Object.assign(CR,v);try{localStorage.setItem('whCR',JSON.stringify(CR))}catch(e){}
+$('#cSave').addEventListener('click',async()=>{const zones={};document.querySelectorAll('#zRows [data-zc]').forEach(x=>{if(x.value.trim()!=='')zones[x.dataset.zc]=+x.value});const v={bag:+$('#cBag').value||5,rack:+$('#cRack').value||0,keep:+$('#cKeep').value||0,age:+$('#cAge').value||0,locs:$('#cLocs').value.trim(),zones,v:2};Object.assign(CR,v);try{localStorage.setItem('whCR',JSON.stringify(CR))}catch(e){}
   try{if(sb)await put('config','clear',v);toast('บันทึกกติกาแล้ว')}catch(err){fail(err)}cPreFor='';renderAll();renderClr()});
 const disposeOne=async(i,kgTo,why)=>{const before=+i.kg||0,tag=`เคลียร์ทิ้ง - ${dmy(today())}${why?' '+why:''}`;
   const nx=kgTo>0?{...strip(i),kg:kgTo,remark:[i.remark,`ตัดส่วนเกิน ${kgf(before-kgTo)} kg ${dmy(today())}`].filter(Boolean).join(' · ')}:{...strip(i),kg:0,status:'ทิ้งแล้ว',lastLoc:i.loc||i.lastLoc||'',loc:'',remark:[i.remark,tag].filter(Boolean).join(' · ')};
@@ -1217,7 +1219,7 @@ renderChat();
 const SBLIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lss=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 function syncCol(col){let a=[...M[col].values()];if(col==='logs')a=a.sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,600);S[col]=a;
-  if(col==='config'){const q=M.config.get('qr'),c=M.config.get('clear');if(q){const v={...q};delete v.id;Object.assign(QC,QD,v);showQC()}if(c){const v={...c};delete v.id;Object.assign(CR,v);showCR()}}schedule()}
+  if(col==='config'){const q=M.config.get('qr'),c=M.config.get('clear');if(q){const v={...q};delete v.id;Object.assign(QC,QD,v);showQC()}if(c){const v={...c};delete v.id;applyCR(v);showCR()}}schedule()}
 async function loadCol(col,lim){const out=[];if(lim){const {data,error}=await sb.from(TB(col)).select('id,data').order('created_at',{ascending:false}).limit(lim);if(error)throw error;out.push(...data)}
   else for(let k=0;;k+=1000){const {data,error}=await sb.from(TB(col)).select('id,data').order('id').range(k,k+999);if(error)throw error;out.push(...data);if(data.length<1000)break}
   M[col]=new Map(out.map(x=>[x.id,{...x.data,id:x.id}]));syncCol(col)}
