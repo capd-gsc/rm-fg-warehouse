@@ -155,7 +155,7 @@ body[data-v=dash] #kpi,body[data-v=mine] #kpi,body[data-v=find] #kpi,body[data-v
 .tc .no{width:28px;height:28px;border-radius:50%;background:var(--tagb);display:grid;place-items:center;font-weight:700;font-size:14px}.tc:first-of-type{border:2px solid var(--blu)}.tc:first-of-type .no{background:var(--blu);color:#fff}
 .tc .nm{font-weight:700;font-size:17px}.tc .d{font-size:13px;color:var(--mut)}.tc .k{font:600 19px "IBM Plex Mono",monospace;white-space:nowrap}
 .tclr{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--warnb);border:1.5px solid var(--warnc);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}.tclr .bar{height:8px}.tclr .bar i{background:var(--warnc)}
-.aonly{display:none}body[data-me=assistant] .roles{display:none}body[data-role=assistant] .aonly{display:inline-flex}
+.aonly{display:none}body:not([data-me=admin]) .roles,body:not([data-me=admin]) .adm{display:none!important}body[data-role=assistant] #kpi,body[data-role=assistant] #newJob,body[data-role=assistant] #cMode{display:none}.mechip.tap{cursor:pointer;border-color:var(--blu);color:var(--blu)}body[data-role=assistant] .aonly{display:inline-flex}
 .uadd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:start}.utab td{vertical-align:middle}.utab input:not([type=checkbox]),.utab select{min-height:38px;padding:6px 8px}
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}.fside{position:static}}
 @media(max-width:760px){body[data-role=assistant] header{padding-bottom:10px}body[data-role=assistant] #nav{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding-bottom:env(safe-area-inset-bottom)}
@@ -210,7 +210,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
     <button role="tab" data-v="pick" data-r="" aria-selected="false">เบิกตามใบเบิก</button>
     <button role="tab" data-v="ret" data-r="assistant" aria-selected="false">รับเข้า / คืน</button>
     <button role="tab" data-v="clr" data-r="owner assistant" aria-selected="false">เคลียร์คลัง</button>
-    <button role="tab" data-v="stock" data-r="owner staff" aria-selected="false">ข้อมูลคลัง</button>
+    <button role="tab" data-v="stock" data-r="owner" aria-selected="false">ข้อมูลคลัง</button>
     <button role="tab" data-v="stk" data-r="assistant" aria-selected="false">สติกเกอร์ QR</button>
     <button role="tab" data-v="log" data-r="owner staff assistant" aria-selected="false">ประวัติ</button>
     <button role="tab" data-v="users" data-r="admin" aria-selected="false">ผู้ใช้งาน</button>
@@ -261,7 +261,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
 
   <section class="view" id="v-dash">
     <div class="pan sov" id="dOv">
-      <div class="sovh"><h2>ภาพรวมพื้นที่เก็บ</h2><span><span class="mut" id="dOvSum"></span> <button type="button" class="lk" data-go="cap">ตั้งความจุ</button></span></div>
+      <div class="sovh"><h2>ภาพรวมพื้นที่เก็บ</h2><span><span class="mut" id="dOvSum"></span> <button type="button" class="lk adm" data-go="cap">ตั้งความจุ</button></span></div>
       <div class="sbar" id="dOvBar"></div>
       <div class="schips" id="dOvChips" role="group" aria-label="กรอง Rack ตามสถานะ"></div>
       <div id="dMap"></div>
@@ -309,6 +309,23 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
 
   <section class="view" id="v-stock">
     <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">ข้อมูลคลัง</h2><span class="mut">ดูแผนผัง Rack และค้นหาได้ที่แท็บ ภาพรวม</span></div>
+    <details class="pan adm" id="ruleBox" style="margin-bottom:14px"><summary><b>กติกาพื้นที่และความจุ Rack</b> <span class="mut">(เห็นเฉพาะผู้ดูแลระบบ)</span></summary>
+          <div style="margin-top:10px">
+          <div class="f">
+            <div><label for="cBag">ถุงซิป FG (kg/ถุง)</label><input id="cBag" type="number" step="0.5" min="0.5" value="5"></div>
+            <div><label for="cRack">ความจุเริ่มต้นต่อ Rack (kg)</label><input id="cRack" type="number" step="0.5" min="1" value="10"></div>
+            <div><label for="cKeep">เก็บ FG ต่อ Lot ไม่เกิน (kg)</label><input id="cKeep" type="number" step="0.5" min="0" value="10"></div>
+            <div><label for="cAge">เก็บนานเกิน (เดือน)</label><input id="cAge" type="number" min="1" value="6"></div>
+            <div style="grid-column:1/-1"><label for="cLocs">ข้อยกเว้นราย Rack: <b>*</b> = ทุก Rack ใช้ค่าเริ่มต้น · <b>!COD-*</b> = ไม่จำกัด · <b>FG-A1=20</b> = Rack นี้รับได้ 20 kg (คั่นด้วย ,)</label><input id="cLocs" placeholder="*, !COD-*, FG-A1=20"></div>
+          </div>
+          <details id="zBox" style="margin-top:10px"><summary><b>ความจุแยกตามโซน</b> <span class="mut" id="zSum"></span></summary>
+            <p class="mut" style="margin:6px 0">ใส่ความจุต่อ 1 ช่องของแต่ละโซน (kg) · เว้นว่าง = ใช้ค่าเริ่มต้น · 0 = ไม่จำกัด</p>
+            <div class="scroll" style="max-height:420px"><table class="ztab"><thead><tr><th>โซน</th><th class="num">ช่อง</th><th class="num">หนักสุดตอนนี้</th><th class="num">ความจุ/ช่อง</th></tr></thead><tbody id="zRows"></tbody></table></div>
+          </details>
+          <button class="btn sm" id="cSave" type="button" style="margin-top:10px">บันทึกกติกา</button>
+          <p class="mut">กติกาใช้ร่วมกันทุกเครื่อง ทุก Rack จะแสดงความจุในหน้าภาพรวมและขึ้นสีแดงเมื่อเกิน ตอนรับเข้าหรือคืนของ ระบบเตือนถ้าวางแล้วเกิน</p>
+          </div>
+    </details>
     <div class="racks" id="racks" hidden></div>
     <div class="filters">
       <input id="q" placeholder="ค้นหา ชื่อ / Lot / Ishida / Doc No. / Location" aria-label="ค้นหา">
@@ -393,31 +410,15 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
     <div class="chips" id="cMode"><button type="button" class="btn sm" data-cm="req">แจ้งเคลียร์ (เจ้าของ RM/FG)</button><button type="button" class="btn sec sm" data-cm="job">ใบงานเคลียร์ (ผู้ช่วย) <span id="cJobN"></span></button></div>
     <div id="cJobV" hidden><div class="grid2"><div><h2>ใบงานรอเคลียร์</h2><div id="cJobs"></div></div><div id="cJob"></div></div></div>
     <div id="cReqV">
-    <div class="grid2" style="grid-template-columns:minmax(0,4fr) minmax(0,8fr)">
+    <div class="grid2" style="grid-template-columns:minmax(0,3fr) minmax(0,9fr)">
       <div>
         <div class="pan" style="margin-bottom:14px"><div class="mut">เคลียร์ได้ตามกติกาด้านล่าง</div><div class="big2" id="cFree">0 kg</div><div class="mut" id="cFreeSub"></div></div>
-        <div class="pan">
-          <h2>กติกาพื้นที่</h2>
-          <div class="f">
-            <div><label for="cBag">ถุงซิป FG (kg/ถุง)</label><input id="cBag" type="number" step="0.5" min="0.5" value="5"></div>
-            <div><label for="cRack">ความจุเริ่มต้นต่อ Rack (kg)</label><input id="cRack" type="number" step="0.5" min="1" value="10"></div>
-            <div><label for="cKeep">เก็บ FG ต่อ Lot ไม่เกิน (kg)</label><input id="cKeep" type="number" step="0.5" min="0" value="10"></div>
-            <div><label for="cAge">เก็บนานเกิน (เดือน)</label><input id="cAge" type="number" min="1" value="6"></div>
-            <div style="grid-column:1/-1"><label for="cLocs">ข้อยกเว้นราย Rack: <b>*</b> = ทุก Rack ใช้ค่าเริ่มต้น · <b>!COD-*</b> = ไม่จำกัด · <b>FG-A1=20</b> = Rack นี้รับได้ 20 kg (คั่นด้วย ,)</label><input id="cLocs" placeholder="*, !COD-*, FG-A1=20"></div>
-          </div>
-          <details id="zBox" style="margin-top:10px"><summary><b>ความจุแยกตามโซน</b> <span class="mut" id="zSum"></span></summary>
-            <p class="mut" style="margin:6px 0">ใส่ความจุต่อ 1 ช่องของแต่ละโซน (kg) · เว้นว่าง = ใช้ค่าเริ่มต้น · 0 = ไม่จำกัด</p>
-            <div class="scroll" style="max-height:420px"><table class="ztab"><thead><tr><th>โซน</th><th class="num">ช่อง</th><th class="num">หนักสุดตอนนี้</th><th class="num">ความจุ/ช่อง</th></tr></thead><tbody id="zRows"></tbody></table></div>
-          </details>
-          <button class="btn sm" id="cSave" type="button" style="margin-top:10px">บันทึกกติกา</button>
-          <p class="mut">กติกาใช้ร่วมกันทุกเครื่อง ทุก Rack จะแสดงความจุในหน้าภาพรวมและขึ้นสีแดงเมื่อเกิน ตอนรับเข้าหรือคืนของ ระบบเตือนถ้าวางแล้วเกิน</p>
-        </div>
       </div>
       <div>
         <div class="row" style="margin-bottom:10px"><label for="cOwn" style="margin:0">เจ้าของ FG</label><select id="cOwn" style="width:auto;min-width:180px"></select><span class="mut">เลือกชื่อตัวเองเพื่อดูเฉพาะของตัวเอง</span></div>
         <div class="chips" id="cTabs"></div>
         <p class="mut" id="cHelp" style="margin:0 0 6px"></p>
-        <div class="row" style="justify-content:space-between;border-bottom:2px solid var(--ink);padding:6px 4px"><label class="ck"><input type="checkbox" id="cAll"> เลือกทั้งหมด</label><span class="mut" id="cSel"></span></div>
+        <div class="row" style="justify-content:space-between;border-bottom:2px solid var(--ink);padding:6px 4px"><span class="row"><label class="ck"><input type="checkbox" id="cAll"> เลือกทั้งหมด</label><button type="button" class="btn sec sm" id="cPre" hidden>ติ๊กตามที่ระบบแนะนำ</button></span><span class="mut" id="cSel"></span></div>
         <div id="cList"></div>
         <div class="f" style="margin-top:12px"><div style="grid-column:1/-1"><label for="cWhy">เหตุผล / หมายเหตุถึงผู้ช่วย (บันทึกใน Remark ตอนทิ้ง)</label><input id="cWhy" placeholder="เช่น อนุมัติโดยหัวหน้า QC 4/12"></div></div>
         <div class="row" style="margin-top:10px"><button class="btn" id="cGo" type="button" disabled>เคลียร์ที่เลือก</button><button class="btn sec" id="cCsv" type="button">ดาวน์โหลดรายการ (CSV)</button><span class="mut" id="cMsg"></span></div>
@@ -513,6 +514,13 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
   </form>
   <div id="gWait" class="mut" style="color:#14171c">กำลังเชื่อมต่อ…</div>
 </div>
+<dialog id="hDlg" aria-labelledby="hT"><form id="hF">
+  <h2 id="hT" style="margin:0">ใครใช้เครื่องนี้อยู่</h2>
+  <p class="mut" style="margin:0">พิมพ์ชื่อย่อของคุณ ประวัติการเบิกออก เก็บคืน รับเข้า และเคลียร์ จะบันทึกชื่อนี้</p>
+  <div id="hRecent" class="row"></div>
+  <div><label for="hName">ชื่อย่อ</label><input id="hName" required minlength="2" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="เช่น SOM, ต้น"></div>
+  <button class="btn" type="submit">เริ่มใช้งาน</button>
+</form></dialog>
 <dialog id="camDlg"><div style="padding:12px;display:grid;gap:10px"><div class="camBox"><video id="camV" playsinline muted></video></div><div class="mut" id="camMsg">เล็ง QR ให้อยู่ในกรอบ</div><div class="row"><button class="btn sec" type="button" id="camX">ปิดกล้อง</button><button class="btn sec sm" type="button" id="camPhoto">ถ่ายรูปแทน</button></div></div></dialog>
 <div class="toast" id="toast" style="opacity:0" role="status"></div>
 
@@ -544,6 +552,16 @@ const DOMAIN=String(window.WH_CONFIG?.allowedDomain||'scg.com').toLowerCase();
 let ME=null,BC=null;
 const ROLE_TH={owner:'เจ้าของ RM/FG',staff:'พนักงาน',assistant:'ผู้ช่วยคลัง',admin:'ผู้ดูแลระบบ'};
 const me=()=>who.value.trim()||(ME?.email||'').split('@')[0];
+const HELPER_H=12;/* ชื่อย่อผู้ช่วยหมดอายุหลัง 12 ชม. (1 กะ) */
+function askHelper(){const rec=JSON.parse(lsg('whHelpers')||'[]');$('#hRecent').innerHTML=rec.length?'<span class="mut">ล่าสุด:</span>'+rec.map(n=>`<button type="button" class="btn sec sm" data-hn="${esc(n)}">${esc(n)}</button>`).join(''):'';
+  $('#hName').value='';if(!$('#hDlg').open)$('#hDlg').showModal();setTimeout(()=>$('#hName').focus(),30)}
+function setHelper(n){n=n.trim().toUpperCase();lss('whHelper',JSON.stringify({n,t:Date.now()}));const rec=JSON.parse(lsg('whHelpers')||'[]').filter(x=>x!==n);rec.unshift(n);lss('whHelpers',JSON.stringify(rec.slice(0,8)));
+  who.value=n;$('#meChip').textContent=`${n} · ผู้ช่วยคลัง (เปลี่ยนคน)`;$('#hDlg').close();toast(`สวัสดี ${n}`)}
+function helperOk(){try{const h=JSON.parse(lsg('whHelper')||'null');if(h&&h.n&&Date.now()-h.t<HELPER_H*36e5){who.value=h.n;$('#meChip').textContent=`${h.n} · ผู้ช่วยคลัง (เปลี่ยนคน)`;return true}}catch(e){}return false}
+$('#hF').addEventListener('submit',e=>{e.preventDefault();const n=$('#hName').value.trim();if(n.length>=2)setHelper(n)});
+$('#hRecent').addEventListener('click',e=>{const b=e.target.closest('[data-hn]');if(b)setHelper(b.dataset.hn)});
+$('#hDlg').addEventListener('cancel',e=>e.preventDefault());
+$('#meChip').addEventListener('click',()=>{if(ME?.role==='assistant')askHelper()});
 
 /* ---------- local fallback (preview without shared db) ---------- */
 const SEED=()=>{const d='2025-06-15',I=(name,loc,kg,type,o={})=>({id:uid(),cat:'RM',name,lot:'',loc,kg,type,owner:'',date:d,remark:'',ishida:'',status:'ในคลัง',qr:'',lastLoc:'',...o});
@@ -564,7 +582,7 @@ async function put(col,id,data){
 const bc=(col,id,op)=>{try{BC?.send({type:'broadcast',event:'chg',payload:{col,id,op}})}catch(e){}};
 async function del(col,id){if(sb){M[col].delete(id);syncCol(col);const {error}=await sb.from(TB(col)).delete().eq('id',id);if(error)throw error;bc(col,id,'del');return}S[col]=S[col].filter(x=>x.id!==id);saveLocal();schedule()}
 const strip=o=>{const c={...o};delete c.id;return c};
-async function log(e){const id=uid();await put('logs',id,{t:Date.now(),by:me()||'-',...e})}
+async function log(e){const id=uid();await put('logs',id,{t:Date.now(),by:me()||'-',acct:ME?.email||'',...e})}
 const fail=e=>{console.error(e);toast(/JWT|auth|permission|policy/i.test(e?.message||'')?'สิทธิ์ไม่พอหรือหมดเวลาเข้าระบบ ลองเข้าสู่ระบบใหม่':'บันทึกไม่สำเร็จ ลองอีกครั้ง'+(e?.message?' ('+e.message+')':''))};
 
 /* ---------- lookup ---------- */
@@ -895,7 +913,7 @@ $('#v-dash').addEventListener('click',e=>{
   if(e.target.matches('input'))return;
   const go=e.target.closest('[data-go]');if(go){const g=go.dataset.go;
     if(g==='old'){dOld=!dOld||go.classList.contains('lk');dReset();renderDash();if(dOld)$('#dRes').scrollIntoView({behavior:'smooth',block:'start'});return}
-    if(g==='cap'){document.querySelector('nav [data-v=clr]').click();cMode='req';showCMode();$('#zBox').open=true;setTimeout(()=>$('#zBox').scrollIntoView({behavior:'smooth',block:'start'}),50);return}
+    if(g==='cap'){showView('stock');$('#ruleBox').open=true;$('#zBox').open=true;setTimeout(()=>$('#ruleBox').scrollIntoView({behavior:'smooth',block:'start'}),50);return}
     document.querySelector(`nav [data-v=${g}]`)?.click();if(g==='clr'){cMode='job';showCMode()}return}
   const mf=e.target.closest('[data-mf]');if(mf){dMapF=mf.dataset.mf;dMapMore=false;renderDash();return}
   if(e.target.closest('#dMapMore')){dMapMore=!dMapMore;renderDash();return}
@@ -1038,7 +1056,7 @@ showCR();
 const ageM=d=>{if(!d)return null;const [y,m,dd]=d.split('-').map(Number);const t=new Date();return (t.getFullYear()-y)*12+(t.getMonth()+1-m)+(t.getDate()<dd?-1:0)};
 const oldest=(a,b)=>String(a.date||'0').localeCompare(String(b.date||'0'));
 function clearRules(){
-  const pend=pendingIds(),ow=$('#cOwn').value;const inS=S.items.filter(i=>i.status==='ในคลัง'&&!pend.has(i.id)&&(!ow||own(i)===ow)),fl=fgLocs();if(!fl.size)CT.rack[1]='ยังไม่ได้ตั้งความจุ Rack ใส่ * ในช่องข้อยกเว้น หรือใส่ความจุตามโซน';else CT.rack[1]='Rack ที่น้ำหนักรวมเกินที่รับได้ ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ';const cap=+CR.rack||0,keep=+CR.keep||0,age=+CR.age||0,R0={rack:[],lot:[],age:[],mine:[],zero:[],dup:[],ish:[]};
+  const pend=pendingIds(),ow=$('#cOwn').value;const inS=S.items.filter(i=>i.status==='ในคลัง'&&!pend.has(i.id)&&(!ow||own(i)===ow)),fl=fgLocs();if(!fl.size)CT.rack[1]='ยังไม่ได้ตั้งความจุ Rack ใส่ * ในช่องข้อยกเว้น หรือใส่ความจุตามโซน';else CT.rack[1]='Rack ที่น้ำหนักรวมเกินที่รับได้ ป้าย แนะนำ คือถุงเก่าสุดที่ถ้าเอาออกแล้ว Rack จะพอดีความจุ';const cap=+CR.rack||0,keep=+CR.keep||0,age=+CR.age||0,R0={rack:[],lot:[],age:[],mine:[],zero:[],dup:[],ish:[]};
   const by={};inS.filter(i=>i.loc&&fl.has(norm(i.loc))).forEach(i=>(by[norm(i.loc)]=by[norm(i.loc)]||[]).push(i));
   for(const[l,a]of Object.entries(by)){const cap=fl.cap(l);if(!(cap>0))continue;const tot=a.reduce((s,i)=>s+(+i.kg||0),0);if(tot<=cap+0.001)continue;let ex=tot-cap;
     for(const i of a.sort(oldest)){const pre=ex>0.001;R0.rack.push({id:'r:'+i.id,act:'dispose',items:[i],free:+i.kg||0,pre,title:i.name,sub:`Rack ${l} มี ${kgf(tot)} kg เกิน ${kgf(tot-cap)} kg · Lot ${i.lot||'-'} · เข้า ${dmy(i.date)||'ไม่ทราบ'}`});ex-=+i.kg||0}}
@@ -1055,16 +1073,17 @@ function clearRules(){
     R0.ish.push({id:'i:'+k,act:'ish',items:a,free:0,pre:false,top,title:`Ishida ${k}`,sub:`มีหลายชื่อ: ${ns.map(n=>`${n||'(ว่าง)'} ×${c[n]}`).join(', ')} → เปลี่ยนทั้งหมดเป็น "${top}"`})}
   return R0;
 }
-const CT={rack:['Rack เกินความจุ','Rack ที่น้ำหนักรวมเกินที่รับได้ ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ'],lot:['FG เกินต่อ Lot','Lot เดียวกันเก็บเกินกำหนด ระบบเก็บถุงใหม่สุดไว้ ส่วนเกินเปลี่ยนเป็นทิ้ง (ถ้าถุงสุดท้ายเกินจะลดน้ำหนักเหลือพอดี ให้แบ่งใส่ถุงซิปใหม่)'],age:['เก็บนาน','เก็บนานเกินกำหนด เลือกเองว่าจะทิ้งรายการไหน'],mine:['เลือกเองทั้งหมด','ของในคลังทั้งหมดของเจ้าของที่เลือก (เลือกเจ้าของก่อน) ติ๊กรายการที่ต้องการให้ผู้ช่วยไปเคลียร์'],zero:['น้ำหนัก 0 ค้าง','ของหมดแล้วแต่ยังอยู่ในคลัง ปิดเป็นสถานะหมด และเอาออกจาก Rack'],dup:['ข้อมูลซ้ำ','รายการที่เหมือนกันทุกช่อง เลือกแล้วระบบลบรายการซ้ำ เหลือไว้ 1'],ish:['Ishida หลายชื่อ','1 RM = 1 Ishida แก้ให้ทุกรายการใช้ชื่อเดียวกัน']};
-let cPreFor='';
+const CT={rack:['Rack เกินความจุ','Rack ที่น้ำหนักรวมเกินที่รับได้ ป้าย แนะนำ คือถุงเก่าสุดที่ถ้าเอาออกแล้ว Rack จะพอดีความจุ'],lot:['FG เกินต่อ Lot','Lot เดียวกันเก็บเกินกำหนด ระบบเก็บถุงใหม่สุดไว้ ส่วนเกินเปลี่ยนเป็นทิ้ง (ถ้าถุงสุดท้ายเกินจะลดน้ำหนักเหลือพอดี ให้แบ่งใส่ถุงซิปใหม่)'],age:['เก็บนาน','เก็บนานเกินกำหนด เลือกเองว่าจะทิ้งรายการไหน'],mine:['เลือกเองทั้งหมด','ของในคลังทั้งหมดของเจ้าของที่เลือก (เลือกเจ้าของก่อน) ติ๊กรายการที่ต้องการให้ผู้ช่วยไปเคลียร์'],zero:['น้ำหนัก 0 ค้าง','ของหมดแล้วแต่ยังอยู่ในคลัง ปิดเป็นสถานะหมด และเอาออกจาก Rack'],dup:['ข้อมูลซ้ำ','รายการที่เหมือนกันทุกช่อง เลือกแล้วระบบลบรายการซ้ำ เหลือไว้ 1'],ish:['Ishida หลายชื่อ','1 RM = 1 Ishida แก้ให้ทุกรายการใช้ชื่อเดียวกัน']};
+let cPreFor='',cOwnInit=0;
 function renderClr(){
-  {const ow=[...new Set(S.items.filter(i=>i.status==='ในคลัง').map(own).filter(Boolean))].sort(natural),cur=$('#cOwn').value;$('#cOwn').innerHTML='<option value="">ทุกเจ้าของ</option>'+ow.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('')}
+  {const ow=[...new Set(S.items.filter(i=>i.status==='ในคลัง').map(own).filter(Boolean))].sort(natural),mine=lsg('whMineOwn')||norm(me());let cur=$('#cOwn').value;if(!cOwnInit&&ow.length){cOwnInit=1;if(ow.includes(mine))cur=mine}$('#cOwn').innerHTML='<option value="">ทุกเจ้าของ</option>'+ow.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('')}
   const R0=clearRules();cRows=R0[cTab]||[];
-  if(cPreFor!==cTab+cRows.length){cChk.clear();cRows.filter(x=>x.pre).forEach(x=>cChk.add(x.id));cPreFor=cTab+cRows.length}
+  if(cPreFor!==cTab+cRows.length+$('#cOwn').value){cChk.clear();cPreFor=cTab+cRows.length+$('#cOwn').value}
+  {const np=cRows.filter(x=>x.pre).length;$('#cPre').hidden=!np;$('#cPre').textContent=`ติ๊กตามที่ระบบแนะนำ ${np} รายการ`}
   for(const id of [...cChk])if(!cRows.some(x=>x.id===id))cChk.delete(id);
   $('#cTabs').innerHTML=Object.entries(CT).map(([k,[t]])=>`<button type="button" class="btn sm${k===cTab?'':' sec'}" data-ct="${k}">${t} ${R0[k].length}</button>`).join('');
   $('#cHelp').textContent=CT[cTab][1];
-  $('#cList').innerHTML=cRows.length?cRows.slice(0,400).map(x=>`<label class="crow"><input type="checkbox" data-cid="${esc(x.id)}"${cChk.has(x.id)?' checked':''}><span><b>${esc(x.title)}</b><br><span class="mut">${esc(x.sub)}</span></span><span class="kg">${x.free?'−'+kgf(x.free)+' kg':''}</span></label>`).join('')+(cRows.length>400?`<p class="mut">แสดง 400 แรกจาก ${cRows.length}</p>`:''):'<div class="empty" style="margin-top:10px">ไม่มีรายการในหมวดนี้</div>';
+  $('#cList').innerHTML=cRows.length?cRows.slice(0,400).map(x=>`<label class="crow"><input type="checkbox" data-cid="${esc(x.id)}"${cChk.has(x.id)?' checked':''}><span><b>${esc(x.title)}</b>${x.pre?' <span class="st out">แนะนำ</span>':''}<br><span class="mut">${esc(x.sub)}</span></span><span class="kg">${x.free?'−'+kgf(x.free)+' kg':''}</span></label>`).join('')+(cRows.length>400?`<p class="mut">แสดง 400 แรกจาก ${cRows.length}</p>`:''):'<div class="empty" style="margin-top:10px">ไม่มีรายการในหมวดนี้</div>';
   updSel();
   const allFree=R0.rack.filter(x=>x.pre).reduce((s,x)=>s+x.free,0)+R0.lot.reduce((s,x)=>s+x.free,0);
   $('#cFree').textContent=kgf(allFree)+' kg';$('#cFreeSub').textContent=`Rack เกินความจุ ${new Set(R0.rack.map(x=>x.sub.split(' ')[1])).size} ช่อง · FG เกินต่อ Lot ${R0.lot.length} Lot · เก็บนาน ${R0.age.length} รายการ · น้ำหนัก 0 ค้าง ${R0.zero.length}`;
@@ -1075,6 +1094,7 @@ function updSel(){
   $('#cGo').disabled=!sel.length;$('#cGo').textContent=cTab==='dup'?'ลบรายการซ้ำ':cTab==='zero'?'ปิดเป็นหมด':cTab==='ish'?'แก้ชื่อให้ตรงกัน':'ส่งใบงานให้ผู้ช่วยเคลียร์';
 }
 $('#cOwn').addEventListener('change',()=>{cPreFor='';renderClr()});
+$('#cPre').addEventListener('click',()=>{cRows.filter(x=>x.pre).forEach(x=>cChk.add(x.id));renderClr()});
 $('#cTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(b){cTab=b.dataset.ct;renderClr()}});
 $('#cList').addEventListener('change',e=>{const c=e.target.closest('[data-cid]');if(!c)return;c.checked?cChk.add(c.dataset.cid):cChk.delete(c.dataset.cid);updSel()});
 $('#cAll').addEventListener('change',e=>{cRows.forEach(x=>e.target.checked?cChk.add(x.id):cChk.delete(x.id));document.querySelectorAll('#cList [data-cid]').forEach(c=>c.checked=e.target.checked);updSel()});
@@ -1460,7 +1480,8 @@ function setRole(r,keepView){ROLE=r;document.body.dataset.role=r;lss('whRole',r)
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showView(b.dataset.v)});
 $('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b)setRole(b.dataset.role)});
 function setMe(u){ME=u;document.body.dataset.me=u.role;who.value=(u.name||u.email.split('@')[0]).trim();$('#meChip').textContent=`${who.value} · ${ROLE_TH[u.role]||u.role}`;$('#meChip').title=u.email||'';
-  const r=u.role==='assistant'?'assistant':lsg('whRole')||(u.role==='admin'?'owner':u.role);setRole(['owner','staff','assistant'].includes(r)?r:'owner')}
+  $('#meChip').classList.toggle('tap',u.role==='assistant');if(u.role==='assistant'&&!helperOk())setTimeout(askHelper,50);
+  const r=u.role==='admin'?(lsg('whRole')||'owner'):u.role;setRole(['owner','staff','assistant'].includes(r)?r:'owner')}
 function renderAll(){renderDash();renderMine();renderFind();renderTask();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
   if(P.jobId&&!S.jobs.some(j=>j.id===P.jobId&&j.state==='รอเบิก')){Object.assign(P,{jobId:null,rack:null,item:null});renderPick()}
   if(!$('#pickMain').innerHTML)renderPick();if(!$('#retMain').innerHTML)renderRet()}
@@ -1495,7 +1516,7 @@ async function boot(){
   let url=String(window.WH_CONFIG?.supabaseUrl||lsg('whSbUrl')).trim(),key=String(window.WH_CONFIG?.supabaseKey||lsg('whSbKey')).trim();
   if(!/^https?:/i.test(url)&&/^https?:/i.test(key))[url,key]=[key,url];
   url=url.replace(/\/(rest|auth)\/v1\/?.*$/i,'').replace(/\/+$/,'');
-  if(lsg('whDemoMode')==='1'&&!url){gate(null);loadLocal();$('#mode').textContent='โหมดทดลองในเครื่องนี้';setMe({email:'demo@'+DOMAIN,name:lsg('whName')||'ทดลอง',role:'admin'});renderAll();return}
+  if(lsg('whDemoMode')==='1'&&!url){gate(null);loadLocal();$('#mode').textContent='โหมดทดลองในเครื่องนี้';setMe({email:'demo@'+DOMAIN,name:lsg('whName')||'ทดลอง',role:lsg('whDemoRole')||'admin'});renderAll();return}
   if(!url||!key){gate('gSetup');return}
   if(/^sb_secret_/.test(key)||(()=>{try{return JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch(e){return false}})()){gate('gSetup');$('#gErr1').innerHTML='<div class="msg bad">นี่คือ service_role / secret key ห้ามใช้ในหน้าเว็บ ให้ใช้ anon / publishable key แทน และควรเปลี่ยน (rotate) key นั้นใน Supabase</div>';return}
   gate('gWait');
