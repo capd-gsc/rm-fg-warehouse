@@ -111,7 +111,7 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 .sug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--head);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:9;max-width:92vw;transition:opacity .2s}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-body[data-v=dash] #kpi{display:none}
+body[data-v=dash] #kpi,body[data-v=mine] #kpi,body[data-v=find] #kpi,body[data-v=task] #kpi,body[data-v=users] #kpi{display:none}
 .brand{width:14px;height:22px;border-radius:3px;background:var(--acc);box-shadow:8px 0 0 var(--head);margin-inline-end:10px;flex:none}
 .dsearch{display:flex;gap:8px}.dsearch input{font-size:18px;min-height:52px;border-width:2px}
 .dfil{margin:10px 0 16px;gap:10px}.dfil select{width:auto;min-width:150px;max-width:260px}
@@ -135,6 +135,32 @@ body[data-v=dash] #kpi{display:none}
 .zgrid{display:flex;flex-wrap:wrap;gap:14px 18px}.zgrid .zone{flex:1 1 calc(var(--n,1)*118px + (var(--n,1) - 1)*8px);min-width:118px;max-width:100%}
 .zgrid .zone h3{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}.zgrid .zone h3 .mut{font-weight:400;font-size:12px}
 .ztab td,.ztab th{padding:6px 8px}.ztab input{width:90px;text-align:end;padding:6px 8px;min-height:36px}.ztab tr.cus td:first-child{font-weight:600}
+.roles{margin-inline:auto}.roles button{min-height:38px;padding:0 14px}.roles button[aria-pressed=true]{background:var(--blub);color:var(--blu);font-weight:700}
+.mechip{color:var(--ink);font-weight:600}.nb{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:var(--bad);color:#fff;font:700 12px/20px "IBM Plex Mono",monospace;text-align:center}.nb:empty{display:none}
+.hx{font-size:26px;margin:2px 0 0}.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.tile.warn{background:var(--warnb);border-color:var(--warnc)}.tile.warn .l,.tile.warn .v,.tile.warn .s{color:var(--warn)}.tile.bad{background:var(--badb);border-color:var(--bad)}.tile.bad .l,.tile.bad .v,.tile.bad .s{color:var(--bad)}
+.mgrid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:14px}.mlist{flex:999 1 620px;min-width:0}.mside{flex:1 1 300px;min-width:0;display:grid;gap:14px}.mside h2{font-size:17px}
+.rb{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-inline:0;border-top:0;text-align:start;color:var(--ink);font:inherit;cursor:pointer}.rb:last-child{border-bottom:0}.rb .bar{margin-top:0;height:8px}.rb.over .bar i{background:var(--bad)}.rb.warn .bar i{background:var(--warnc)}
+.rb .rh{display:flex;justify-content:space-between;gap:8px}.rb.over .pc{color:var(--bad);font-weight:700}.rb.warn .pc{color:var(--warn);font-weight:700}
+.jb{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;margin-bottom:8px;border:0;width:100%;text-align:start;font:inherit;color:var(--ink);cursor:pointer}.jb b.n{font:600 20px "IBM Plex Mono",monospace}.jb.b{background:var(--blub)}.jb.b b.n{color:var(--blu)}.jb.w{background:var(--warnb)}.jb.w b.n{color:var(--warn)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:20px;align-items:start}.fside{display:grid;gap:14px;position:sticky;top:12px}
+.fr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:start;background:var(--bg);color:var(--ink);font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.fr:hover{border-color:var(--mut)}.fr.sel{border-color:var(--blu);box-shadow:inset 0 0 0 1px var(--blu)}.fr.dim{opacity:.6;cursor:default}
+.rbox{background:var(--head);color:#fff;border-radius:10px;padding:6px 8px;text-align:center;line-height:1.15}.rbox small{display:block;font-size:11px;opacity:.75}.rbox b{font:600 15px "IBM Plex Mono",monospace;word-break:break-all}.fr.dim .rbox{background:var(--tagb);color:var(--ink)}
+.fr .k{font:600 20px "IBM Plex Mono",monospace;white-space:nowrap}.fr .d{font-size:13px;color:var(--mut)}
+.tscan{background:var(--head);color:#fff;border-radius:16px;padding:14px;display:grid;gap:10px;margin-bottom:12px}.tscan .sr input{background:#fff;color:#1b2430;border-color:#6b7686}
+.cam.tbig{min-height:64px;border:0;border-radius:14px;background:var(--acc);color:#1b2430;font:700 18px "IBM Plex Sans Thai",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.ttabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.ttabs button{min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px "IBM Plex Sans Thai",sans-serif;cursor:pointer}.ttabs button[aria-pressed=true]{border:2px solid var(--blu);background:var(--blub);color:var(--blu);font-weight:700}
+.tc{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:start;background:var(--bg);color:var(--ink);font:inherit;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+.tc .no{width:28px;height:28px;border-radius:50%;background:var(--tagb);display:grid;place-items:center;font-weight:700;font-size:14px}.tc:first-of-type{border:2px solid var(--blu)}.tc:first-of-type .no{background:var(--blu);color:#fff}
+.tc .nm{font-weight:700;font-size:17px}.tc .d{font-size:13px;color:var(--mut)}.tc .k{font:600 19px "IBM Plex Mono",monospace;white-space:nowrap}
+.tclr{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--warnb);border:1.5px solid var(--warnc);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}.tclr .bar{height:8px}.tclr .bar i{background:var(--warnc)}
+.aonly{display:none}body[data-me=assistant] .roles{display:none}body[data-role=assistant] .aonly{display:inline-flex}
+.uadd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:start}.utab td{vertical-align:middle}.utab input:not([type=checkbox]),.utab select{min-height:38px;padding:6px 8px}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}.fside{position:static}}
+@media(max-width:760px){body[data-role=assistant] header{padding-bottom:10px}body[data-role=assistant] #nav{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding-bottom:env(safe-area-inset-bottom)}
+  body[data-role=assistant] #nav button{min-height:58px;padding:4px 2px;font-size:13px;border-bottom:0;border-top:3px solid transparent;white-space:normal;line-height:1.2}body[data-role=assistant] #nav button[aria-selected=true]{border-top-color:var(--blu)}
+  body[data-role=assistant] main{padding-bottom:96px}body[data-role=assistant] .toast{bottom:84px}body[data-role=assistant] #nav{overflow:visible}body[data-role=assistant] #nav button{min-width:0;padding-inline:2px}body[data-role=assistant] #mode{display:none}.roles{order:3;width:100%;margin:0}.roles button{flex:1;font-size:14px;white-space:nowrap;padding:0 6px}}
 .kstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}
 .tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:start;color:var(--ink);font:inherit}
 button.tile{cursor:pointer}button.tile:hover{border-color:var(--mut)}button.tile[aria-pressed=true]{border-color:var(--blu);box-shadow:inset 0 0 0 1px var(--blu)}
@@ -168,25 +194,72 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body data-v="dash">
+<body data-v="dash" data-role="owner">
 <header>
   <div class="top">
-    <h1><span class="brand" aria-hidden="true"></span>คลัง RM / FG เบิก-คืน</h1>
-    <div class="who"><label for="who" style="margin:0">ผู้ทำรายการ</label><input id="who" placeholder="ชื่อผู้ช่วย"><button type="button" class="chip" id="themeT" title="สลับธีมสว่าง / มืด">ธีมมืด</button><span class="chip" id="mode">กำลังเชื่อมต่อ…</span><button type="button" class="chip" id="logout" hidden style="border:0;cursor:pointer">ออกจากระบบ</button></div>
+    <h1><span class="brand" aria-hidden="true"></span>คลัง RM / FG</h1>
+    <div class="seg roles" id="roleSeg" role="group" aria-label="มุมมองตามบทบาท"><button type="button" data-role="owner" aria-pressed="false">เจ้าของ RM/FG</button><button type="button" data-role="staff" aria-pressed="false">พนักงาน</button><button type="button" data-role="assistant" aria-pressed="false">ผู้ช่วยคลัง</button></div>
+    <div class="who"><input id="who" type="hidden"><span class="chip mechip" id="meChip"></span><button type="button" class="chip" id="themeT" title="สลับธีมสว่าง / มืด">ธีมมืด</button><span class="chip" id="mode">กำลังเชื่อมต่อ…</span><button type="button" class="chip" id="logout" hidden style="border:0;cursor:pointer">ออกจากระบบ</button></div>
   </div>
   <div class="kpi" id="kpi"></div>
-  <nav role="tablist">
-    <button role="tab" data-v="dash" aria-selected="true">ภาพรวม</button>
-    <button role="tab" data-v="pick" aria-selected="false">เบิกออก</button>
-    <button role="tab" data-v="ret" aria-selected="false">รับเข้า / คืน</button>
-    <button role="tab" data-v="stock" aria-selected="false">ข้อมูลคลัง</button>
-    <button role="tab" data-v="stk" aria-selected="false">สติกเกอร์ QR</button>
-    <button role="tab" data-v="clr" aria-selected="false">เคลียร์คลัง</button>
-    <button role="tab" data-v="log" aria-selected="false">ประวัติ</button>
+  <nav role="tablist" id="nav">
+    <button role="tab" data-v="mine" data-r="owner" aria-selected="false">ของของฉัน</button>
+    <button role="tab" data-v="find" data-r="staff" aria-selected="false">หาของ / ออกใบเบิก</button>
+    <button role="tab" data-v="task" data-r="assistant" aria-selected="false">งาน<span class="nb" id="tNb"></span></button>
+    <button role="tab" data-v="dash" data-r="owner staff" aria-selected="false">ภาพรวมคลัง</button>
+    <button role="tab" data-v="pick" data-r="" aria-selected="false">เบิกตามใบเบิก</button>
+    <button role="tab" data-v="ret" data-r="assistant" aria-selected="false">รับเข้า / คืน</button>
+    <button role="tab" data-v="clr" data-r="owner assistant" aria-selected="false">เคลียร์คลัง</button>
+    <button role="tab" data-v="stock" data-r="owner staff" aria-selected="false">ข้อมูลคลัง</button>
+    <button role="tab" data-v="stk" data-r="assistant" aria-selected="false">สติกเกอร์ QR</button>
+    <button role="tab" data-v="log" data-r="owner staff assistant" aria-selected="false">ประวัติ</button>
+    <button role="tab" data-v="users" data-r="admin" aria-selected="false">ผู้ใช้งาน</button>
   </nav>
 </header>
 <main>
-  <section class="view on" id="v-dash">
+  <section class="view" id="v-mine">
+    <div class="mhead"><div><div class="mut" id="mHello"></div><h2 class="hx">ของของฉันในคลัง</h2></div><div class="row"><label for="mOwn" class="mut" style="margin:0">ดูของของ</label><select id="mOwn" style="width:auto;min-width:160px"></select></div></div>
+    <div class="kstrip" id="mK"></div>
+    <div class="dsearch"><input id="mQ" type="search" placeholder="ค้นหาของของฉัน: ชื่อ, Lot, สี, Rack หรือยิง QR" autocomplete="off" enterkeyhint="search" aria-label="ค้นหาของของฉัน"><button type="button" class="cam" data-for="mQ">สแกนกล้อง</button></div>
+    <div class="mgrid">
+      <section class="pan mlist">
+        <div class="row" style="margin-bottom:8px"><h2 style="margin:0 auto 0 0">รายการของฉัน</h2><div class="schips" id="mChips" role="group" aria-label="กรองรายการ" style="margin:0"></div></div>
+        <div id="mTab"></div>
+      </section>
+      <aside class="mside">
+        <section class="pan" id="mRacks"></section>
+        <section class="pan" id="mJobs"></section>
+        <section class="pan" id="mSug"></section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-find">
+    <div class="fgrid">
+      <div>
+        <h2 class="hx">หาของ</h2>
+        <div class="dsearch"><input id="fQ" type="search" placeholder="ค้นหา RM / FG: ชื่อ, Lot, Ishida, สี, เจ้าของ หรือยิง QR" autocomplete="off" enterkeyhint="search" aria-label="ค้นหา RM / FG"><button type="button" class="cam" data-for="fQ">สแกนกล้อง</button></div>
+        <div class="row dfil"><div class="seg" id="fCatS" role="group" aria-label="ประเภท"><button type="button" data-c="" aria-pressed="true">ทั้งหมด</button><button type="button" data-c="RM" aria-pressed="false">RM</button><button type="button" data-c="FG" aria-pressed="false">FG</button></div><span class="mut" id="fInfo"></span></div>
+        <div id="fRes"></div>
+      </div>
+      <aside class="fside">
+        <section class="pan" id="fForm"></section>
+        <section class="pan" id="fMine"></section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-task">
+    <div class="tscan">
+      <button type="button" class="cam tbig" data-for="tQ"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/></svg>สแกน QR (ถุง หรือ Rack)</button>
+      <div class="sr"><input id="tQ" data-scan autocomplete="off" autocapitalize="characters" placeholder="หรือยิงด้วยเครื่องสแกน / พิมพ์รหัส" enterkeyhint="done" aria-label="รหัสถุงหรือ Rack"></div>
+      <div id="tMsg"></div>
+    </div>
+    <div class="ttabs" id="tTabs" role="group" aria-label="ประเภทงาน"></div>
+    <div id="tList"></div>
+  </section>
+
+  <section class="view" id="v-dash">
     <div class="pan sov" id="dOv">
       <div class="sovh"><h2>ภาพรวมพื้นที่เก็บ</h2><span><span class="mut" id="dOvSum"></span> <button type="button" class="lk" data-go="cap">ตั้งความจุ</button></span></div>
       <div class="sbar" id="dOvBar"></div>
@@ -202,9 +275,10 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
   </section>
 
   <section class="view" id="v-pick">
+    <button type="button" class="btn sec sm aonly" id="pBack" style="margin-bottom:12px">← กลับไปหน้างาน</button>
     <div class="grid2">
       <div id="pickSide">
-        <h2>ใบเบิกรอหยิบ</h2>
+        <h2>ใบเบิกรอเบิก</h2>
         <div id="queue"></div>
         <details class="pan" id="newJob" style="margin-top:14px">
           <summary>แจ้งเบิกใหม่ (พนักงานผลิต)</summary>
@@ -352,6 +426,21 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
     </div>
   </section>
 
+  <section class="view" id="v-users">
+    <div class="pan">
+      <h2>ผู้ใช้งาน</h2>
+      <p class="mut" style="margin-top:0">เพิ่มอีเมล @scg.com ของคนที่ใช้ระบบ คนในรายชื่อเข้าได้ด้วยการกรอกอีเมลอย่างเดียว · <b>ชื่อ</b> ใช้เป็นชื่อผู้ทำรายการ และสำหรับเจ้าของ RM/FG ต้องตรงกับช่องเจ้าของในข้อมูลคลัง (เช่น YIM)</p>
+      <form id="uAdd" class="uadd">
+        <div style="grid-column:1/-1"><label for="uEm">อีเมล (ใส่ได้หลายคน ขึ้นบรรทัดใหม่หรือคั่นด้วย ,)</label><textarea id="uEm" rows="2" placeholder="name@scg.com"></textarea></div>
+        <div><label for="uNm">ชื่อ (ว่าง = ใช้ชื่อหน้า @)</label><input id="uNm" placeholder="เช่น YIM"></div>
+        <div><label for="uRole">บทบาท</label><select id="uRole"><option value="owner">เจ้าของ RM/FG</option><option value="staff" selected>พนักงาน (หาของ / ออกใบเบิก)</option><option value="assistant">ผู้ช่วยคลัง</option><option value="admin">ผู้ดูแลระบบ</option></select></div>
+        <div style="align-self:end"><button class="btn" id="uGo">เพิ่มผู้ใช้</button></div>
+      </form>
+      <div id="uMsg"></div>
+      <div id="uList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
   <section class="view" id="v-log">
     <div class="kpi" id="today" style="margin:0 0 14px"></div>
     <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><input id="lq" placeholder="ค้นหาในประวัติ" aria-label="ค้นหาในประวัติ"><select id="lAct" aria-label="รายการ"><option value="">ทุกรายการ</option><option>รับเข้า</option><option>เบิก</option><option>คืน</option><option>ใช้หมด</option><option>แก้ไข</option></select></div>
@@ -415,9 +504,9 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
     <div id="gErr1" class="mut"></div>
   </form>
   <form id="gLogin" hidden>
-    <h2>เข้าสู่ระบบคลัง</h2>
-    <div><label for="gEmail">อีเมล</label><input id="gEmail" type="email" autocomplete="username" required></div>
-    <div><label for="gPass">รหัสผ่าน</label><input id="gPass" type="password" autocomplete="current-password" required></div>
+    <h2>เข้าสู่ระบบคลัง RM / FG</h2>
+    <p class="mut" style="margin:0">ใช้อีเมลบริษัท @scg.com ที่ผู้ดูแลเพิ่มไว้ในรายชื่อ ไม่ต้องใช้รหัสผ่าน</p>
+    <div><label for="gEmail">อีเมลบริษัท</label><input id="gEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@scg.com" required></div>
     <button class="btn" id="gGo">เข้าสู่ระบบ</button>
     <button class="btn sec sm" type="button" id="gReset">เปลี่ยนการเชื่อมต่อ Supabase</button>
     <div id="gErr2"></div>
@@ -451,9 +540,10 @@ let db=null,sb=null;const TB=c=>'wh_'+c;const M={};
 const P={jobId:null,rack:null,item:null,msg:null,choices:null};
 const R={item:null,nw:null,remain:'',rack:null,msg:null,choices:null,newName:''};
 const who=$('#who');
-try{who.value=localStorage.getItem('whName')||''}catch(e){}
-who.addEventListener('change',()=>{try{localStorage.setItem('whName',who.value.trim())}catch(e){}});
-const me=()=>who.value.trim();
+const DOMAIN=String(window.WH_CONFIG?.allowedDomain||'scg.com').toLowerCase();
+let ME=null,BC=null;
+const ROLE_TH={owner:'เจ้าของ RM/FG',staff:'พนักงาน',assistant:'ผู้ช่วยคลัง',admin:'ผู้ดูแลระบบ'};
+const me=()=>who.value.trim()||(ME?.email||'').split('@')[0];
 
 /* ---------- local fallback (preview without shared db) ---------- */
 const SEED=()=>{const d='2025-06-15',I=(name,loc,kg,type,o={})=>({id:uid(),cat:'RM',name,lot:'',loc,kg,type,owner:'',date:d,remark:'',ishida:'',status:'ในคลัง',qr:'',lastLoc:'',...o});
@@ -468,10 +558,11 @@ const NSH=8,shard=id=>[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%NSH;
 let rT=0;const schedule=()=>{if(!rT)rT=setTimeout(()=>{rT=0;renderAll()},120)};
 async function put(col,id,data){
   if(col==='items'&&data.sh===undefined)data={...data,sh:shard(id)};
-  if(sb){M[col].set(id,{...data,id});syncCol(col);const {error}=await sb.from(TB(col)).upsert({id,data});if(error)throw error;return}
+  if(sb){M[col].set(id,{...data,id});syncCol(col);const {error}=await sb.from(TB(col)).upsert({id,data});if(error)throw error;bc(col,id,'up');return}
   const a=S[col],i=a.findIndex(x=>x.id===id);const v={...data,id};if(i<0)a.push(v);else a[i]=v;saveLocal();schedule();
 }
-async function del(col,id){if(sb){M[col].delete(id);syncCol(col);const {error}=await sb.from(TB(col)).delete().eq('id',id);if(error)throw error;return}S[col]=S[col].filter(x=>x.id!==id);saveLocal();schedule()}
+const bc=(col,id,op)=>{try{BC?.send({type:'broadcast',event:'chg',payload:{col,id,op}})}catch(e){}};
+async function del(col,id){if(sb){M[col].delete(id);syncCol(col);const {error}=await sb.from(TB(col)).delete().eq('id',id);if(error)throw error;bc(col,id,'del');return}S[col]=S[col].filter(x=>x.id!==id);saveLocal();schedule()}
 const strip=o=>{const c={...o};delete c.id;return c};
 async function log(e){const id=uid();await put('logs',id,{t:Date.now(),by:me()||'-',...e})}
 const fail=e=>{console.error(e);toast(/JWT|auth|permission|policy/i.test(e?.message||'')?'สิทธิ์ไม่พอหรือหมดเวลาเข้าระบบ ลองเข้าสู่ระบบใหม่':'บันทึกไม่สำเร็จ ลองอีกครั้ง'+(e?.message?' ('+e.message+')':''))};
@@ -549,13 +640,13 @@ function renderQueue(){
   const js=S.jobs.filter(j=>j.state==='รอเบิก').sort((a,b)=>a.t-b.t);
   const done=S.jobs.filter(j=>j.state==='เบิกแล้ว'&&Date.now()-(j.doneT||0)<864e5).sort((a,b)=>b.doneT-a.doneT).slice(0,5);
   $('#queue').innerHTML=(js.length?js.map(j=>`<button class="job${P.jobId===j.id?' sel':''}" data-job="${esc(j.id)}"><span class="nm">${esc(j.name)}${j.lot?` <span class="mut">Lot ${esc(j.lot)}</span>`:''}</span><span class="kg">${kgf(j.kg)} kg</span><span class="row"><span class="tag">${esc(j.loc||'?')}</span><span class="mut">${esc(j.note||'')} · แจ้ง ${hm(j.t)} โดย ${esc(j.by||'-')}</span></span></button>`).join(''):`<div class="empty">ไม่มีใบเบิกรอ</div>`)
-   +(done.length?`<h3 style="margin-top:16px">หยิบแล้ววันนี้</h3>`+done.map(j=>`<div class="mut" style="padding:4px 0">${esc(j.name)} ${kgf(j.kg)} kg จาก ${esc(j.loc)} · ${esc(j.doneBy||'')} ${hm(j.doneT)}</div>`).join(''):'');
+   +(done.length?`<h3 style="margin-top:16px">เบิกแล้ววันนี้</h3>`+done.map(j=>`<div class="mut" style="padding:4px 0">${esc(j.name)} ${kgf(j.kg)} kg จาก ${esc(j.loc)} · ${esc(j.doneBy||'')} ${hm(j.doneT)}</div>`).join(''):'');
 }
 $('#queue').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(!b)return;Object.assign(P,{jobId:b.dataset.job,rack:null,item:null,msg:null,choices:null,m1:null,m2:null});renderQueue();renderPick();setTimeout(()=>$('#sRack')?.focus(),50)});
 
 function renderPick(){
   const j=S.jobs.find(x=>x.id===P.jobId);const el=$('#pickMain');el.parentElement.classList.toggle('has',!!(j&&j.state==='รอเบิก'));
-  if(!j||j.state!=='รอเบิก'){el.innerHTML=`<div class="ticket"><div class="thead"><div><div class="big">เลือกใบเบิก</div><div class="mut">แตะใบเบิกในรายการเพื่อเริ่มหยิบ</div></div></div><div class="step"><span class="n">1</span><div><h3>สแกน QR ที่ Rack</h3><p class="mut" style="margin:0">ยืนยันว่าอยู่ช่องที่ถูกต้อง</p></div></div><div class="step"><span class="n">2</span><div><h3>สแกน QR ที่ถุง</h3><p class="mut" style="margin:0">ยืนยันว่าหยิบถูกตัว ถูก Lot</p></div></div><div class="step"><span class="n">3</span><div><h3>ยืนยันตัดออกจากคลัง</h3></div></div></div>`;return}
+  if(!j||j.state!=='รอเบิก'){el.innerHTML=`<div class="ticket"><div class="thead"><div><div class="big">เลือกใบเบิก</div><div class="mut">แตะใบเบิกในรายการเพื่อเริ่มเบิก</div></div></div><div class="step"><span class="n">1</span><div><h3>สแกน QR ที่ Rack</h3><p class="mut" style="margin:0">ยืนยันว่าอยู่ช่องที่ถูกต้อง</p></div></div><div class="step"><span class="n">2</span><div><h3>สแกน QR ที่ถุง</h3><p class="mut" style="margin:0">ยืนยันว่าเบิกถูกตัว ถูก Lot</p></div></div><div class="step"><span class="n">3</span><div><h3>ยืนยันตัดออกจากคลัง</h3></div></div></div>`;return}
   const cand=S.items.filter(i=>i.status==='ในคลัง'&&norm(i.name)===norm(j.name)&&(!j.lot||norm(i.lot)===norm(j.lot)));
   const here=cand.filter(i=>norm(i.loc)===norm(j.loc));
   const s1=!!P.rack,s2=!!P.item;
@@ -563,7 +654,7 @@ function renderPick(){
   el.innerHTML=`<div class="ticket">
    <div class="thead"><div><div class="mut">ใบเบิก · ${esc(j.note||'')} · ${esc(j.by||'')}</div><div class="big">${esc(j.name)}</div><div class="row" style="margin-top:6px"><span class="tag">${esc(j.loc||'ไม่ระบุ')}</span>${j.lot?`<span class="mut">Lot ${esc(j.lot)}</span>`:''}</div></div><div class="w">${kgf(j.kg)} kg</div></div>
    <div class="step ${s1?'done':''}"><span class="n">${s1?'✓':'1'}</span><div><h3>สแกน QR ที่ Rack ${esc(j.loc||'')}</h3>${s1?`<div class="msg ok">ถูกช่อง: ${esc(P.rack)}</div>`:scanBox('sRack','ยิง QR ที่ Rack')+(here.length?`<p class="mut" style="margin:6px 0 0">ในช่องนี้มี ${esc(j.name)} ${here.length} ถุง รวม ${kgf(here.reduce((s,i)=>s+(+i.kg||0),0))} kg</p>`:cand.length?`<div class="msg bad">ไม่พบในช่องนี้ แต่มีที่ ${esc([...new Set(cand.map(i=>i.loc))].join(', '))}</div>`:`<div class="msg bad">ไม่พบ ${esc(j.name)} ในคลังเลย</div>`)+(P.m1?`<div class="msg bad">${esc(P.m1)}</div>`:'')}</div></div>
-   <div class="step ${s2?'done':s1?'':'wait'}"><span class="n">${s2?'✓':'2'}</span><div><h3>สแกน QR ที่ถุง</h3>${s2?`<div class="msg ok">${itemLine(P.item)}</div>${(+P.item.kg)<(+j.kg)?`<div class="msg bad">ถุงนี้มี ${kgf(P.item.kg)} kg น้อยกว่าที่ขอ ${kgf(j.kg)} kg ต้องหยิบเพิ่มอีกถุงหลังยืนยัน</div>`:''}`:s1?scanBox('sBag','ยิง QR ที่ถุง')+(P.m2?`<div class="msg bad">${esc(P.m2)}</div>`:''):''}${P.choices?`<div class="pick"><span class="mut">มีหลายถุง เลือกถุงที่หยิบ (เรียงจากเข้าก่อน)</span>${P.choices.map(i=>`<button class="btn sec" data-choose="${esc(i.id)}">${itemLine(i)}</button>`).join('')}</div>`:''}</div></div>
+   <div class="step ${s2?'done':s1?'':'wait'}"><span class="n">${s2?'✓':'2'}</span><div><h3>สแกน QR ที่ถุง</h3>${s2?`<div class="msg ok">${itemLine(P.item)}</div>${(+P.item.kg)<(+j.kg)?`<div class="msg bad">ถุงนี้มี ${kgf(P.item.kg)} kg น้อยกว่าที่ขอ ${kgf(j.kg)} kg ต้องเบิกเพิ่มอีกถุงหลังยืนยัน</div>`:''}`:s1?scanBox('sBag','ยิง QR ที่ถุง')+(P.m2?`<div class="msg bad">${esc(P.m2)}</div>`:''):''}${P.choices?`<div class="pick"><span class="mut">มีหลายถุง เลือกถุงที่เบิก (เรียงจากเข้าก่อน)</span>${P.choices.map(i=>`<button class="btn sec" data-choose="${esc(i.id)}">${itemLine(i)}</button>`).join('')}</div>`:''}</div></div>
    <div class="step ${s2?'':'wait'}"><span class="n">3</span><div><h3>ยืนยันตัดออกจากคลัง</h3>${m}<div class="row" style="margin-top:8px"><button class="btn" id="pOk" ${s2?'':'disabled'}>ยืนยันเบิก ${s2?esc(P.item.name)+' '+kgf(P.item.kg)+' kg':''}</button><button class="btn sec sm" id="pReset">เริ่มสแกนใหม่</button><button class="btn sec sm" id="pEdit">แก้ไขใบเบิก</button><button class="btn sec sm" id="pCancel">ยกเลิกใบเบิก</button></div></div></div>
   </div>`;
   H.sRack=v=>{if(norm(v)===norm(j.loc)||!j.loc){P.rack=norm(v);P.m1=null;renderPick();setTimeout(()=>$('#sBag')?.focus(),50)}else{P.m1=`Rack ไม่ตรง: สแกนได้ ${norm(v)} ต้องเป็น ${j.loc}`;renderPick();$('#sRack')?.focus()}};
@@ -571,7 +662,7 @@ function renderPick(){
     let m=findItems(v,{loc:P.rack,status:'ในคลัง'}).filter(i=>i.status==='ในคลัง');
     const bad=t=>{P.choices=null;P.m2=t;renderPick();$('#sBag')?.focus()};
     if(!m.length)return bad(`ไม่พบถุงรหัส ${v} ที่อยู่ในคลัง`);
-    m=m.filter(i=>norm(i.name)===norm(j.name));if(!m.length)return bad(`ถุงนี้ไม่ใช่ ${j.name} อย่าหยิบผิดตัว`);
+    m=m.filter(i=>norm(i.name)===norm(j.name));if(!m.length)return bad(`ถุงนี้ไม่ใช่ ${j.name} อย่าเบิกผิดตัว`);
     if(j.lot){m=m.filter(i=>norm(i.lot)===norm(j.lot));if(!m.length)return bad(`Lot ไม่ตรง ต้องเป็น Lot ${j.lot}`)}
     const atRack=m.filter(i=>norm(i.loc)===P.rack);if(!atRack.length)return bad(`ถุงนี้ไม่ได้อยู่ใน Rack ${P.rack} ตามระบบ`);
     if(atRack.length>1&&same(atRack)){P.item=atRack.sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];P.choices=null;P.m2=null;renderPick();$('#pOk')?.focus();return}
@@ -596,7 +687,7 @@ $('#pickMain').addEventListener('click',async e=>{
       await log({act:'เบิก',itemId:it.id,name:it.name,lot:it.lot||'',loc:it.loc,kgBefore:+it.kg,kgMove:+it.kg,kgAfter:0,note:`ขอ ${kgf(j.kg)} kg ${j.note||''}`});
       toast(`ตัด ${it.name} ${kgf(it.kg)} kg ออกจาก ${it.loc} แล้ว`);
       if(+it.kg<+j.kg){const rest=Math.round((j.kg-it.kg)*100)/100;await put('jobs',uid(),{name:j.name,lot:j.lot||'',loc:j.loc,kg:rest,note:j.note||'',by:j.by||'',t:Date.now(),state:'รอเบิก'});toast(`สร้างใบเบิกส่วนที่ขาดอีก ${kgf(rest)} kg`)}
-      Object.assign(P,{jobId:null,rack:null,item:null,msg:null,choices:null});renderPick();
+      Object.assign(P,{jobId:null,rack:null,item:null,msg:null,choices:null});renderPick();if(ROLE==='assistant')showView('task');
     }catch(err){fail(err);e.target.disabled=false}
   }
 });
@@ -707,7 +798,7 @@ function renderDash(){
   $('#dTiles').innerHTML=tile('ถุงในคลัง',inS.length.toLocaleString(),`RM ${rm.length.toLocaleString()} · FG ${fg.length.toLocaleString()}`)
     +tile('น้ำหนักในคลัง (kg)',kgf(sumKg(inS)),`RM ${kgf(sumKg(rm))} · FG ${kgf(sumKg(fg))}`)
     +tile(`เก็บนานเกิน ${+CR.age||0} เดือน`,old.length.toLocaleString(),`${kgf(sumKg(old))} kg`,'old',dOld)
-    +tile('ใบเบิกรอหยิบ',pj.length,`เบิกออกอยู่ ${out} ถุง`,'pick')
+    +tile('ใบเบิกรอเบิก',pj.length,`เบิกออกอยู่ ${out} ถุง`,'pick')
     +tile('ใบงานเคลียร์รอ',cj.length,cj.length?`${cj.reduce((x,c)=>x+(c.items||[]).filter(i=>!i.st).length,0)} ถุงยังไม่เคลียร์`:'ไม่มีงานค้าง','clr');
   $('#dClear').hidden=!active&&!dSel;
   $('#dInfo').textContent=active?`พบ ${list.length.toLocaleString()} ถุง`:'';
@@ -719,7 +810,7 @@ function renderDash(){
     const allPend=its.length&&its.every(i=>pend.has(i.id)||jw.has(i.id));
     $('#dRack').innerHTML=`<div class="pan rcard"><h2><span>Rack <span class="tag" style="font-size:16px">${esc(dSel)}</span> <span class="mut" style="font-size:14px;font-weight:400">${kgf(by[dSel].kg)} kg · ${its.length} ถุง${st.cap?` · ความจุ ${kgf(st.cap)} kg`:''}${st.st==='over'?` · <b style="color:var(--bad)">เกิน ${kgf(by[dSel].kg-st.cap)} kg</b>`:st.st==='warn'?' · <b style="color:var(--warn)">ใกล้เต็ม</b>':''}</span></span><button type="button" class="btn sec sm" id="dBack">ปิด</button></h2>
       <div class="scroll"><table class="dtab stack"><thead><tr><th></th><th>ชื่อ / สี</th><th>Lot / Ishida</th><th>เจ้าของ</th><th class="num">kg</th><th>เข้าคลัง</th></tr></thead><tbody>${its.map(i=>`<tr data-di="${esc(i.id)}"><td>${pend.has(i.id)?'<span class="st out">รอเคลียร์</span>':jw.has(i.id)?'<span class="st out">รอเบิก</span>':`<input type="checkbox" data-rk=""${esc(i.id)}" aria-label="เลือก ${esc(i.name)}"${rChk.has(i.id)?' checked':''}>`}</td><td data-l="ชื่อ"><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span></td><td data-l="Lot">${esc(i.lot||'')}${i.ishida?` <span class="mut">Ishida ${esc(i.ishida)}</span>`:''}</td><td data-l="เจ้าของ">${esc(own(i))}</td><td class="num">${kgf(i.kg)}</td><td data-l="เข้าคลัง">${dmy(i.date)} <span class="mut">${ageTxt(i)}</span></td></tr>`).join('')}</tbody></table></div>
-      ${allPend?'<p class="mut" style="margin:8px 0 0">ทุกถุงใน Rack นี้อยู่ในใบงานแล้ว รอผู้ช่วยดำเนินการ</p>':`<div class="dbar"><span class="mut">${st.st==='over'?'ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ · ':''}<span id="dClrInfo"></span></span><input id="dWhy" placeholder="หมายเหตุ: ส่งที่ Line / เหตุผลเคลียร์" value="${esc($('#dWhy')?.value||'')}"><button type="button" class="btn ${st.st==='over'?'sec':''}" id="dOut">เบิกเองเลย</button><button type="button" class="btn sec" id="dJob">ส่งใบเบิกให้พนักงาน</button><button type="button" class="btn ${st.st==='over'?'':'sec'}" id="dGo">ส่งเคลียร์</button></div>`}</div>`}
+      ${allPend?'<p class="mut" style="margin:8px 0 0">ทุกถุงใน Rack นี้อยู่ในใบงานแล้ว รอผู้ช่วยดำเนินการ</p>':`<div class="dbar"><span class="mut">${st.st==='over'?'ระบบติ๊กถุงเก่าสุดให้จนพอดีความจุ · ':''}<span id="dClrInfo"></span></span><input id="dWhy" placeholder="หมายเหตุ: ส่งที่ Line / เหตุผลเคลียร์" value="${esc($('#dWhy')?.value||'')}"><button type="button" class="btn ${st.st==='over'?'sec':''}" id="dOut">เบิกเองเลย</button><button type="button" class="btn sec" id="dJob">ส่งใบเบิกให้ผู้ช่วย</button><button type="button" class="btn ${st.st==='over'?'':'sec'}" id="dGo">ส่งเคลียร์</button></div>`}</div>`}
   else{dSel='';$('#dRack').innerHTML=''}
   // ---- results ----
   if(active){const rows=list.slice().sort((x,y)=>natural(x.loc||'￿',y.loc||'￿')||natural(x.name||'',y.name||'')),lim=dAll?rows.length:300;
@@ -727,12 +818,12 @@ function renderDash(){
     const canSel=i=>i.status==='ในคลัง'&&!pend.has(i.id)&&!jw.has(i.id);
     $('#dRes').innerHTML=`<div class="pan dres"><h2><span>${dOld?`เก็บนานเกิน ${+CR.age||0} เดือน`:'ผลการค้นหา'}</span><span class="mut">${rows.length.toLocaleString()} ถุง · ${kgf(sumKg(rows))} kg · ${new Set(rows.filter(i=>i.loc).map(i=>norm(i.loc))).size} Rack</span></h2>
       ${rows.length?`<div class="scroll"><table class="dtab stack"><thead><tr><th><input type="checkbox" id="dAllChk" aria-label="เลือกทั้งหมดที่แสดง"></th><th>Rack</th><th>ชื่อ / สี</th><th>Lot / Ishida</th><th>เจ้าของ</th><th class="num">kg</th><th>เข้าคลัง</th><th>สถานะ</th></tr></thead><tbody>${rows.slice(0,lim).map(i=>`<tr data-di="${esc(i.id)}"><td>${canSel(i)?`<input type="checkbox" data-dk="${esc(i.id)}" aria-label="เลือก ${esc(i.name)}"${dChk.has(i.id)?' checked':''}>`:pend.has(i.id)?'<span class="st out">รอเคลียร์</span>':jw.has(i.id)?'<span class="st out">รอเบิก</span>':''}</td><td data-l="Rack">${tagB(i)}</td><td data-l="ชื่อ"><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span></td><td data-l="Lot">${esc(i.lot||'')}${i.ishida?` <span class="mut">Ishida ${esc(i.ishida)}</span>`:''}</td><td data-l="เจ้าของ">${esc(own(i))}</td><td class="num">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}</td><td data-l="เข้าคลัง">${dmy(i.date)} <span class="mut">${ageTxt(i)}</span></td><td data-l="สถานะ"><span class="st ${i.status==='ในคลัง'?'in':'out'}">${esc(i.status)}</span></td></tr>`).join('')}</tbody></table></div>${rows.length>lim?`<button type="button" class="lk" id="dMore">แสดงทั้งหมด ${rows.length.toLocaleString()} รายการ</button>`:''}
-      <div class="dbar"><span class="mut">ติ๊กถุงที่ต้องการ · <span id="dSelInfo"></span></span><input id="dWhy2" placeholder="หมายเหตุ: ส่งที่ Line / เหตุผลเคลียร์" value="${esc($('#dWhy2')?.value||'')}"><button type="button" class="btn ${dOld?'sec':''}" id="dOut2">เบิกเองเลย</button><button type="button" class="btn sec" id="dJob2">ส่งใบเบิกให้พนักงาน</button><button type="button" class="btn ${dOld?'':'sec'}" id="dGo2">ส่งเคลียร์</button></div>`:'<div class="empty">ไม่พบ RM / FG ที่ตรงกับการค้นหา</div>'}</div>`;
+      <div class="dbar"><span class="mut">ติ๊กถุงที่ต้องการ · <span id="dSelInfo"></span></span><input id="dWhy2" placeholder="หมายเหตุ: ส่งที่ Line / เหตุผลเคลียร์" value="${esc($('#dWhy2')?.value||'')}"><button type="button" class="btn ${dOld?'sec':''}" id="dOut2">เบิกเองเลย</button><button type="button" class="btn sec" id="dJob2">ส่งใบเบิกให้ผู้ช่วย</button><button type="button" class="btn ${dOld?'':'sec'}" id="dGo2">ส่งเคลียร์</button></div>`:'<div class="empty">ไม่พบ RM / FG ที่ตรงกับการค้นหา</div>'}</div>`;
     $('#dHome').innerHTML=''}
   else{$('#dRes').innerHTML='';
     // ---- home widgets ----
     const w=(t,body,cls='')=>`<div class="pan ${cls}">${t}${body}</div>`;
-    const pjH=pj.length?pj.slice(0,6).map(j=>`<button type="button" class="drow" data-gj="${esc(j.id)}"><span class="tag">${esc(j.loc||'?')}</span><span><b>${esc(j.name)}</b>${j.lot?' · Lot '+esc(j.lot):''}<br><span class="d">${esc(j.note||'')}${j.note?' · ':''}${esc(j.by||'')} · ${hm(j.t)}</span></span><span class="k">${kgf(j.kg)}</span></button>`).join(''):'<p class="mut" style="margin:4px 0 10px">ไม่มีใบเบิกรอหยิบ</p>';
+    const pjH=pj.length?pj.slice(0,6).map(j=>`<button type="button" class="drow" data-gj="${esc(j.id)}"><span class="tag">${esc(j.loc||'?')}</span><span><b>${esc(j.name)}</b>${j.lot?' · Lot '+esc(j.lot):''}<br><span class="d">${esc(j.note||'')}${j.note?' · ':''}${esc(j.by||'')} · ${hm(j.t)}</span></span><span class="k">${kgf(j.kg)}</span></button>`).join(''):'<p class="mut" style="margin:4px 0 10px">ไม่มีใบเบิกรอเบิก</p>';
     const cjH=cj.length?cj.slice(0,4).map(c=>`<button type="button" class="drow" data-gc="${esc(c.no)}"><span class="tag">${esc(c.no.slice(4,10))}</span><span><b>${esc(c.owner)}</b> · ทำแล้ว ${(c.items||[]).filter(i=>i.st).length}/${(c.items||[]).length}<br><span class="d">${esc(c.why||'')}${c.why?' · ':''}${esc(c.by||'')} · ${hm(c.t)}</span></span><span class="k">${kgf(freeOf(c))}</span></button>`).join(''):'<p class="mut" style="margin:4px 0">ไม่มีใบงานเคลียร์ค้าง</p>';
     const oldS=old.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
     const oldH=oldS.length?oldS.slice(0,7).map(i=>`<button type="button" class="drow" data-di="${esc(i.id)}"><span class="tag">${esc(i.loc||'?')}</span><span><b>${esc(i.name)}</b>${i.lot?' · Lot '+esc(i.lot):''}<br><span class="d">${esc(own(i)||i.cat)} · เข้า ${dmy(i.date)} · ${ageTxt(i)}</span></span><span class="k">${kgf(i.kg)}</span></button>`).join('')+`<button type="button" class="lk" data-go="old">ดูทั้งหมด ${old.length} ถุง และส่งเคลียร์</button>`:`<div class="empty">ไม่มีของเก็บนานเกิน ${+CR.age||0} เดือน</div>`;
@@ -741,7 +832,7 @@ function renderDash(){
     const owH=`<div class="scroll"><table class="ow"><thead><tr><th>เจ้าของ</th><th class="num">ถุง</th><th class="num">RM / FG</th><th class="num">kg</th><th class="num">เก็บนาน</th><th class="num">อยู่ใน Rack เกิน</th></tr></thead><tbody>${oRows.slice(0,dOwAll?oRows.length:10).map(([o,x])=>`<tr data-owner="${esc(o==='(ไม่ระบุ)'?'-':o)}"><td data-l="เจ้าของ"><b>${esc(o)}</b></td><td class="num" data-l="ถุง">${x.n}</td><td class="num" data-l="RM / FG">${x.rm} / ${x.fg}</td><td class="num" data-l="kg">${kgf(x.kg)}</td><td class="num" data-l="เก็บนาน">${x.old||'–'}</td><td class="num" data-l="อยู่ใน Rack เกิน">${x.racks.size||'–'}</td></tr>`).join('')}</tbody></table></div>${oRows.length>10?`<button type="button" class="lk" id="dOwMore">${dOwAll?'แสดงแค่ 10 อันดับแรก':`ดูทั้งหมด ${oRows.length} ราย`}</button>`:''}<p class="mut" style="margin:4px 0 0">เรียงตามน้ำหนัก · แตะชื่อเพื่อดูของทั้งหมดของเจ้าของคนนั้น</p>`;
     const lg=S.logs.slice().sort((a,b)=>b.t-a.t).slice(0,10);
     const lgH=lg.length?lg.map(l=>`<div class="drow" style="cursor:default"><span class="act ${actCls(l.act)}">${esc(l.act)}</span><span><b>${esc(l.name||'')}</b>${l.loc?' · '+esc(l.loc):''}<br><span class="d">${hm(l.t)} · ${esc(l.by||'')}${l.note?' · '+esc(l.note):''}</span></span><span class="k">${l.kgMove?kgf(l.kgMove):''}</span></div>`).join('')+'<button type="button" class="lk" data-go="log">ดูประวัติทั้งหมด</button>':'<p class="mut">ยังไม่มีรายการ</p>';
-    $('#dHome').innerHTML=w(`<h2><span>งานค้าง</span><span class="mut">ใบเบิก ${pj.length} · เคลียร์ ${cj.length}</span></h2>`,`<h3 style="margin-top:4px">ใบเบิกรอหยิบ</h3>${pjH}${pj.length>6?`<button type="button" class="lk" data-go="pick">ดูทั้งหมด ${pj.length} ใบ</button>`:''}<h3 style="margin-top:12px">ใบงานเคลียร์รอ</h3>${cjH}`)
+    $('#dHome').innerHTML=w(`<h2><span>งานค้าง</span><span class="mut">ใบเบิก ${pj.length} · เคลียร์ ${cj.length}</span></h2>`,`<h3 style="margin-top:4px">ใบเบิกรอเบิก</h3>${pjH}${pj.length>6?`<button type="button" class="lk" data-go="pick">ดูทั้งหมด ${pj.length} ใบ</button>`:''}<h3 style="margin-top:12px">ใบงานเคลียร์รอ</h3>${cjH}`)
       +w(`<h2><span>ของเก็บนาน</span><span class="mut">เกิน ${+CR.age||0} เดือน · ${old.length} ถุง · ${kgf(sumKg(old))} kg</span></h2>`,oldH)
       +w(`<h2><span>สรุปแยกตามเจ้าของ</span><span class="mut">${oRows.length} ราย</span></h2>`,owH,'wide')
       +w(`<h2><span>ความเคลื่อนไหวล่าสุด</span></h2>`,lgH)}
@@ -772,7 +863,7 @@ function dUpd(){const by=rackLoad();
   const e2=$('#dSelInfo');if(e2){const k=S.items.filter(i=>dChk.has(i.id)).reduce((a,i)=>a+(+i.kg||0),0);e2.textContent=`เลือก ${dChk.size} ถุง ${kgf(k)} kg`;btnSet('2',dChk.size);
     const all=$('#dAllChk'),bx=[...document.querySelectorAll('#dRes [data-dk]')];if(all){all.checked=bx.length>0&&bx.every(b=>b.checked);all.indeterminate=!all.checked&&bx.some(b=>b.checked)}}}
 const jobWant=()=>new Set(S.jobs.filter(j=>j.state==='รอเบิก'&&j.want).map(j=>j.want));
-function btnSet(x,n){[['dOut','เบิกเองเลย'],['dJob','ส่งใบเบิกให้พนักงาน'],['dGo','ส่งเคลียร์']].forEach(([id,t])=>{const g=$('#'+id+x);if(!g)return;g.disabled=!n;delete g.dataset.sure;g.textContent=n?`${t} ${n} ถุง`:t})}
+function btnSet(x,n){[['dOut','เบิกเองเลย'],['dJob','ส่งใบเบิกให้ผู้ช่วย'],['dGo','ส่งเคลียร์']].forEach(([id,t])=>{const g=$('#'+id+x);if(!g)return;g.disabled=!n;delete g.dataset.sure;g.textContent=n?`${t} ${n} ถุง`:t})}
 async function outNow(set,note,btn){const its=S.items.filter(i=>set.has(i.id)&&i.status==='ในคลัง');if(!its.length)return;
   if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
   if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent=`กดอีกครั้งเพื่อเบิก ${its.length} ถุง ${kgf(sumKg(its))} kg`;return}
@@ -784,7 +875,7 @@ async function jobNow(set,note,btn){const its=S.items.filter(i=>set.has(i.id)&&i
   if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
   btn.disabled=true;const t=Date.now();
   try{for(const[n,it]of its.entries())await put('jobs',uid(),{name:it.name,lot:it.lot||'',loc:norm(it.loc),kg:+it.kg,note,by:me(),t:t+n,state:'รอเบิก',want:it.id});
-    toast(`ส่งใบเบิก ${its.length} ใบให้พนักงานแล้ว ดูได้ที่แท็บ เบิกออก`);set.clear();renderDash()}catch(err){fail(err);btn.disabled=false}}
+    toast(`ส่งใบเบิก ${its.length} ใบให้ผู้ช่วยแล้ว ผู้ช่วยจะเห็นในหน้า งาน`);set.clear();renderDash()}catch(err){fail(err);btn.disabled=false}}
 function sendClr(set,why,btn){const its=S.items.filter(i=>set.has(i.id)&&i.status==='ในคลัง');if(!its.length)return;
   if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
   const ows=[...new Set(its.map(own).filter(Boolean))];btn.disabled=true;
@@ -1103,7 +1194,7 @@ function renderJobs(force){
   const open=c.state==='รอเคลียร์',rows=(c.items||[]).slice().sort((a,b)=>natural(a.loc||'~',b.loc||'~'));
   $('#cJob').innerHTML=`<div class="ticket"><div class="thead"><div><div class="mut">ใบงานเคลียร์คลัง · ${esc(c.owner)} · แจ้งโดย ${esc(c.by)} ${hm(c.t)}</div><div class="big">${esc(c.no)}</div>${c.why?`<div class="mut">${esc(c.why)}</div>`:''}</div><div class="w">${kgf(freeOf(c))} kg</div></div>
    <div style="padding:16px;border-bottom:1px solid var(--line)"><div class="row"><button class="btn" id="cjPdf" type="button">พิมพ์ใบงาน</button>${open?'<button class="btn sec sm" id="cjClose" type="button">ปิดใบงาน (ที่เหลือ = ไม่พบ)</button><button class="btn sec sm" id="cjCancel" type="button">ยกเลิกใบงาน</button>':`<span class="st in">${esc(c.state)} ${c.doneT?hm(c.doneT):''} ${esc(c.doneBy||'')}</span>`}</div>
-   ${open?`<label for="sClr" style="margin-top:12px">สแกน QR ถุงที่หยิบออกไปทิ้ง</label>${scanBox('sClr','ยิง QR ที่ถุง')}<div id="cjMsg"></div>`:''}</div>
+   ${open?`<label for="sClr" style="margin-top:12px">สแกน QR ถุงที่นำออกไปเคลียร์</label>${scanBox('sClr','ยิง QR ที่ถุง')}<div id="cjMsg"></div>`:''}</div>
    ${rows.map(it=>`<div class="crow" style="padding:10px 16px"><span class="tag">${esc(it.loc||'?')}</span><span><b>${esc(it.name)}</b>${it.color?' · '+esc(it.color):''}${it.lot?' · Lot '+esc(it.lot):''}<br><span class="mut">${kgTxt(it)}</span></span><span>${it.st==='done'?`<span class="st in">เคลียร์แล้ว</span>`:it.st==='miss'?'<span class="st zero">ไม่พบ</span>':open?`<span class="row"><button class="btn sm" data-cdo="${esc(it.id)}" type="button">ทิ้งแล้ว</button><button class="btn sec sm" data-cmiss="${esc(it.id)}" type="button">ไม่พบ</button><button class="btn sec sm" data-crm="${esc(it.id)}" type="button" title="ไม่ต้องเคลียร์ถุงนี้">เอาออก</button></span>`:''}</span></div>`).join('')}</div>`;
   H.sClr=v=>{const cur=(S.clears||[]).find(x=>x.no===cJobSel);if(!cur)return;const ids=new Set(cur.items.filter(i=>!i.st).map(i=>i.id));const m=findItems(v).filter(i=>ids.has(i.id));const box=$('#cjMsg');
     if(!m.length){box.innerHTML=`<div class="msg bad">ถุงนี้ไม่อยู่ในใบงาน หรือเคลียร์ไปแล้ว อย่าทิ้ง</div>`;$('#sClr').value='';return}
@@ -1182,15 +1273,15 @@ function renderLog(){
 const chat=[];const SUG=['SP171 เหลือกี่ kg อยู่ Rack ไหน','วันนี้เบิกอะไรไปบ้าง','ของที่เข้าคลังนานที่สุด 5 อันดับ','เบิก EXACT8201 10 kg ส่ง Line 2'];
 $('#sug').innerHTML=SUG.map(s=>`<button class="btn sec sm" type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('');
 $('#sug').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){$('#aiQ').value=b.dataset.s;ask()}});
-const renderChat=()=>{$('#chat').innerHTML=chat.length?chat.map(m=>`<div class="bub ${m.role==='user'?'u':'a'}">${esc(m.content)}</div>`).join(''):`<div class="bub a">สวัสดีครับ ถามเรื่องของในคลัง หรือสั่ง "เบิก ชื่อ น้ำหนัก" ได้เลย ผมจะออกใบเบิกให้ผู้ช่วยไปหยิบ</div>`;$('#chat').scrollTop=1e6};
+const renderChat=()=>{$('#chat').innerHTML=chat.length?chat.map(m=>`<div class="bub ${m.role==='user'?'u':'a'}">${esc(m.content)}</div>`).join(''):`<div class="bub a">สวัสดีครับ ถามเรื่องของในคลัง หรือสั่ง "เบิก ชื่อ น้ำหนัก" ได้เลย ผมจะออกใบเบิกให้ผู้ช่วยไปเบิก</div>`;$('#chat').scrollTop=1e6};
 const pickItem=i=>({name:i.name,cat:i.cat,lot:i.lot,location:i.loc||null,last_location:i.lastLoc||null,kg:+i.kg,type:i.type,status:i.status,date_in:i.date,remark:i.remark,ishida:i.ishida,doc_no:i.doc,color:i.color});
 const tools=[
  {name:'search_stock',description:'ค้นหาถุง RM/FG ในคลังตามคำค้น (ชื่อ, lot, location, type, ishida, status) ใส่ * เพื่อดูทั้งหมด',inputSchema:{type:'object',properties:{q:{type:'string'}},required:['q']},
   execute:({q})=>{const n=norm(q);const m=S.items.filter(i=>n==='*'||[i.name,i.lot,i.loc,i.lastLoc,i.type,i.ishida,i.status,i.cat,i.doc,i.color].some(v=>norm(v).includes(n)));return{count:m.length,total_kg_in_stock:Math.round(m.filter(i=>i.status==='ในคลัง').reduce((s,i)=>s+(+i.kg||0),0)*100)/100,items:m.slice(0,60).map(pickItem)}}},
  {name:'recent_moves',description:'ประวัติการเบิก/คืน ล่าสุด กรองด้วยคำค้นได้',inputSchema:{type:'object',properties:{q:{type:'string'},limit:{type:'number'}}},
   execute:({q,limit})=>{const n=norm(q);return S.logs.filter(l=>!n||[l.name,l.lot,l.loc,l.by].some(v=>norm(v).includes(n))).sort((a,b)=>b.t-a.t).slice(0,Math.min(limit||30,100)).map(l=>({time:new Date(l.t).toLocaleString('th-TH'),act:l.act,name:l.name,lot:l.lot,loc:l.loc,kg_before:l.kgBefore,kg_moved:l.kgMove,kg_after:l.kgAfter,by:l.by}))}},
- {name:'pending_jobs',description:'ใบเบิกที่รอหยิบ',inputSchema:{type:'object',properties:{}},execute:()=>S.jobs.filter(j=>j.state==='รอเบิก').map(j=>({name:j.name,lot:j.lot,loc:j.loc,kg:j.kg,note:j.note,by:j.by}))},
- {name:'create_pick_job',description:'ออกใบเบิกให้ผู้ช่วยไปหยิบจาก Rack ระบุ name (ชื่อ RM/Grade หรือ Ishida) หรือ lot อย่างน้อยหนึ่งอย่าง ถ้าไม่ระบุ location/lot ระบบเลือกถุงที่เข้าก่อน (FIFO)',inputSchema:{type:'object',properties:{name:{type:'string'},kg:{type:'number'},lot:{type:'string'},location:{type:'string'},note:{type:'string',description:'ส่งไลน์ไหน/หมายเหตุ'}},required:['kg']},
+ {name:'pending_jobs',description:'ใบเบิกที่รอเบิก',inputSchema:{type:'object',properties:{}},execute:()=>S.jobs.filter(j=>j.state==='รอเบิก').map(j=>({name:j.name,lot:j.lot,loc:j.loc,kg:j.kg,note:j.note,by:j.by}))},
+ {name:'create_pick_job',description:'ออกใบเบิกให้ผู้ช่วยไปเบิกจาก Rack ระบุ name (ชื่อ RM/Grade หรือ Ishida) หรือ lot อย่างน้อยหนึ่งอย่าง ถ้าไม่ระบุ location/lot ระบบเลือกถุงที่เข้าก่อน (FIFO)',inputSchema:{type:'object',properties:{name:{type:'string'},kg:{type:'number'},lot:{type:'string'},location:{type:'string'},note:{type:'string',description:'ส่งไลน์ไหน/หมายเหตุ'}},required:['kg']},
   execute:async({name,kg,lot,location,note})=>{let c=S.items.filter(i=>i.status==='ในคลัง'&&(name?norm(i.name)===norm(name)||norm(i.ishida)===norm(name):lot&&norm(i.lot)===norm(lot)));if(!c.length)throw new Error('ไม่พบ '+(name||'Lot '+lot)+' ในคลัง');
    if(lot){c=c.filter(i=>norm(i.lot)===norm(lot));if(!c.length)throw new Error('ไม่พบ lot '+lot)}if(location){c=c.filter(i=>norm(i.loc)===norm(location));if(!c.length)throw new Error('ไม่พบที่ '+location)}
    c.sort((a,b)=>String(a.date).localeCompare(String(b.date)));const it=c[0];
@@ -1200,7 +1291,7 @@ const tools=[
 async function ask(){
   const q=$('#aiQ').value.trim();if(!q)return;const sample=await use('sample');if(!sample){$('#aiNote').textContent='ผู้ช่วย AI ใช้ไม่ได้ในมุมมองนี้';return}
   $('#aiQ').value='';chat.push({role:'user',content:q});const a={role:'assistant',content:'กำลังดูข้อมูลคลัง…'};chat.push(a);renderChat();$('#aiGo').disabled=true;
-  const sys=`คุณคือผู้ช่วยคลังวัตถุดิบ (RM) และสินค้าสำเร็จรูป (FG) ของโรงงานผลิตเม็ดพลาสติก วันนี้ ${today()} ผู้ใช้ชื่อ ${me()||'ไม่ระบุ'} ตอบภาษาไทย สั้น ชัด ใช้ตัวเลขจากเครื่องมือเท่านั้น ห้ามเดา บอก Location (Rack) และน้ำหนักเป็น kg เสมอ ถ้าผู้ใช้สั่งเบิกให้เรียก create_pick_job แล้วบอกว่าไปหยิบที่ Rack ไหน ถ้าน้ำหนักในถุงไม่พอให้เตือน ถ้าข้อมูลไม่ครบ (ไม่มีน้ำหนัก) ให้ถามกลับ FG ระบุด้วย Lot (ชื่อ = Grade มี Doc No. และสี) RM ระบุด้วย Ishida Code (1 RM = 1 Ishida) และ Lot การรับเข้าและคืนของต้องทำที่แท็บ "รับเข้า / คืน" ด้วยการสแกน`;
+  const sys=`คุณคือผู้ช่วยคลังวัตถุดิบ (RM) และสินค้าสำเร็จรูป (FG) ของโรงงานผลิตเม็ดพลาสติก วันนี้ ${today()} ผู้ใช้ชื่อ ${me()||'ไม่ระบุ'} ตอบภาษาไทย สั้น ชัด ใช้ตัวเลขจากเครื่องมือเท่านั้น ห้ามเดา บอก Location (Rack) และน้ำหนักเป็น kg เสมอ ถ้าผู้ใช้สั่งเบิกให้เรียก create_pick_job แล้วบอกว่าไปเบิกที่ Rack ไหน ถ้าน้ำหนักในถุงไม่พอให้เตือน ถ้าข้อมูลไม่ครบ (ไม่มีน้ำหนัก) ให้ถามกลับ FG ระบุด้วย Lot (ชื่อ = Grade มี Doc No. และสี) RM ระบุด้วย Ishida Code (1 RM = 1 Ishida) และ Lot การรับเข้าและคืนของต้องทำที่แท็บ "รับเข้า / คืน" ด้วยการสแกน`;
   const msgs=chat.slice(0,-1).slice(-12).map((m,i,arr)=>i===arr.length-1?{role:'user',content:sys+'\n\nข้อความ: '+m.content}:m);
   try{const r=await sample(msgs,{tools,cache:false,onText:({text})=>{a.content=text;renderChat()}});a.content=r.text||a.content}
   catch(e){a.content=e?.code==='rate_limited'?'ใช้งานถี่เกินไป รอสักครู่แล้วลองใหม่':e?.code==='not_granted'?'ยังไม่ได้อนุญาตให้ใช้ผู้ช่วย AI':'ตอบไม่ได้ตอนนี้ ลองใหม่อีกครั้ง'}
@@ -1208,10 +1299,169 @@ async function ask(){
 }
 $('#aiF').addEventListener('submit',e=>{e.preventDefault();ask()});
 
+/* ---------- OWNER: ของของฉัน ---------- */
+let mF='all',mAll=false,mRAll=false;const mChk=new Set();
+const stLabel=(i,pend,jw)=>i.status==='เบิกออก'?['out','เบิกออก'+(i.outBy?' · '+i.outBy:'')]:pend.has(i.id)?['out','รอเคลียร์']:jw.has(i.id)?['out','รอเบิก']:['in','ในคลัง'];
+function mOwner(){const owl=[...new Set(S.items.map(own).filter(Boolean))].sort(natural),mine=norm(me());const cur=$('#mOwn').value||lsg('whMineOwn')||(owl.includes(mine)?mine:'');
+  $('#mOwn').innerHTML=`<option value="">— เลือกเจ้าของ —</option>`+owl.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('');return owl.includes(cur)?cur:''}
+function renderMine(){if(!$('#v-mine').classList.contains('on'))return;
+  const o=mOwner(),pend=pendingIds(),jw=jobWant(),by=rackLoad(),q=$('#mQ').value.trim();
+  $('#mHello').textContent=`สวัสดี ${me()}`;
+  const all=o?S.items.filter(i=>own(i)===o&&(i.status==='ในคลัง'||i.status==='เบิกออก')):[];const inS=all.filter(i=>i.status==='ในคลัง');
+  const old=inS.filter(isOld),racks=[...new Set(inS.filter(i=>i.loc).map(i=>norm(i.loc)))],st={};racks.forEach(k=>st[k]=rackState(k,by[k].kg));
+  const overR=racks.filter(k=>st[k].st==='over'),rm=inS.filter(i=>i.cat==='RM').length;
+  $('#mK').innerHTML=o?`<div class="tile"><div class="l">ถุงของฉัน</div><div class="v">${inS.length.toLocaleString()}</div><div class="s">RM ${rm} · FG ${inS.length-rm}</div></div>
+    <div class="tile"><div class="l">น้ำหนักรวม (kg)</div><div class="v">${kgf(sumKg(inS))}</div><div class="s">ใน ${racks.length} Rack</div></div>
+    <button type="button" class="tile${old.length?' warn':''}" data-mo="old"><div class="l">เก็บนานเกิน ${+CR.age||0} เดือน</div><div class="v">${old.length}</div><div class="s">${old.length?'ควรตัดสินใจ เก็บต่อหรือเคลียร์':'ไม่มี'}</div></button>
+    <div class="tile${overR.length?' bad':''}"><div class="l">อยู่ใน Rack ที่เกินความจุ</div><div class="v">${overR.length} ช่อง</div><div class="s">${esc(overR.slice(0,4).join(', '))||'ไม่มี'}</div></div>`:'';
+  // list
+  let rows=all;if(mF==='old')rows=old;else if(mF==='out')rows=all.filter(i=>i.status==='เบิกออก');else if(mF==='wait')rows=all.filter(i=>pend.has(i.id)||jw.has(i.id));
+  if(q){const qq=parseQR(q);if(qq&&(qq.lot||qq.ishida)){const ids=new Set(findItems(q).map(i=>i.id));rows=rows.filter(i=>ids.has(i.id))}else{const tk=norm(q).split(/\s+/);rows=rows.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.loc,i.lastLoc,i.doc,i.type,i.remark].map(norm).join(' ');return tk.every(t=>h.includes(t))})}}
+  rows=rows.slice().sort((a,b)=>natural(a.loc||'￿',b.loc||'￿')||natural(a.name||'',b.name||''));
+  const nW=all.filter(i=>pend.has(i.id)||jw.has(i.id)).length,nO=all.filter(i=>i.status==='เบิกออก').length;
+  $('#mChips').innerHTML=[['all','ทั้งหมด',all.length],['old','เก็บนาน',old.length],['wait','รอเบิก / รอเคลียร์',nW],['out','เบิกออกอยู่',nO]].map(([k,t,n])=>`<button type="button" data-mo="${k}" aria-pressed="${mF===k}">${t} <b>${n}</b></button>`).join('');
+  [...mChk].forEach(id=>{const i=S.items.find(x=>x.id===id);if(!i||i.status!=='ในคลัง'||pend.has(id)||jw.has(id)||own(i)!==o)mChk.delete(id)});
+  const can=i=>i.status==='ในคลัง'&&!pend.has(i.id)&&!jw.has(i.id),lim=mAll?rows.length:200;
+  $('#mTab').innerHTML=!o?`<div class="empty">เลือกชื่อเจ้าของด้านบน ชื่อในรายชื่อผู้ใช้ (${esc(me())}) ไม่ตรงกับช่องเจ้าของในข้อมูลคลัง ให้ผู้ดูแลแก้ชื่อในแท็บ ผู้ใช้งาน ให้ตรงกัน</div>`
+    :rows.length?`<div class="scroll"><table class="dtab stack"><thead><tr><th><input type="checkbox" id="mAllChk" aria-label="เลือกทั้งหมดที่แสดง"></th><th>Rack</th><th>ชื่อ / สี</th><th>Lot</th><th class="num">kg</th><th>เข้าคลัง</th><th>สถานะ</th></tr></thead><tbody>${rows.slice(0,lim).map(i=>{const [c,t]=stLabel(i,pend,jw);return `<tr data-di="${esc(i.id)}"><td>${can(i)?`<input type="checkbox" data-mk="${esc(i.id)}" aria-label="เลือก ${esc(i.name)}"${mChk.has(i.id)?' checked':''}>`:''}</td><td data-l="Rack">${i.loc?`<span class="tag">${esc(i.loc)}</span>`:`<span class="mut">เดิม ${esc(i.lastLoc||'-')}</span>`}</td><td data-l="ชื่อ"><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span></td><td data-l="Lot">${esc(i.lot||'—')}</td><td class="num">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}</td><td data-l="เข้าคลัง">${dmy(i.date)} <span class="mut"${isOld(i)?' style="color:var(--warn)"':''}>${ageTxt(i)}</span></td><td data-l="สถานะ"><span class="st ${c}">${esc(t)}</span></td></tr>`}).join('')}</tbody></table></div>${rows.length>lim?`<button type="button" class="lk" id="mMore">แสดงทั้งหมด ${rows.length} รายการ</button>`:''}
+      <div class="dbar"><span class="mut"><b id="mSel" style="color:var(--ink)"></b><br>ติ๊กถุงแล้วเลือกว่าจะทำอะไร</span><input id="mNote" placeholder="หมายเหตุ เช่น Line 3 Trial / เหตุผลเคลียร์" value="${esc($('#mNote')?.value||'')}"><button type="button" class="btn" id="mOut">เบิกเองเลย</button><button type="button" class="btn sec" id="mJob">ส่งใบเบิกให้ผู้ช่วย</button><button type="button" class="btn sec" id="mClr">ส่งเคลียร์</button></div>`
+    :`<div class="empty">${q?'ไม่พบที่ตรงกับการค้นหา':'ไม่มีรายการในกลุ่มนี้'}</div>`;
+  // racks
+  const rs=racks.slice().sort((a,b)=>(st[b].cap?by[b].kg/st[b].cap:0)-(st[a].cap?by[a].kg/st[a].cap:0)||natural(a,b)),rl=mRAll?rs.length:5;
+  $('#mRacks').innerHTML=`<h2>Rack ที่มีของฉัน <span class="mut">${racks.length} ช่อง</span></h2>${rs.length?rs.slice(0,rl).map(k=>{const t=st[k],pc=t.cap?Math.round(by[k].kg/t.cap*100):0,n=inS.filter(i=>norm(i.loc)===k).length;
+    return `<button type="button" class="rb ${t.st}" data-mr="${esc(k)}"><span class="rh"><b class="mono">${esc(k)}</b><span class="pc">${t.cap?(t.st==='over'?'เกิน '+kgf(by[k].kg-t.cap)+' kg':pc+'%'):'ไม่จำกัด'}</span></span>${t.cap?`<span class="bar"><i style="width:${Math.min(100,pc)}%"></i></span>`:''}<span class="mut" style="font-size:12px">${kgf(by[k].kg)}${t.cap?' / '+kgf(t.cap):''} kg · ของฉัน ${n} ถุง</span></button>`}).join('')+(rs.length>5?`<button type="button" class="lk" id="mRMore">${mRAll?'ย่อ':'ดูทั้ง '+rs.length+' Rack'}</button>`:''):'<p class="mut">ไม่มีของในคลัง</p>'}`;
+  // my pending work
+  const ids=new Set(all.map(i=>i.id)),myJ=S.jobs.filter(j=>j.state==='รอเบิก'&&(ids.has(j.want)||j.by===me())),myC=(S.clears||[]).filter(c=>c.state==='รอเคลียร์'&&(norm(c.owner)===o||c.by===me()));
+  $('#mJobs').innerHTML=`<h2>งานของฉันที่ยังค้าง</h2>${myJ.length||myC.length?`${myJ.length?`<button type="button" class="jb b" data-mgo="jobs"><span><b>ใบเบิกรอเบิก</b><br><span class="mut" style="font-size:12px">${esc(myJ.slice(0,2).map(j=>j.name+' '+kgf(j.kg)+' kg').join(', '))}</span></span><b class="n">${myJ.length}</b></button>`:''}${myC.map(c=>`<button type="button" class="jb w" data-gc="${esc(c.no)}"><span><b>ใบงานเคลียร์ ${esc(c.no.slice(4,10))}</b><br><span class="mut" style="font-size:12px">ทำแล้ว ${(c.items||[]).filter(i=>i.st).length} / ${(c.items||[]).length} ถุง${c.why?' · '+esc(c.why):''}</span></span><b class="n">${(c.items||[]).filter(i=>!i.st).length}</b></button>`).join('')}`:'<p class="mut">ไม่มีงานค้าง</p>'}`;
+  // suggestions
+  const sug=old.filter(i=>!pend.has(i.id)&&!jw.has(i.id)).sort((a,b)=>((st[norm(b.loc)]?.st==='over')-(st[norm(a.loc)]?.st==='over'))||String(a.date).localeCompare(String(b.date)));
+  $('#mSug').innerHTML=`<h2>ระบบแนะนำให้เคลียร์</h2><p class="mut" style="margin-top:-6px">เก็บนานเกิน ${+CR.age||0} เดือน อยู่ใน Rack ที่เกินความจุก่อน</p>${sug.length?sug.slice(0,5).map(i=>`<div class="row" style="justify-content:space-between;font-size:14px;padding:3px 0"><span>${esc(i.name)} · <span class="mono">${esc(i.loc)}</span></span><span style="color:var(--warn)">${ageTxt(i)}</span></div>`).join('')+`<button type="button" class="btn sec" data-mo="old" style="width:100%;margin-top:10px">ดูและเลือกเคลียร์ ${sug.length} ถุง</button>`:'<p class="mut">ไม่มี</p>'}`;
+  mUpd()}
+function mUpd(){const e=$('#mSel');if(!e)return;const its=S.items.filter(i=>mChk.has(i.id));e.textContent=`เลือก ${its.length} ถุง · ${kgf(sumKg(its))} kg`;
+  [['mOut','เบิกเองเลย'],['mJob','ส่งใบเบิกให้ผู้ช่วย'],['mClr','ส่งเคลียร์']].forEach(([id,t])=>{const g=$('#'+id);g.disabled=!its.length;delete g.dataset.sure;g.textContent=its.length?`${t} ${its.length} ถุง`:t});
+  const all=$('#mAllChk'),bx=[...document.querySelectorAll('#mTab [data-mk]')];if(all){all.checked=bx.length>0&&bx.every(b=>b.checked);all.indeterminate=!all.checked&&bx.some(b=>b.checked)}}
+let mT;$('#mQ').addEventListener('input',()=>{clearTimeout(mT);mT=setTimeout(()=>{mAll=false;renderMine()},150)});H.mQ=v=>{$('#mQ').value=v;renderMine()};
+$('#mOwn').addEventListener('change',()=>{lss('whMineOwn',$('#mOwn').value);mChk.clear();renderMine()});
+$('#v-mine').addEventListener('change',e=>{const t=e.target;if(t.id==='mAllChk'){document.querySelectorAll('#mTab [data-mk]').forEach(b=>{b.checked=t.checked;t.checked?mChk.add(b.dataset.mk):mChk.delete(b.dataset.mk)});mUpd();return}
+  if(t.dataset.mk){t.checked?mChk.add(t.dataset.mk):mChk.delete(t.dataset.mk);mUpd()}});
+$('#v-mine').addEventListener('click',e=>{if(e.target.matches('input'))return;
+  const f=e.target.closest('[data-mo]');if(f){mF=f.dataset.mo===mF&&f.classList.contains('tile')?'all':f.dataset.mo;mAll=false;renderMine();if(f.closest('#mSug,#mK'))$('#mTab').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#mMore')){mAll=true;renderMine();return}if(e.target.closest('#mRMore')){mRAll=!mRAll;renderMine();return}
+  const note=()=>$('#mNote').value.trim();
+  const o=e.target.closest('#mOut');if(o){outNow(mChk,note(),o);return}const jb=e.target.closest('#mJob');if(jb){jobNow(mChk,note(),jb);return}
+  const c=e.target.closest('#mClr');if(c){sendClr(mChk,note(),c);return}
+  const r=e.target.closest('[data-mr]');if(r){showView('dash');dSel=r.dataset.mr;renderDash();setTimeout(()=>$('#dRack').scrollIntoView({block:'start'}),50);return}
+  const gc=e.target.closest('[data-gc]');if(gc){showView('clr');cMode='job';showCMode();cJobSel=gc.dataset.gc;renderJobs(true);return}
+  if(e.target.closest('[data-mgo=jobs]')){mF='wait';renderMine();return}
+  const it=e.target.closest('[data-di]');if(it){const i=S.items.find(x=>x.id===it.dataset.di);if(i)openEdit(i)}});
+
+/* ---------- STAFF: หาของ / ออกใบเบิก ---------- */
+let fCat='',fSel=null,fLim=60;
+function renderFind(){if(!$('#v-find').classList.contains('on'))return;
+  const raw=$('#fQ').value.trim(),pend=pendingIds(),jw=jobWant();let rows=[];
+  if(raw){const q=parseQR(raw);let base=S.items.filter(i=>i.status==='ในคลัง'||i.status==='เบิกออก');if(fCat)base=base.filter(i=>i.cat===fCat);
+    if(q&&(q.lot||q.ishida)){const ids=new Set(findItems(raw).map(i=>i.id));rows=base.filter(i=>ids.has(i.id))}
+    else{const tk=norm(raw).split(/\s+/);rows=base.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.owner,i.list,i.loc,i.doc,i.type,i.remark].map(norm).join(' ');return tk.every(t=>h.includes(t))})}
+    rows.sort((a,b)=>(a.status==='เบิกออก')-(b.status==='เบิกออก')||natural(a.name||'',b.name||'')||String(a.date||'').localeCompare(String(b.date||'')))}
+  const first=new Set();const fifo=new Set();rows.forEach(i=>{const k=norm(i.name)+'|'+i.cat;if(i.status==='ในคลัง'&&!first.has(k)){first.add(k);fifo.add(i.id)}});
+  const ok=i=>i.status==='ในคลัง'&&!pend.has(i.id)&&!jw.has(i.id);if(fSel&&!S.items.some(i=>i.id===fSel&&ok(i)))fSel=null;
+  $('#fInfo').textContent=raw?`พบ ${rows.length} ถุง · ในคลัง ${kgf(sumKg(rows.filter(i=>i.status==='ในคลัง')))} kg`:'';
+  $('#fRes').innerHTML=!raw?'<div class="empty">พิมพ์ชื่อ Grade, Lot, สี หรือสแกน QR เพื่อหาว่าของอยู่ Rack ไหน<br>แล้วแตะถุงเพื่อออกใบเบิกให้ผู้ช่วย</div>'
+    :rows.length?rows.slice(0,fLim).map(i=>{const [c,t]=stLabel(i,pend,jw),can=ok(i);return `<button type="button" class="fr${can?'':' dim'}${fSel===i.id?' sel':''}" ${can?`data-fs="${esc(i.id)}"`:'disabled'}><span class="rbox"><small>${i.loc?'RACK':'เดิม'}</small><b>${esc(i.loc||i.lastLoc||'?')}</b></span><span><b style="font-size:16px">${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span>${fifo.has(i.id)?' <span class="st in">เก่าสุด ใช้ก่อน</span>':''}<br><span class="d">${i.lot?'Lot '+esc(i.lot)+' · ':''}${own(i)?esc(own(i))+' · ':''}เข้า ${dmy(i.date)} ${ageTxt(i)}${c==='out'?' · <b style="color:var(--blu)">'+esc(t)+'</b>':''}</span></span><span class="k">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}<span class="mut" style="font-size:12px"> kg</span></span></button>`}).join('')+(rows.length>fLim?`<button type="button" class="lk" id="fMore">แสดงอีก ${rows.length-fLim} ถุง</button>`:'')
+    :'<div class="empty">ไม่พบ RM / FG ที่ตรงกับการค้นหา</div>';
+  const i=S.items.find(x=>x.id===fSel);
+  if(!$('#fForm').contains(document.activeElement)||!i)$('#fForm').innerHTML=i?`<h2>ออกใบเบิกให้ผู้ช่วย</h2>
+      <div class="fr sel" style="cursor:default;margin-bottom:12px"><span class="rbox"><small>RACK</small><b>${esc(i.loc)}</b></span><span><b>${esc(i.name)}</b>${i.color?' · '+esc(i.color):''}<br><span class="d">${i.cat}${i.lot?' · Lot '+esc(i.lot):''} · ${esc(own(i)||'')}</span></span><span class="k">${kgf(i.kg)}</span></div>
+      <div class="f"><div><label for="fKg">น้ำหนักที่ต้องใช้ (kg)</label><input id="fKg" type="number" min="0" step="0.1" inputmode="decimal" value="${i.cat==='FG'?esc(i.kg):''}"></div><div><label for="fNote">ส่งที่ / หมายเหตุ</label><input id="fNote" placeholder="เช่น Line 3" value="${esc(lsg('whLastLine'))}"></div></div>
+      <p class="mut" id="fHint" style="margin:8px 0">ผู้ช่วยจะเบิกทั้งถุงไปให้ ใช้เหลือค่อยคืนเข้าคลัง</p>
+      <div class="row"><button type="button" class="btn" id="fGo" style="flex:1">ส่งใบเบิกให้ผู้ช่วย</button><button type="button" class="btn sec" id="fX">ยกเลิก</button></div>`
+    :'<h2>ออกใบเบิกให้ผู้ช่วย</h2><p class="mut">ค้นหาของทางซ้าย แล้วแตะถุงที่ต้องการ</p>';
+  const mineJ=S.jobs.filter(j=>j.by===me()&&(j.state==='รอเบิก'||Date.now()-(j.doneT||j.t||0)<864e5)).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,12);
+  const nw=mineJ.filter(j=>j.state==='รอเบิก').length,nd=mineJ.filter(j=>j.state==='เบิกแล้ว').length;
+  $('#fMine').innerHTML=`<h2>ใบเบิกที่ฉันส่ง <span class="mut">วันนี้</span></h2><div class="row" style="margin-bottom:8px"><span class="st out">รอเบิก ${nw}</span><span class="st in">เบิกแล้ว ${nd}</span></div>${mineJ.length?mineJ.map(j=>`<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(j.name)}</b> <span class="tag">${esc(j.loc||'?')}</span><br><span class="mut" style="font-size:13px">${kgf(j.kg)} kg · ${esc(j.note||'')} · ${hm(j.t)} · ${j.state==='เบิกแล้ว'?'เบิกแล้วโดย '+esc(j.doneBy||''):esc(j.state)}</span></span>${j.state==='รอเบิก'?`<button type="button" class="btn sec sm" data-fx="${esc(j.id)}">ยกเลิก</button>`:''}</div>`).join(''):'<p class="mut">ยังไม่มี</p>'}`}
+let fT;$('#fQ').addEventListener('input',()=>{clearTimeout(fT);fT=setTimeout(()=>{fLim=60;renderFind()},150)});
+H.fQ=v=>{$('#fQ').value=v;fLim=60;renderFind();const ok=[...document.querySelectorAll('#fRes [data-fs]')];if(ok.length===1)ok[0].click()};
+$('#fCatS').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;fCat=b.dataset.c;$('#fCatS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFind()});
+$('#v-find').addEventListener('click',async e=>{
+  const r=e.target.closest('[data-fs]');if(r){fSel=r.dataset.fs;renderFind();setTimeout(()=>$('#fKg')?.focus(),30);return}
+  if(e.target.closest('#fMore')){fLim+=200;renderFind();return}
+  if(e.target.closest('#fX')){fSel=null;renderFind();return}
+  const x=e.target.closest('[data-fx]');if(x){const j=S.jobs.find(y=>y.id===x.dataset.fx);if(!j||j.state!=='รอเบิก')return;if(!x.dataset.sure){x.dataset.sure=1;x.textContent='กดอีกครั้ง';return}
+    try{await put('jobs',j.id,{...strip(j),state:'ยกเลิก',doneBy:me(),doneT:Date.now()});await log({act:'ยกเลิกใบเบิก',name:j.name,lot:j.lot||'',loc:j.loc,kgBefore:0,kgMove:0,kgAfter:0,note:j.note||''});toast('ยกเลิกใบเบิกแล้ว')}catch(err){fail(err)}return}
+  const g=e.target.closest('#fGo');if(g){const i=S.items.find(y=>y.id===fSel);const kg=+$('#fKg').value;if(!i)return;if(!(kg>0)){toast('ใส่น้ำหนักที่ต้องใช้');$('#fKg').focus();return}
+    const note=$('#fNote').value.trim();lss('whLastLine',note);g.disabled=true;
+    try{await put('jobs',uid(),{name:i.name,lot:i.lot||'',loc:norm(i.loc),kg,note,by:me(),t:Date.now(),state:'รอเบิก',want:i.id});toast(`ส่งใบเบิก ${i.name} ${kgf(kg)} kg ให้ผู้ช่วยแล้ว`);fSel=null;renderFind()}catch(err){fail(err);g.disabled=false}}});
+$('#v-find').addEventListener('input',e=>{if(e.target.id!=='fKg')return;const i=S.items.find(y=>y.id===fSel),kg=+e.target.value;if(!i)return;
+  $('#fHint').textContent=kg>(+i.kg||0)?`ถุงนี้มี ${kgf(i.kg)} kg น้อยกว่าที่ต้องใช้ ผู้ช่วยจะเบิกถุงนี้แล้วระบบสร้างใบเบิกส่วนที่ขาดให้เอง`:'ผู้ช่วยจะเบิกทั้งถุงไปให้ ใช้เหลือค่อยคืนเข้าคลัง'});
+
+/* ---------- ASSISTANT: งาน ---------- */
+let tTab='job',tRack='';
+function renderTask(){const pj=S.jobs.filter(j=>j.state==='รอเบิก'),out=S.items.filter(i=>i.status==='เบิกออก'),cj=(S.clears||[]).filter(c=>c.state==='รอเคลียร์');
+  const nC=cj.reduce((a,c)=>a+(c.items||[]).filter(i=>!i.st).length,0);$('#tNb').textContent=pj.length||'';
+  if(!$('#v-task').classList.contains('on'))return;
+  $('#tTabs').innerHTML=[['job','เบิก',pj.length],['ret','เก็บคืน',out.length],['clr','เคลียร์',nC]].map(([k,t,n])=>`<button type="button" data-tt="${k}" aria-pressed="${tTab===k}">${t} <b class="mono">${n}</b></button>`).join('');
+  const rf=tRack?`<div class="msg ok" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px">เฉพาะงานที่ Rack ${esc(tRack)}<button type="button" class="btn sec sm" id="tRx">ดูทั้งหมด</button></div>`:'';
+  let h='';
+  if(tTab==='job'){const a=pj.filter(j=>!tRack||norm(j.loc)===tRack).sort((x,y)=>natural(x.loc||'~',y.loc||'~')||(x.t-y.t));
+    h=a.length?'<p class="mut" style="margin:0 0 6px">เรียงตาม Rack เพื่อเดินเบิกทีละช่อง</p>'+a.map((j,n)=>`<button type="button" class="tc" data-tj="${esc(j.id)}"><span class="no">${n+1}</span><span><span class="tag">${esc(j.loc||'?')}</span><br><span class="nm">${esc(j.name)}</span>${j.lot?` <span class="d">Lot ${esc(j.lot)}</span>`:''}<br><span class="d">${j.note?'ส่ง '+esc(j.note)+' · ':''}${hm(j.t)} · ${esc(j.by||'')}</span></span><span class="k">${kgf(j.kg)}</span></button>`).join(''):'<div class="empty">ไม่มีใบเบิกรอเบิก</div>'}
+  else if(tTab==='ret'){const a=out.filter(i=>!tRack||norm(i.lastLoc)===tRack).sort((x,y)=>(x.outT||0)-(y.outT||0));
+    h=a.length?'<p class="mut" style="margin:0 0 6px">ของที่เบิกออกไป ใช้เหลือแล้วนำกลับเข้าคลัง</p>'+a.map((i,n)=>`<button type="button" class="tc" data-tr="${esc(i.id)}"><span class="no">${n+1}</span><span><span class="nm">${esc(i.name)}</span>${i.lot?` <span class="d">Lot ${esc(i.lot)}</span>`:''}<br><span class="d">จาก ${esc(i.lastLoc||'?')} · ${esc(i.outBy||'')} ${i.outT?hm(i.outT):''}${i.outFor?' · '+esc(i.outFor):''}</span></span><span class="k">${kgf(i.outKg??i.kg)}</span></button>`).join(''):'<div class="empty">ไม่มีของที่ต้องเก็บคืน</div>'}
+  else{h=cj.length?cj.map(c=>{const it=c.items||[],dn=it.filter(i=>i.st).length,left=[...new Set(it.filter(i=>!i.st).map(i=>i.loc).filter(Boolean))];
+      return `<button type="button" class="tclr" data-tc="${esc(c.no)}"><span class="row" style="justify-content:space-between"><b>ใบงานเคลียร์ ${esc(c.no)}</b><span class="mut">${esc(c.owner||'')}${c.why?' · '+esc(c.why):''}</span></span><span class="bar"><i style="width:${it.length?Math.round(dn/it.length*100):0}%"></i></span><span class="mut">ทำแล้ว ${dn} / ${it.length} ถุง${left.length?' · เหลือที่ '+esc(left.slice(0,4).join(', ')):''}</span></button>`}).join(''):'<div class="empty">ไม่มีใบงานเคลียร์</div>'}
+  $('#tList').innerHTML=rf+h}
+const tSay=(c,t)=>{$('#tMsg').innerHTML=t?`<div class="msg ${c}" style="margin:0">${esc(t)}</div>`:''};
+const openJob=id=>{showView('pick');Object.assign(P,{jobId:id,rack:null,item:null,msg:null,choices:null,m1:null,m2:null});renderQueue();renderPick();setTimeout(()=>$('#sRack')?.focus(),50)};
+const openRet=i=>{showView('ret');Object.assign(R,RCLR,{item:i});renderRet();setTimeout(()=>$('#rKg')?.focus(),50)};
+const openClr=no=>{showView('clr');cMode='job';showCMode();cJobSel=no;renderJobs(true);setTimeout(()=>$('#sClr')?.focus(),50)};
+H.tQ=v=>{$('#tQ').value='';tSay();const pend=pendingIds();const its=findItems(v);
+  if(its.length){const pj=S.jobs.filter(j=>j.state==='รอเบิก');
+    const j=pj.find(j=>its.some(i=>i.id===j.want))||pj.find(j=>its.some(i=>i.status==='ในคลัง'&&norm(i.name)===norm(j.name)&&(!j.lot||norm(i.lot)===norm(j.lot))&&(!j.loc||norm(i.loc)===norm(j.loc))));
+    if(j){openJob(j.id);toast('เปิดใบเบิก '+j.name);return}
+    const o=its.find(i=>i.status==='เบิกออก');if(o){openRet(o);toast('เก็บคืน '+o.name);return}
+    const c=(S.clears||[]).find(c=>c.state==='รอเคลียร์'&&(c.items||[]).some(x=>!x.st&&its.some(i=>i.id===x.id)));if(c){openClr(c.no);return}
+    return tSay('bad',`${its[0].name} (${its[0].loc||its[0].status}) ไม่มีงานเบิก เก็บคืน หรือเคลียร์ค้างอยู่`)}
+  const r=norm(v);if(S.items.some(i=>norm(i.loc)===r||norm(i.lastLoc)===r)||S.jobs.some(j=>norm(j.loc)===r)){tRack=r;renderTask();return}
+  tSay('bad',`ไม่พบถุงหรือ Rack รหัส ${v}`)};
+$('#v-task').addEventListener('click',e=>{const t=e.target.closest('[data-tt]');if(t){tTab=t.dataset.tt;renderTask();return}
+  if(e.target.closest('#tRx')){tRack='';renderTask();return}
+  const j=e.target.closest('[data-tj]');if(j){openJob(j.dataset.tj);return}
+  const r=e.target.closest('[data-tr]');if(r){const i=S.items.find(x=>x.id===r.dataset.tr);if(i)openRet(i);return}
+  const c=e.target.closest('[data-tc]');if(c)openClr(c.dataset.tc)});
+$('#pBack').addEventListener('click',()=>showView('task'));
+
+/* ---------- USERS (admin) ---------- */
+let UL=[];
+async function renderUsers(){const el=$('#uList');if(!sb){el.innerHTML='<div class="empty">โหมดทดลอง: จัดการรายชื่อผู้ใช้ได้เมื่อเชื่อมต่อ Supabase</div>';return}
+  const {data,error}=await sb.from('wh_users').select('*').order('role').order('email');if(error){el.innerHTML=`<div class="msg bad">โหลดรายชื่อไม่ได้: ${esc(error.message)}</div>`;return}UL=data;
+  const opt=r=>Object.entries(ROLE_TH).map(([k,t])=>`<option value="${k}"${k===r?' selected':''}>${t}</option>`).join('');
+  el.innerHTML=`<p class="mut">${UL.length} คน · ใช้งาน ${UL.filter(u=>u.active).length}</p><div class="scroll"><table class="utab"><thead><tr><th>อีเมล</th><th>ชื่อ</th><th>บทบาท</th><th>ใช้งาน</th><th></th></tr></thead><tbody>${UL.map(u=>`<tr data-u="${esc(u.email)}"><td data-l="อีเมล">${esc(u.email)}${u.email===ME?.email?' <span class="mut">(คุณ)</span>':''}</td><td data-l="ชื่อ"><input data-uf="name" value="${esc(u.name)}" aria-label="ชื่อของ ${esc(u.email)}"></td><td data-l="บทบาท"><select data-uf="role" aria-label="บทบาทของ ${esc(u.email)}">${opt(u.role)}</select></td><td data-l="ใช้งาน"><input type="checkbox" data-uf="active"${u.active?' checked':''} aria-label="เปิดใช้งาน ${esc(u.email)}"></td><td><button type="button" class="btn sec sm" data-udel>ลบ</button></td></tr>`).join('')}</tbody></table></div>`}
+const uErr=e=>{$('#uMsg').innerHTML=`<div class="msg bad">${/admin|ผู้ดูแล/.test(e.message)?'ต้องมีผู้ดูแลระบบอย่างน้อย 1 คน':/row-level|policy/i.test(e.message)?'เฉพาะผู้ดูแลระบบที่แก้รายชื่อได้':/check constraint|email_check/i.test(e.message)?'อีเมลต้องลงท้ายด้วย @'+esc(DOMAIN):/duplicate/i.test(e.message)?'มีอีเมลนี้อยู่แล้ว':esc(e.message)}</div>`;renderUsers()};
+$('#uAdd').addEventListener('submit',async e=>{e.preventDefault();$('#uMsg').innerHTML='';if(!sb){toast('ต้องเชื่อมต่อ Supabase');return}
+  const ems=[...new Set($('#uEm').value.toLowerCase().split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean))];if(!ems.length)return;
+  const bad=ems.filter(x=>!x.endsWith('@'+DOMAIN)||!/^[^@]+@[^@]+$/.test(x));if(bad.length){$('#uMsg').innerHTML=`<div class="msg bad">ใช้ได้เฉพาะ @${esc(DOMAIN)}: ${esc(bad.join(', '))}</div>`;return}
+  const nm=$('#uNm').value.trim(),role=$('#uRole').value;
+  const {error}=await sb.from('wh_users').upsert(ems.map(x=>({email:x,name:ems.length===1&&nm?nm:x.split('@')[0].toUpperCase(),role,active:true})),{onConflict:'email'});
+  if(error)return uErr(error);$('#uEm').value='';$('#uNm').value='';$('#uMsg').innerHTML=`<div class="msg ok">เพิ่ม ${ems.length} คนแล้ว ให้เข้าเว็บด้วยอีเมลของตัวเองได้เลย</div>`;renderUsers()});
+$('#uList').addEventListener('change',async e=>{const f=e.target.dataset.uf;if(!f)return;const em=e.target.closest('[data-u]').dataset.u;const v=f==='active'?e.target.checked:e.target.value.trim();
+  const {error}=await sb.from('wh_users').update({[f]:v}).eq('email',em);if(error)return uErr(error);toast('บันทึกแล้ว');if(em===ME?.email&&f==='name'){ME.name=v;setMe(ME)}});
+$('#uList').addEventListener('click',async e=>{const b=e.target.closest('[data-udel]');if(!b)return;const em=b.closest('[data-u]').dataset.u;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อลบ';return}const {error}=await sb.from('wh_users').delete().eq('email',em);if(error)return uErr(error);toast('ลบ '+em+' แล้ว');renderUsers()});
+
 /* ---------- tabs & boot ---------- */
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;document.body.dataset.v=b.dataset.v;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
-  if(b.dataset.v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(b.dataset.v==='ai')renderChat();if(b.dataset.v==='stk')renderStk();if(b.dataset.v==='clr')showCMode()});
-function renderAll(){renderDash();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
+let ROLE='owner';
+function showView(v){const b=document.querySelector(`#nav [data-v="${v}"]`);document.body.dataset.v=v;document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  if(v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(v==='ai')renderChat();if(v==='stk')renderStk();if(v==='clr')showCMode();if(v==='users')renderUsers();
+  if(v==='mine')renderMine();if(v==='find')renderFind();if(v==='task'){renderTask();setTimeout(()=>{if(matchMedia('(min-width:761px)').matches)$('#tQ')?.focus()},30)}lss('whView_'+ROLE,v);window.scrollTo(0,0)}
+function setRole(r,keepView){ROLE=r;document.body.dataset.role=r;lss('whRole',r);$('#roleSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));
+  const adm=ME?.role==='admin';document.querySelectorAll('#nav button').forEach(b=>{const rs=b.dataset.r.split(' ');b.hidden=!(rs.includes(r)||(adm&&rs.includes('admin')))});
+  if(r==='assistant'&&cMode!=='job'){cMode='job'}
+  const first={owner:'mine',staff:'find',assistant:'task'}[r],saved=lsg('whView_'+r),ok=v=>v&&!document.querySelector(`#nav [data-v="${v}"]`)?.hidden;
+  if(!keepView)showView(ok(saved)?saved:first)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showView(b.dataset.v)});
+$('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b)setRole(b.dataset.role)});
+function setMe(u){ME=u;document.body.dataset.me=u.role;who.value=(u.name||u.email.split('@')[0]).trim();$('#meChip').textContent=`${who.value} · ${ROLE_TH[u.role]||u.role}`;$('#meChip').title=u.email||'';
+  const r=u.role==='assistant'?'assistant':lsg('whRole')||(u.role==='admin'?'owner':u.role);setRole(['owner','staff','assistant'].includes(r)?r:'owner')}
+function renderAll(){renderDash();renderMine();renderFind();renderTask();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
   if(P.jobId&&!S.jobs.some(j=>j.id===P.jobId&&j.state==='รอเบิก')){Object.assign(P,{jobId:null,rack:null,item:null});renderPick()}
   if(!$('#pickMain').innerHTML)renderPick();if(!$('#retMain').innerHTML)renderRet()}
 renderChat();
@@ -1220,46 +1470,55 @@ const SBLIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lss=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 function syncCol(col){let a=[...M[col].values()];if(col==='logs')a=a.sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,600);S[col]=a;
   if(col==='config'){const q=M.config.get('qr'),c=M.config.get('clear');if(q){const v={...q};delete v.id;Object.assign(QC,QD,v);showQC()}if(c){const v={...c};delete v.id;applyCR(v);showCR()}}schedule()}
-async function loadCol(col,lim){const out=[];if(lim){const {data,error}=await sb.from(TB(col)).select('id,data').order('created_at',{ascending:false}).limit(lim);if(error)throw error;out.push(...data)}
-  else for(let k=0;;k+=1000){const {data,error}=await sb.from(TB(col)).select('id,data').order('id').range(k,k+999);if(error)throw error;out.push(...data);if(data.length<1000)break}
-  M[col]=new Map(out.map(x=>[x.id,{...x.data,id:x.id}]));syncCol(col)}
+const LAST={};const seen=(col,rows)=>{for(const x of rows)if(x.updated_at&&(!LAST[col]||x.updated_at>LAST[col]))LAST[col]=x.updated_at};
+async function loadCol(col,lim){const out=[];if(lim){const {data,error}=await sb.from(TB(col)).select('id,data,updated_at').order('created_at',{ascending:false}).limit(lim);if(error)throw error;out.push(...data)}
+  else for(let k=0;;k+=1000){const {data,error}=await sb.from(TB(col)).select('id,data,updated_at').order('id').range(k,k+999);if(error)throw error;out.push(...data);if(data.length<1000)break}
+  seen(col,out);M[col]=new Map(out.map(x=>[x.id,{...x.data,id:x.id}]));syncCol(col)}
+const WCOLS=['items','jobs','logs','clears','config'];
+async function pollAll(){if(!sb||!ME)return;for(const col of WCOLS){try{let q=sb.from(TB(col)).select('id,data,updated_at').order('updated_at').limit(1000);if(LAST[col])q=q.gt('updated_at',LAST[col]);const {data,error}=await q;if(error||!data.length)continue;seen(col,data);data.forEach(x=>M[col].set(x.id,{...x.data,id:x.id}));syncCol(col)}catch(e){}}}
+async function refetch({col,id,op}={}){if(!WCOLS.includes(col)||!id||!M[col])return;if(op==='del'){M[col].delete(id);syncCol(col);return}
+  const {data}=await sb.from(TB(col)).select('id,data,updated_at').eq('id',id).maybeSingle();if(data){seen(col,[data]);M[col].set(id,{...data.data,id})}else M[col].delete(id);syncCol(col)}
 const gate=w=>{$('#gate').hidden=!w;['gSetup','gLogin','gWait'].forEach(id=>$('#'+id).hidden=id!==w)};
-async function startData(session){
+async function startData(){
   gate('gWait');$('#mode').textContent='กำลังโหลด…';
-  if(!who.value){who.value=session.user.user_metadata?.name||String(session.user.email||'').split('@')[0];lss('whName',who.value)}
   try{await Promise.all([loadCol('items'),loadCol('config'),loadCol('jobs',300),loadCol('logs',600),loadCol('clears',150)])}
   catch(e){gate('gLogin');$('#gErr2').innerHTML=`<div class="msg bad">โหลดข้อมูลไม่ได้: ${esc(e.message||e)} ตรวจว่ารัน SQL ตั้งค่าตารางแล้ว</div>`;return}
   gate(null);$('#logout').hidden=false;
-  const ch=sb.channel('wh-live');
-  for(const col of ['items','jobs','logs','clears','config'])ch.on('postgres_changes',{event:'*',schema:'public',table:TB(col)},pl=>{
-    if(pl.eventType==='DELETE'){if(pl.old?.id)M[col].delete(pl.old.id)}else if(pl.new?.id)M[col].set(pl.new.id,{...pl.new.data,id:pl.new.id});syncCol(col)});
-  ch.subscribe(st=>{$('#mode').textContent=st==='SUBSCRIBED'?'ออนไลน์ ซิงก์ทุกเครื่อง':st==='CHANNEL_ERROR'||st==='TIMED_OUT'?'ซิงก์สดขาด (ข้อมูลอาจไม่อัปเดต)':'กำลังเชื่อมต่อ…'});
+  const ch=sb.channel('wh-live',{config:{broadcast:{self:false}}});BC=ch;
+  ch.on('broadcast',{event:'chg'},({payload})=>refetch(payload));
+  for(const col of WCOLS)ch.on('postgres_changes',{event:'*',schema:'public',table:TB(col)},pl=>{
+    if(pl.eventType==='DELETE'){if(pl.old?.id)M[col].delete(pl.old.id)}else if(pl.new?.id){M[col].set(pl.new.id,{...pl.new.data,id:pl.new.id});seen(col,[pl.new])}syncCol(col)});
+  ch.subscribe(st=>{$('#mode').textContent=st==='SUBSCRIBED'?'ออนไลน์ ซิงก์ทุกเครื่อง':st==='CHANNEL_ERROR'||st==='TIMED_OUT'?'ซิงก์สดขาด อัปเดตทุก 20 วินาที':'กำลังเชื่อมต่อ…'});
+  setInterval(pollAll,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()});
 }
 async function boot(){
   let url=String(window.WH_CONFIG?.supabaseUrl||lsg('whSbUrl')).trim(),key=String(window.WH_CONFIG?.supabaseKey||lsg('whSbKey')).trim();
   if(!/^https?:/i.test(url)&&/^https?:/i.test(key))[url,key]=[key,url];
   url=url.replace(/\/(rest|auth)\/v1\/?.*$/i,'').replace(/\/+$/,'');
-  if(lsg('whDemoMode')==='1'&&!url){gate(null);loadLocal();$('#mode').textContent='โหมดทดลองในเครื่องนี้';renderAll();return}
+  if(lsg('whDemoMode')==='1'&&!url){gate(null);loadLocal();$('#mode').textContent='โหมดทดลองในเครื่องนี้';setMe({email:'demo@'+DOMAIN,name:lsg('whName')||'ทดลอง',role:'admin'});renderAll();return}
   if(!url||!key){gate('gSetup');return}
   if(/^sb_secret_/.test(key)||(()=>{try{return JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch(e){return false}})()){gate('gSetup');$('#gErr1').innerHTML='<div class="msg bad">นี่คือ service_role / secret key ห้ามใช้ในหน้าเว็บ ให้ใช้ anon / publishable key แทน และควรเปลี่ยน (rotate) key นั้นใน Supabase</div>';return}
   gate('gWait');
   try{await loadLib('sb',SBLIB)}catch(e){gate('gSetup');$('#gErr1').innerHTML='<div class="msg bad">โหลดไลบรารี Supabase ไม่ได้ ตรวจอินเทอร์เน็ต</div>';return}
-  try{sb=window.supabase.createClient(url,key)}catch(e){gate('gSetup');$('#gErr1').innerHTML=`<div class="msg bad">${esc(e.message)}</div>`;return}
+  const em=lsg('whUser').toLowerCase();
+  try{sb=window.supabase.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:em?{'x-wh-user':em}:{}}})}catch(e){gate('gSetup');$('#gErr1').innerHTML=`<div class="msg bad">${esc(e.message)}</div>`;return}
   db=true;
-  sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_OUT')location.reload()});
-  const {data}=await sb.auth.getSession();
-  if(data.session)startData(data.session);else gate('gLogin');
+  if(!em){gate('gLogin');return}
+  const {data:u,error}=await sb.rpc('wh_me');
+  if(error){gate('gLogin');$('#gErr2').innerHTML=`<div class="msg bad">${/wh_me|function|schema cache/i.test(error.message)?'ฐานข้อมูลยังไม่รองรับการเข้าด้วยอีเมล ให้ผู้ดูแลรัน email-login.sql ใน Supabase ก่อน':'เชื่อมต่อไม่ได้: '+esc(error.message)}</div>`;return}
+  if(!u){lss('whUser','');gate('gLogin');$('#gEmail').value=em;$('#gErr2').innerHTML=`<div class="msg bad">${esc(em)} ยังไม่มีในรายชื่อผู้ใช้ หรือถูกปิดใช้งาน ติดต่อผู้ดูแลระบบให้เพิ่มอีเมลนี้</div>`;return}
+  setMe(u);startData();
 }
 $('#gSetup').addEventListener('submit',e=>{e.preventDefault();lss('whSbUrl',$('#gUrl').value.trim().replace(/\/+$/,''));lss('whSbKey',$('#gKey').value.trim());lss('whDemoMode','');boot()});
 $('#gDemo').addEventListener('click',()=>{lss('whDemoMode','1');boot()});
-$('#gLogin').addEventListener('submit',async e=>{e.preventDefault();$('#gGo').disabled=true;$('#gErr2').innerHTML='';
-  const {data,error}=await sb.auth.signInWithPassword({email:$('#gEmail').value.trim(),password:$('#gPass').value});$('#gGo').disabled=false;
-  if(error){$('#gErr2').innerHTML=`<div class="msg bad">${/invalid/i.test(error.message)?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':esc(error.message)}</div>`;return}startData(data.session)});
+$('#gLogin').addEventListener('submit',e=>{e.preventDefault();$('#gErr2').innerHTML='';const em=$('#gEmail').value.trim().toLowerCase();
+  if(!new RegExp('^[^@\\s]+@'+DOMAIN.replace(/\./g,'\\.')+'$').test(em)){$('#gErr2').innerHTML=`<div class="msg bad">ใช้ได้เฉพาะอีเมล @${esc(DOMAIN)}</div>`;return}
+  lss('whUser',em);boot()});
 $('#gReset').addEventListener('click',()=>{lss('whSbUrl','');lss('whSbKey','');location.reload()});
-$('#logout').addEventListener('click',async()=>{await sb?.auth.signOut();location.reload()});
+$('#logout').addEventListener('click',()=>{lss('whUser','');lss('whRole','');location.reload()});
 (()=>{const t=lsg('whTheme')==='dark'?'dark':'light',set=v=>{document.documentElement.dataset.theme=v;$('#themeT').textContent=v==='dark'?'ธีมสว่าง':'ธีมมืด'};set(t);
   $('#themeT').addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';lss('whTheme',v==='dark'?'dark':'');set(v)})})();
-renderAll();boot();
+boot();
 
 }
 </script>
