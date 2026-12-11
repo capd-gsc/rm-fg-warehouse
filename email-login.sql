@@ -81,7 +81,7 @@ notify pgrst, 'reload schema';
 do $$
 declare e text := lower(trim('ใส่อีเมลของคุณ@scg.com'));
 begin
-  if e like 'ใส่อีเมล%' then
+  if e like '%ใส่อีเมล%' then
     raise notice 'ยังไม่ได้ใส่อีเมลผู้ดูแลคนแรก: แก้บรรทัดนี้แล้วรันใหม่ (ส่วนอื่นติดตั้งแล้ว)';
     return;
   end if;
