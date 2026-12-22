@@ -351,7 +351,8 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--blu);color:var(--b
       <p class="mut" style="margin-top:0">เลือกไฟล์ CSV ที่ export จาก SharePoint ได้หลายไฟล์พร้อมกัน ทั้ง RM (Name_RM, Ishida Code…) และ FG (GlobalKey, GRADE, COLOR, LOT…) ระบบดูหัวคอลัมน์แล้วแยกเอง ไฟล์ FG ที่ชื่อมี YIM / MEEN / PANG / PAN / JUEY จะถูกจัดเข้ารายการของคนนั้น นำเข้าซ้ำได้ แถวที่เคยนำเข้าแล้วจะข้าม</p>
       <div class="f"><div><label for="impFile">ไฟล์ CSV</label><input type="file" id="impFile" accept=".csv,text/csv,.txt" multiple></div><div><label for="impList">รายการ FG (ถ้าชื่อไฟล์ไม่บอก)</label><select id="impList"><option value="">อื่นๆ (ไม่แยก)</option><option>YIM</option><option>MEEN</option><option>PANG</option><option>PAN</option><option>JUEY</option></select></div></div>
       <label for="imp" style="margin-top:10px">หรือวางจาก Excel รวมหัวคอลัมน์</label><textarea id="imp" rows="3"></textarea>
-      <div class="row" style="margin-top:8px;gap:16px"><label class="ck"><input type="checkbox" id="impZero" checked> น้ำหนัก 0 นำเข้าเป็น "หมด"</label></div>
+      <div class="row" style="margin-top:8px;gap:16px"><label class="ck"><input type="checkbox" id="impZero" checked> น้ำหนัก 0 นำเข้าเป็น "หมด"</label><label class="ck adm"><input type="checkbox" id="impSync"> <span><b>ซิงก์กับ Excel (ช่วงทดลอง)</b>: ลบถุงที่ไม่มีในไฟล์แล้ว</span></label></div>
+      <p class="mut adm" style="margin:4px 0 0">ใช้ตอนอัปโหลดไฟล์ Excel ชุดล่าสุดซ้ำ: แถวเดิมที่ไม่เปลี่ยนจะคงไว้ (รวมสถานะที่ทำในเว็บ) · แถวที่แก้ใน Excel จะถูกแทนที่ · แถวที่ไม่มีในไฟล์แล้วจะถูกลบ · ลบเฉพาะถุงประเภทเดียวกับไฟล์ที่เลือก (RM หรือ FG ตามรายการเจ้าของ) ไม่แตะถุงที่รับเข้าทางเว็บ</p>
       <div class="row" style="margin-top:10px"><button class="btn sec" id="impChk" type="button">ตรวจข้อมูล</button><button class="btn" id="impGo" type="button" disabled>นำเข้า</button><span class="mut" id="impMsg"></span></div>
       <div id="impSum" style="margin-top:8px"></div>
       <div class="row" style="margin-top:10px"><button class="btn sec sm" id="impWipe" type="button">ลบข้อมูลตัวอย่างเดิม</button></div>
@@ -1013,28 +1014,37 @@ function mapRows(rows,fname){
     const base=kind+':'+(v.key||[v.name,v.lot,v.loc,v.kg,v.date,v.ishida,v.color].join('|'));seen[base]=(seen[base]||0)+1;v.src=base+'#'+seen[base];delete v.key;out.push(v)}
   return{kind,list:fl,items:out,st,fname};
 }
-let impSets=[];
+let impSets=[],impDel=[],impSkip=0;
 async function impCheck(){
   impSets=[];const files=[...$('#impFile').files];
   for(const f of files)impSets.push(mapRows(parseCSV(await f.text()),f.name));
   if($('#imp').value.trim())impSets.push(mapRows(parseCSV($('#imp').value),'paste'));
   const have=new Set(S.items.map(i=>i.src).filter(Boolean));
-  let tot=0;
+  let tot=0;impDel=[];impSkip=0;
+  if($('#impSync').checked&&impSets.length){const scope={};impSets.forEach(x=>{const k=x.kind+'|'+(x.kind==='FG'?x.list:'');(scope[k]=scope[k]||new Set());x.items.forEach(i=>scope[k].add(i.src))});
+    const pend=pendingIds();S.items.filter(i=>i.src).forEach(i=>{const f=scope[i.cat+'|'+(i.cat==='FG'?(i.list||''):'')];if(!f||f.has(i.src))return;if(pend.has(i.id)){impSkip++;return}impDel.push(i.id)})}
   $('#impSum').innerHTML=impSets.length?impSets.map(x=>{const nw=x.items.filter(i=>!have.has(i.src));x.todo=nw;tot+=nw.length;const s=x.st;
     return `<div class="msg ${nw.length?'ok':'bad'}"><b>${esc(x.fname)}</b> · ${x.kind}${x.list?' รายการ '+esc(x.list):''} · ${s.rows} แถว → นำเข้าใหม่ ${nw.length}${x.items.length-nw.length?` · เคยนำเข้าแล้ว ${x.items.length-nw.length}`:''}${s.noname?` · ข้ามไม่มีชื่อ ${s.noname}`:''}${s.backup?` · ข้าม Backup ${s.backup}`:''}${s.zero?` · น้ำหนัก 0 (หมด) ${s.zero}`:''}${s.dispose?` · Dispose ${s.dispose}`:''}${s.fixIsh?` · Ishida ผิดรูปแบบ ${s.fixIsh} (ย้ายไป Remark)`:''}</div>`}).join(''):'<div class="msg bad">เลือกไฟล์หรือวางข้อมูลก่อน</div>';
-  $('#impGo').disabled=!tot;$('#impGo').textContent=tot?`นำเข้า ${tot} รายการ`:'นำเข้า';
+  if($('#impSync').checked&&impSets.length)$('#impSum').innerHTML+=`<div class="msg ${impDel.length?'bad':'ok'}">ซิงก์กับ Excel: จะลบ <b>${impDel.length}</b> ถุงที่ไม่มีในไฟล์แล้ว (หรือถูกแก้ใน Excel)${impSkip?` · ข้าม ${impSkip} ถุงที่อยู่ในใบงานเคลียร์ที่ยังไม่ปิด`:''}</div>`;
+  delete $('#impGo').dataset.sure;$('#impGo').disabled=!(tot||impDel.length);$('#impGo').textContent=tot||impDel.length?`นำเข้า ${tot} รายการ${impDel.length?` · ลบ ${impDel.length}`:''}`:'นำเข้า';
 }
 async function writeMany(list,fn,onP){let i=0,done=0,err=null;
   const work=async()=>{while(i<list.length&&!err){const x=list[i++];for(let a=0;;a++){try{await fn(x);break}catch(e){if((e?.code==='resource_exhausted'||e?.code==='unavailable')&&a<6){await new Promise(r=>setTimeout(r,700*(a+1)+Math.random()*300))}else{err=e;break}}}done++;onP&&onP(done)}};
   await Promise.all([0,1,2,3].map(work));if(err)throw err}
-$('#impChk').addEventListener('click',impCheck);$('#impFile').addEventListener('change',impCheck);
+$('#impChk').addEventListener('click',impCheck);$('#impFile').addEventListener('change',impCheck);$('#impSync').addEventListener('change',()=>{if(impSets.length||$('#imp').value.trim())impCheck()});
 $('#impGo').addEventListener('click',async()=>{
-  const all=impSets.flatMap(x=>x.todo||[]);if(!all.length)return;$('#impGo').disabled=true;const t0=Date.now();
-  try{const prog=d=>$('#impMsg').textContent=`นำเข้าแล้ว ${d} / ${all.length}`;const rows=all.map(v=>({id:uid(),data:{...v,inBy:me()||'นำเข้า',inT:t0}}));
+  const all=impSets.flatMap(x=>x.todo||[]),dels=impDel.slice();if(!all.length&&!dels.length)return;
+  const g=$('#impGo');if(dels.length&&!g.dataset.sure){g.dataset.sure=1;g.textContent=`กดอีกครั้งเพื่อยืนยัน ลบ ${dels.length} ถุง`;return}
+  g.disabled=true;const t0=Date.now();
+  try{
+    if(dels.length){$('#impMsg').textContent=`กำลังลบ ${dels.length} ถุง…`;
+      if(sb){for(let k=0;k<dels.length;k+=200){const ch=dels.slice(k,k+200);const {error}=await sb.from(TB('items')).delete().in('id',ch);if(error)throw error;ch.forEach(id=>M.items.delete(id))}syncCol('items');bc('items','*','reload')}
+      else{const d=new Set(dels);S.items=S.items.filter(i=>!d.has(i.id));saveLocal();schedule()}
+      impDel=[]}const prog=d=>$('#impMsg').textContent=`นำเข้าแล้ว ${d} / ${all.length}`;const rows=all.map(v=>({id:uid(),data:{...v,inBy:me()||'นำเข้า',inT:t0}}));
     if(sb){for(let k=0;k<rows.length;k+=400){const ch=rows.slice(k,k+400);const {error}=await sb.from(TB('items')).upsert(ch);if(error)throw error;ch.forEach(x=>M.items.set(x.id,{...x.data,id:x.id}));syncCol('items');prog(Math.min(k+400,rows.length))}}
     else await writeMany(rows,x=>put('items',x.id,x.data),prog);
-    $('#impMsg').textContent=`นำเข้าครบ ${all.length} รายการ`;$('#imp').value='';$('#impFile').value='';impSets=[];$('#impSum').innerHTML='';
-    await log({act:'นำเข้า',name:`${all.length} รายการ`,lot:'',loc:'',kgBefore:0,kgMove:0,kgAfter:0,note:'นำเข้าจากระบบเดิม'});
+    $('#impMsg').textContent=`นำเข้าครบ ${all.length} รายการ${dels.length?` · ลบ ${dels.length} ถุงที่ไม่มีในไฟล์แล้ว`:''}`;$('#imp').value='';$('#impFile').value='';impSets=[];$('#impSum').innerHTML='';
+    await log({act:'นำเข้า',name:`${all.length} รายการ`,lot:'',loc:'',kgBefore:0,kgMove:0,kgAfter:0,note:dels.length?`ซิงก์กับ Excel: ลบ ${dels.length} ถุง`:'นำเข้าจากระบบเดิม'});
   }catch(err){fail(err);$('#impMsg').textContent='หยุดกลางทาง กด "ตรวจข้อมูล" แล้วนำเข้าอีกครั้ง ระบบจะต่อจากที่ค้าง'}
   $('#impGo').disabled=false;
 });
@@ -1497,7 +1507,7 @@ async function loadCol(col,lim){const out=[];if(lim){const {data,error}=await sb
   seen(col,out);M[col]=new Map(out.map(x=>[x.id,{...x.data,id:x.id}]));syncCol(col)}
 const WCOLS=['items','jobs','logs','clears','config'];
 async function pollAll(){if(!sb||!ME)return;for(const col of WCOLS){try{let q=sb.from(TB(col)).select('id,data,updated_at').order('updated_at').limit(1000);if(LAST[col])q=q.gt('updated_at',LAST[col]);const {data,error}=await q;if(error||!data.length)continue;seen(col,data);data.forEach(x=>M[col].set(x.id,{...x.data,id:x.id}));syncCol(col)}catch(e){}}}
-async function refetch({col,id,op}={}){if(!WCOLS.includes(col)||!id||!M[col])return;if(op==='del'){M[col].delete(id);syncCol(col);return}
+async function refetch({col,id,op}={}){if(op==='reload'&&WCOLS.includes(col)){try{await loadCol(col)}catch(e){}return}if(!WCOLS.includes(col)||!id||!M[col])return;if(op==='del'){M[col].delete(id);syncCol(col);return}
   const {data}=await sb.from(TB(col)).select('id,data,updated_at').eq('id',id).maybeSingle();if(data){seen(col,[data]);M[col].set(id,{...data.data,id})}else M[col].delete(id);syncCol(col)}
 const gate=w=>{$('#gate').hidden=!w;['gSetup','gLogin','gWait'].forEach(id=>$('#'+id).hidden=id!==w)};
 async function startData(){
