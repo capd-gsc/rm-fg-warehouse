@@ -1227,7 +1227,7 @@ function stkSpec(){
   const pay=(keys,v)=>{let t=keys.map(k=>clean(v[k])||'-');while(t.length&&t[t.length-1]==='-')t.pop();return t.join(sep)};
   const d=dmy(today());
   if(kKind==='FG'){const v={doc:val('gDoc'),grade:val('gGrade'),color:val('gColor'),lot:val('gLot'),kg:val('gKg'),owner:val('gOwner'),sendTo:val('gSend')};
-    return{kind:'FG',ok:!!(v.grade&&v.lot),need:'ใส่ Grade และ Lot',payload:pay(QC.fg.split(/[\s|,]+/).filter(Boolean),v),title:v.grade,lines:[`Lot ${v.lot}`,[v.color,v.kg&&v.kg+' kg'].filter(Boolean).join(' · '),v.doc,[v.sendTo&&'ส่ง '+v.sendTo,v.owner].filter(Boolean).join(' · '),d],v}}
+    return{kind:'FG',ok:!!(v.grade&&v.lot),need:'ใส่ Grade และ Lot',payload:pay(QC.fg.split(/[\s|,]+/).filter(Boolean),v),title:v.grade,lines:[v.color,`Lot ${v.lot}`,[v.kg&&v.kg+' kg',v.doc].filter(Boolean).join(' · '),[v.sendTo&&'ส่ง '+v.sendTo,v.owner].filter(Boolean).join(' · '),d],v}}
   if(kKind==='RM'){const v={ishida:val('mIsh'),lot:val('mLot'),name:val('mName'),loc:norm(val('mLoc')),kg:val('mKg'),type:val('mType'),owner:val('mOwner'),remark:val('mRem')};
     return{kind:'RM',ok:!!(v.ishida&&v.lot&&v.name),need:'ใส่ Ishida, Lot และชื่อ RM',payload:pay(QC.rm.split(/[\s|,]+/).filter(Boolean),v),title:v.name,lines:[`Ishida ${v.ishida}`,`Lot ${v.lot}`,[v.kg&&v.kg+' kg',v.type].filter(Boolean).join(' · '),[v.loc,v.owner].filter(Boolean).join(' · '),v.remark||d],v}}
   const locs=$('#kRacks').value.split(/\n/).map(norm).filter(Boolean);
