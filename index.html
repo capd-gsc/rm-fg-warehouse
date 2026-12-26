@@ -483,7 +483,7 @@ body:not([data-me=admin]) #kRecv{display:none!important}.pcNote{display:none}
             <div><label for="cKeep">เก็บ FG ต่อ Lot ไม่เกิน (kg)</label><input id="cKeep" type="number" step="0.5" min="0" value="10"></div>
             <div><label for="cAge">เก็บนานเกิน (เดือน)</label><input id="cAge" type="number" min="1" value="6"></div>
             <div><label for="cExpd">เตือนก่อนหมดอายุ (วัน)</label><input id="cExpd" type="number" min="0" value="30"></div>
-            <div style="grid-column:1/-1"><label for="cLocs">ข้อยกเว้นราย Rack: <b>*</b> = ทุก Rack ใช้ค่าเริ่มต้น · <b>!COD-*</b> = ไม่จำกัด · <b>FG-A1=20</b> = Rack นี้รับได้ 20 kg (คั่นด้วย ,)</label><input id="cLocs" placeholder="*, !COD-*, FG-A1=20"></div>
+            <div style="grid-column:1/-1"><label for="cLocs">ความจุราย Rack: <b>SMR*=60</b> = ทุก Rack ที่ขึ้นต้นด้วย SMR รับได้ 60 kg · Rack ที่ไม่อยู่ในรายการ = ไม่จำกัด · <b>*</b> = ทุก Rack ใช้ค่าเริ่มต้น · <b>!COD-*</b> = ไม่จำกัด · <b>FG-A1=20</b> = Rack นี้รับได้ 20 kg (คั่นด้วย ,)</label><input id="cLocs" placeholder="*, !COD-*, FG-A1=20"></div>
           </div>
           <details id="zBox" style="margin-top:10px"><summary><b>ความจุแยกตามโซน</b> <span class="mut" id="zSum"></span></summary>
             <p class="mut" style="margin:6px 0">ใส่ความจุต่อ 1 ช่องของแต่ละโซน (kg) · เว้นว่าง = ใช้ค่าเริ่มต้น · 0 = ไม่จำกัด</p>
@@ -1127,9 +1127,11 @@ $('#v-dash').addEventListener('click',e=>{
 
 /* ---------- STOCK ---------- */
 let rackSel='',showAll=false;
-const CRD={bag:5,rack:10,keep:10,age:6,expd:30,locs:'*, SMR2*=60',zones:{},v:2};const CR={...CRD};
+const CAP3='SMR*=60, SMR2*=60, PP-*=150, RUBBER*=150, PIGMENT*=150, FILLER*=150, GF-*=150';
+const CRD={bag:5,rack:10,keep:10,age:6,expd:30,locs:CAP3,zones:{},v:3};const CR={...CRD};
 /* v2: Rack ที่ขึ้นต้นด้วย SMR2 เก็บได้ 12 ถุง × 5 kg = 60 kg (เติมให้กติกาที่บันทึกไว้ก่อน v2 ครั้งเดียว) */
-const applyCR=o=>{Object.assign(CR,o);if(!(+o.v>=2)){if(!/SMR2/i.test(CR.locs||''))CR.locs=[String(CR.locs||'').trim(),'SMR2*=60'].filter(Boolean).join(', ');CR.v=2}};
+/* v3: Rack FG โซน SMR 60 kg/ช่อง, Rack RM (PP RUBBER PIGMENT FILLER GF) 150 kg/ช่อง, ที่อื่น (หน้า LINE, รอฉีด, COD, KANPOOL ...) ไม่จำกัด: เอา * ออก แล้วเติมกติกาที่ยังไม่มี */
+const applyCR=o=>{Object.assign(CR,o);if(!(+o.v>=3)){const cur=String(CR.locs||'').split(',').map(x=>x.trim()).filter(x=>x&&x!=='*');const has=p=>cur.some(x=>norm(x.replace(/^!\s*/,'').replace(/\s*=.*$/,''))===norm(p));CR.locs=[...cur,...CAP3.split(', ').filter(x=>!has(x.split('=')[0]))].join(', ');CR.v=3}};
 /* ความจุ Rack: ข้อยกเว้นราย Rack (FG-A1=20, !COD-*) > ความจุของโซน > ค่าเริ่มต้น (ถ้ามี *) */
 const fgLocs=()=>{const rs=String(CR.locs||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const neg=x[0]==='!';x=x.replace(/^!\s*/,'');const m=x.match(/^(.*?)\s*=\s*([\d.]+)$/);return{neg,p:norm(m?m[1]:x),c:m?+m[2]:null}}).filter(r=>r.p);
   const mt=(p,k)=>p.endsWith('*')?k.startsWith(p.slice(0,-1)):k===p,zs=CR.zones||{};
@@ -1311,7 +1313,7 @@ $('#cPre').addEventListener('click',()=>{cRows.filter(x=>x.pre).forEach(x=>cChk.
 $('#cTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(b){cTab=b.dataset.ct;renderClr()}});
 $('#cList').addEventListener('change',e=>{const c=e.target.closest('[data-cid]');if(!c)return;c.checked?cChk.add(c.dataset.cid):cChk.delete(c.dataset.cid);updSel()});
 $('#cAll').addEventListener('change',e=>{cRows.forEach(x=>e.target.checked?cChk.add(x.id):cChk.delete(x.id));document.querySelectorAll('#cList [data-cid]').forEach(c=>c.checked=e.target.checked);updSel()});
-$('#cSave').addEventListener('click',async()=>{const zones={};document.querySelectorAll('#zRows [data-zc]').forEach(x=>{if(x.value.trim()!=='')zones[x.dataset.zc]=+x.value});const v={bag:+$('#cBag').value||5,rack:+$('#cRack').value||0,keep:+$('#cKeep').value||0,age:+$('#cAge').value||0,expd:Math.max(0,+$('#cExpd').value||0),locs:$('#cLocs').value.trim(),zones,v:2};Object.assign(CR,v);try{localStorage.setItem('whCR',JSON.stringify(CR))}catch(e){}
+$('#cSave').addEventListener('click',async()=>{const zones={};document.querySelectorAll('#zRows [data-zc]').forEach(x=>{if(x.value.trim()!=='')zones[x.dataset.zc]=+x.value});const v={bag:+$('#cBag').value||5,rack:+$('#cRack').value||0,keep:+$('#cKeep').value||0,age:+$('#cAge').value||0,expd:Math.max(0,+$('#cExpd').value||0),locs:$('#cLocs').value.trim(),zones,v:3};Object.assign(CR,v);try{localStorage.setItem('whCR',JSON.stringify(CR))}catch(e){}
   try{if(sb)await put('config','clear',v);toast('บันทึกกติกาแล้ว')}catch(err){fail(err)}cPreFor='';renderAll();renderClr()});
 const disposeOps=(i,kgTo,why)=>{const before=+i.kg||0,tag=`เคลียร์ทิ้ง - ${dmy(today())}${why?' '+why:''}`;
   const nx=kgTo>0?{...strip(i),kg:kgTo,remark:[i.remark,`ตัดส่วนเกิน ${kgf(before-kgTo)} kg ${dmy(today())}`].filter(Boolean).join(' · ')}:{...strip(i),kg:0,status:'ทิ้งแล้ว',lastLoc:i.loc||i.lastLoc||'',loc:'',remark:[i.remark,tag].filter(Boolean).join(' · ')};
