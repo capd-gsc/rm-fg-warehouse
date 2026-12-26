@@ -201,7 +201,8 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px 
 header .top{display:contents}
 header h1{order:0;font-size:19px;letter-spacing:0;gap:10px}
 header nav{order:1;flex:1 1 auto;margin:0;gap:4px;flex-wrap:wrap;overflow:visible}
-header .roles{order:2;margin:0}
+header .roles{order:2;margin:0}header #toMt{order:0;color:var(--blu);background:var(--blub);border-color:transparent}
+@media(max-width:760px){header #toMt{margin-inline-start:auto;padding:8px 14px}}
 header .who{order:3}
 header .kpi{order:4;width:100%;margin:0 0 4px}
 nav button{border:0;border-radius:8px;min-height:42px;padding:8px 14px;color:#374151;font-weight:500}
@@ -281,7 +282,7 @@ dialog{border-radius:20px}
 <body data-v="dash" data-role="owner">
 <header>
   <div class="top">
-    <h1><svg class="brandI" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 20v-6h8v6"/></svg>คลัง RM / FG</h1>
+    <h1><svg class="brandI" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 20v-6h8v6"/></svg>คลัง RM / FG</h1><a class="chip" id="toMt" hidden title="ไปเว็บซ่อมบำรุง" style="text-decoration:none">ซ่อมบำรุง ›</a>
     <div class="seg roles" id="roleSeg" role="group" aria-label="มุมมองตามบทบาท"><button type="button" data-role="owner" aria-pressed="false">เจ้าของ RM/FG</button><button type="button" data-role="staff" aria-pressed="false">พนักงาน</button><button type="button" data-role="assistant" aria-pressed="false">ผู้ช่วยคลัง</button></div>
     <div class="who"><input id="who" type="hidden"><span class="chip mechip" id="meChip"></span><button type="button" class="chip" id="themeT" title="สลับธีมสว่าง / มืด">ธีมมืด</button><span class="chip" id="mode">กำลังเชื่อมต่อ…</span><button type="button" class="chip" id="logout" hidden style="border:0;cursor:pointer">ออกจากระบบ</button></div>
   </div>
@@ -1654,14 +1655,15 @@ async function boot(){
   if(/^sb_secret_/.test(key)||(()=>{try{return JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch(e){return false}})()){gate('gSetup');$('#gErr1').innerHTML='<div class="msg bad">นี่คือ service_role / secret key ห้ามใช้ในหน้าเว็บ ให้ใช้ anon / publishable key แทน และควรเปลี่ยน (rotate) key นั้นใน Supabase</div>';return}
   gate('gWait');
   try{await loadLib('sb',SBLIB)}catch(e){gate('gSetup');$('#gErr1').innerHTML='<div class="msg bad">โหลดไลบรารี Supabase ไม่ได้ ตรวจอินเทอร์เน็ต</div>';return}
-  const em=lsg('whUser').toLowerCase();
+  const MT=String(window.WH_CONFIG?.maintenanceUrl||''),own0=lsg('whUser').toLowerCase(),em=own0||(MT?lsg('capd-trial-user').toLowerCase():'');/* เข้าเว็บซ่อมบำรุงไว้แล้ว ใช้อีเมลเดียวกัน */
   try{sb=window.supabase.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:em?{'x-wh-user':em}:{}}})}catch(e){gate('gSetup');$('#gErr1').innerHTML=`<div class="msg bad">${esc(e.message)}</div>`;return}
   db=true;
   if(!em){gate('gLogin');return}
   const {data:u,error}=await sb.rpc('wh_me');
   if(error){gate('gLogin');$('#gErr2').innerHTML=`<div class="msg bad">${/wh_me|function|schema cache/i.test(error.message)?'ฐานข้อมูลยังไม่รองรับการเข้าด้วยอีเมล ให้ผู้ดูแลรัน email-login.sql ใน Supabase ก่อน':'เชื่อมต่อไม่ได้: '+esc(error.message)}</div>`;return}
+  if(!u&&!own0){gate('gLogin');$('#gEmail').value=em;$('#gErr2').innerHTML=`<div class="msg bad">${esc(em)} เข้าเว็บซ่อมบำรุงได้ แต่ยังไม่มีในรายชื่อของเว็บคลัง ให้ผู้ดูแลเพิ่มอีเมลนี้ หรือใช้อีเมลอื่น</div>`;return}
   if(!u){lss('whUser','');gate('gLogin');$('#gEmail').value=em;$('#gErr2').innerHTML=`<div class="msg bad">${esc(em)} ยังไม่มีในรายชื่อผู้ใช้ หรือถูกปิดใช้งาน ติดต่อผู้ดูแลระบบให้เพิ่มอีเมลนี้</div>`;return}
-  setMe(u);startData();
+  lss('whUser',em);setMe(u);startData();
 }
 $('#gSetup').addEventListener('submit',e=>{e.preventDefault();lss('whSbUrl',$('#gUrl').value.trim().replace(/\/+$/,''));lss('whSbKey',$('#gKey').value.trim());lss('whDemoMode','');boot()});
 $('#gDemo').addEventListener('click',()=>{lss('whDemoMode','1');boot()});
@@ -1669,7 +1671,8 @@ $('#gLogin').addEventListener('submit',e=>{e.preventDefault();$('#gErr2').innerH
   if(!new RegExp('^[^@\\s]+@'+DOMAIN.replace(/\./g,'\\.')+'$').test(em)){$('#gErr2').innerHTML=`<div class="msg bad">ใช้ได้เฉพาะอีเมล @${esc(DOMAIN)}</div>`;return}
   lss('whUser',em);boot()});
 $('#gReset').addEventListener('click',()=>{lss('whSbUrl','');lss('whSbKey','');location.reload()});
-$('#logout').addEventListener('click',()=>{lss('whUser','');lss('whRole','');location.reload()});
+{const u=String(window.WH_CONFIG?.maintenanceUrl||'');if(/^https:/.test(u)){$('#toMt').href=u;$('#toMt').hidden=false}}
+$('#logout').addEventListener('click',()=>{lss('whUser','');lss('capd-trial-user','');/* ออกทั้งสองเว็บ */lss('whRole','');location.reload()});
 (()=>{const t=lsg('whTheme')==='dark'?'dark':'light',set=v=>{document.documentElement.dataset.theme=v;$('#themeT').textContent=v==='dark'?'ธีมสว่าง':'ธีมมืด'};set(t);
   $('#themeT').addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';lss('whTheme',v==='dark'?'dark':'');set(v)})})();
 boot();
