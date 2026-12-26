@@ -3,10 +3,11 @@
 
 -- ===== ขั้นที่ 1: รันใน Supabase ของ "เว็บซ่อมบำรุง" =====
 -- SQL Editor → New query → วางคำสั่งนี้ → Run → คัดลอกข้อความในช่องผลลัพธ์ (คอลัมน์ sql) ทั้งหมด
--- ทุกคนเข้ามาเป็น "พนักงาน" (staff) ก่อน แล้วค่อยเปลี่ยนบทบาทในแท็บ ผู้ใช้งาน ของเว็บคลัง
+-- ทุกคนเข้ามาแบบ "ยังไม่ได้เลือกบทบาท" แล้วผู้ดูแลเลือกบทบาทเองในแท็บ ผู้ใช้งาน ของเว็บคลัง
+-- ต้องรัน pending-role.sql ในระบบคลังก่อน 1 ครั้ง
 
 select 'insert into public.wh_users (email, name, role) values '
-       || string_agg(format('(%L, %L, %L)', lower(email), coalesce(nullif(btrim(full_name), ''), btrim(short_name), ''), 'staff'), ', ' order by email)
+       || string_agg(format('(%L, %L, null)', lower(email), coalesce(nullif(btrim(full_name), ''), btrim(short_name), '')), ', ' order by email)
        || ' on conflict (email) do nothing;' as sql
 from public.app_users
 where active and lower(email) like '%@scg.com';

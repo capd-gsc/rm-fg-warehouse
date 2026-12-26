@@ -9,7 +9,7 @@
 create table if not exists public.wh_users (
   email      text primary key check (email = lower(email) and email like '%@scg.com'),
   name       text not null default '',
-  role       text not null default 'staff' check (role in ('owner','staff','assistant','admin')),
+  role       text default 'staff' check (role in ('owner','staff','assistant','admin')),  -- ว่าง = ยังไม่ได้เลือกบทบาท เข้าเว็บไม่ได้
   active     boolean not null default true,
   created_at timestamptz not null default now()
 );
@@ -25,7 +25,7 @@ $$;
 
 create or replace function public.wh_ok() returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.wh_users where email = public.wh_email() and active)
+  select exists (select 1 from public.wh_users where email = public.wh_email() and active and role is not null)
 $$;
 
 create or replace function public.wh_is_admin() returns boolean
@@ -40,6 +40,8 @@ language sql stable security definer set search_path = public as $$
   from public.wh_users where email = public.wh_email() and active
 $$;
 grant execute on function public.wh_email(), public.wh_ok(), public.wh_is_admin(), public.wh_me() to anon, authenticated;
+
+alter table public.wh_users alter column role drop not null;
 
 -- กันลบหรือลดสิทธิ์ผู้ดูแลคนสุดท้าย
 create or replace function public.wh_keep_admin() returns trigger
