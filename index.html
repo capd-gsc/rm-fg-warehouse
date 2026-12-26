@@ -516,7 +516,7 @@ header #themeT,header #logout{display:grid;place-items:center;width:38px;height:
       <p class="mut" style="margin-top:0">เลือกไฟล์ CSV ที่ export จาก SharePoint ได้หลายไฟล์พร้อมกัน ทั้ง RM (Name_RM, Ishida Code…) และ FG (GlobalKey, GRADE, COLOR, LOT…) ระบบดูหัวคอลัมน์แล้วแยกเอง ไฟล์ FG ที่ชื่อมี YIM / MEEN / PANG / PAN / JUEY จะถูกจัดเข้ารายการของคนนั้น นำเข้าซ้ำได้ แถวที่เคยนำเข้าแล้วจะข้าม</p>
       <div class="f"><div><label for="impFile">ไฟล์ CSV</label><input type="file" id="impFile" accept=".csv,text/csv,.txt" multiple></div><div><label for="impList">รายการ FG (ถ้าชื่อไฟล์ไม่บอก)</label><select id="impList"><option value="">อื่นๆ (ไม่แยก)</option><option>YIM</option><option>MEEN</option><option>PANG</option><option>PAN</option><option>JUEY</option></select></div></div>
       <label for="imp" style="margin-top:10px">หรือวางจาก Excel รวมหัวคอลัมน์</label><textarea id="imp" rows="3"></textarea>
-      <div class="row" style="margin-top:8px;gap:16px"><label class="ck"><input type="checkbox" id="impZero" checked> น้ำหนัก 0 นำเข้าเป็น "หมด"</label><label class="ck adm"><input type="checkbox" id="impSync"> <span><b>ซิงก์กับ Excel (ช่วงทดลอง)</b>: ลบถุงที่ไม่มีในไฟล์แล้ว</span></label></div>
+      <div class="row" style="margin-top:8px;gap:16px"><label class="ck"><input type="checkbox" id="impZero" checked> น้ำหนัก 0 นำเข้าเป็น "หมด"</label><label class="ck adm"><input type="checkbox" id="impSync"> <span><b>ซิงก์กับ Excel (ช่วงทดลอง)</b>: ลบถุงที่ไม่มีในไฟล์แล้ว</span></label><label class="ck adm"><input type="checkbox" id="impDrop0"> <span><b>ลบถุงที่เหลือ 0 kg</b>: ไม่นำเข้าแถว 0 kg และลบถุง 0 kg ที่มีในระบบ</span></label></div>
       <p class="mut adm" style="margin:4px 0 0">ใช้ตอนอัปโหลดไฟล์ Excel ชุดล่าสุดซ้ำ: แถวเดิมที่ไม่เปลี่ยนจะคงไว้ (รวมสถานะที่ทำในเว็บ) · แถวที่แก้ใน Excel จะถูกแทนที่ · แถวที่ไม่มีในไฟล์แล้วจะถูกลบ · ลบเฉพาะถุงประเภทเดียวกับไฟล์ที่เลือก (RM หรือ FG ตามรายการเจ้าของ) ไม่แตะถุงที่รับเข้าทางเว็บ</p>
       <div class="row" style="margin-top:10px"><button class="btn sec" id="impChk" type="button">ตรวจข้อมูล</button><button class="btn" id="impGo" type="button" disabled>นำเข้า</button><span class="mut" id="impMsg"></span></div>
       <div id="impSum" style="margin-top:8px"></div>
@@ -1193,13 +1193,13 @@ function mapRows(rows,fname){
   const fl=(String(fname||'').toUpperCase().match(/(YIM|MEEN|PANG|PANNUT|PAN|JUEY)/)||[])[1]||$('#impList').value||'';
   const ix=isFG?{key:col('globalkey'),name:col('grade'),color:col('color'),lot:col('lot'),kg:col('weight'),owner:col('owner'),loc:col('location'),date:col('date','วันที่'),remark:col('remark'),exp:EXPC(),status:col('status'),bk:col('backupflag'),ishida:-1,type:-1,doc:col('doc')}
     :{key:-1,name:col('name_rm','name'),lot:col('lot no.','lot'),loc:col('location'),kg:col('weight_remain','weight'),type:col('type rm','type'),owner:col('owner name','owner'),date:col('วันที่เก็บ','วันที่เข้า','date'),remark:col('remark'),exp:EXPC(),ishida:col('ishida code','ishida'),status:col('status'),bk:col('backupflag'),color:-1,doc:-1};
-  const out=[],st={rows:rows.length-1,noname:0,backup:0,fixIsh:0,dispose:0,zero:0,dupExisting:0};const seen={};
+  const out=[],st={rows:rows.length-1,noname:0,backup:0,fixIsh:0,dispose:0,zero:0,drop0:0,dupExisting:0};const seen={};
   const g=(c,k)=>ix[k]>=0?cln(c[ix[k]]):'';
   const tmp=[];
   for(const c of rows.slice(1)){
     let ish=g(c,'ishida').toUpperCase(),remark=g(c,'remark');
     if(ish&&!ISH.test(ish)){remark=(remark?remark+' · ':'')+'Ishida เดิม: '+ish;ish='';st.fixIsh++}
-    const kg=+String(g(c,'kg')).replace(/[^\d.]/g,'')||0,stt=g(c,'status').toLowerCase();
+    const kg=+String(g(c,'kg')).replace(/[^\d.]/g,'')||0,stt=g(c,'status').toLowerCase();if(kg<=0&&$('#impDrop0')?.checked){st.drop0++;continue}
     const key=g(c,'key'),doc=g(c,'doc')||(key.match(/^([A-Z]{1,4}-[A-Z]{1,4}-\d{4}-\d+)/i)||[])[1]||'';
     const status=stt==='dispose'?'ทิ้งแล้ว':kg<=0&&$('#impZero').checked?'หมด':'ในคลัง';
     if(status==='ทิ้งแล้ว')st.dispose++;else if(status==='หมด')st.zero++;
@@ -1219,17 +1219,19 @@ async function impCheck(){
   let tot=0;impDel=[];impSkip=0;
   {const bs=new Map(S.items.filter(i=>i.src).map(i=>[i.src,i]));impUpd=impSets.flatMap(x=>x.items).filter(v=>v.exp&&bs.has(v.src)&&(bs.get(v.src).exp||'')!==v.exp).map(v=>({id:bs.get(v.src).id,exp:v.exp}))}
   if($('#impSync').checked&&impSets.length){const scope={};impSets.forEach(x=>{const k=x.kind+'|'+(x.kind==='FG'?x.list:'');(scope[k]=scope[k]||new Set());x.items.forEach(i=>scope[k].add(i.src))});
-    const pend=pendingIds();S.items.filter(i=>i.src).forEach(i=>{const f=scope[i.cat+'|'+(i.cat==='FG'?(i.list||''):'')];if(!f||f.has(i.src))return;if(pend.has(i.id)){impSkip++;return}impDel.push(i.id)})}
+    const pend=pendingIds();S.items.filter(i=>i.src).forEach(i=>{const f=scope[i.cat+'|'+(i.cat==='FG'?(i.list||''):'')];if(!f||f.has(i.src))return;if(pend.has(i.id)||i.status==='เบิกออก'){impSkip++;return}impDel.push(i.id)})}
+  let imp0=0;if($('#impDrop0').checked){const pend=pendingIds(),ds=new Set(impDel);S.items.forEach(i=>{if((+i.kg||0)>0||i.status==='เบิกออก'||ds.has(i.id))return;if(pend.has(i.id)){impSkip++;return}impDel.push(i.id)})}imp0=impDel.filter(id=>(+(S.items.find(i=>i.id===id)||{}).kg||0)<=0).length;
   $('#impSum').innerHTML=impSets.length?impSets.map(x=>{const nw=x.items.filter(i=>!have.has(i.src));x.todo=nw;tot+=nw.length;const s=x.st;
-    return `<div class="msg ${nw.length?'ok':'bad'}"><b>${esc(x.fname)}</b> · ${x.kind}${x.list?' รายการ '+esc(x.list):''} · ${s.rows} แถว → นำเข้าใหม่ ${nw.length}${x.items.length-nw.length?` · เคยนำเข้าแล้ว ${x.items.length-nw.length}`:''}${s.noname?` · ข้ามไม่มีชื่อ ${s.noname}`:''}${s.backup?` · ข้าม Backup ${s.backup}`:''}${s.zero?` · น้ำหนัก 0 (หมด) ${s.zero}`:''}${s.dispose?` · Dispose ${s.dispose}`:''}${s.fixIsh?` · Ishida ผิดรูปแบบ ${s.fixIsh} (ย้ายไป Remark)`:''}</div>`}).join(''):'<div class="msg bad">เลือกไฟล์หรือวางข้อมูลก่อน</div>';
-  if($('#impSync').checked&&impSets.length)$('#impSum').innerHTML+=`<div class="msg ${impDel.length?'bad':'ok'}">ซิงก์กับ Excel: จะลบ <b>${impDel.length}</b> ถุงที่ไม่มีในไฟล์แล้ว (หรือถูกแก้ใน Excel)${impSkip?` · ข้าม ${impSkip} ถุงที่อยู่ในใบงานเคลียร์ที่ยังไม่ปิด`:''}</div>`;
+    return `<div class="msg ${nw.length?'ok':'bad'}"><b>${esc(x.fname)}</b> · ${x.kind}${x.list?' รายการ '+esc(x.list):''} · ${s.rows} แถว → นำเข้าใหม่ ${nw.length}${x.items.length-nw.length?` · เคยนำเข้าแล้ว ${x.items.length-nw.length}`:''}${s.noname?` · ข้ามไม่มีชื่อ ${s.noname}`:''}${s.backup?` · ข้าม Backup ${s.backup}`:''}${s.zero?` · น้ำหนัก 0 (หมด) ${s.zero}`:''}${s.drop0?` · ข้ามแถว 0 kg ${s.drop0}`:''}${s.dispose?` · Dispose ${s.dispose}`:''}${s.fixIsh?` · Ishida ผิดรูปแบบ ${s.fixIsh} (ย้ายไป Remark)`:''}</div>`}).join(''):'<div class="msg bad">เลือกไฟล์หรือวางข้อมูลก่อน</div>';
+  if($('#impSync').checked&&impSets.length)$('#impSum').innerHTML+=`<div class="msg ${impDel.length?'bad':'ok'}">ซิงก์กับ Excel: จะลบ <b>${impDel.length}</b> ถุงที่ไม่มีในไฟล์แล้ว (หรือถูกแก้ใน Excel)${impSkip?` · ข้าม ${impSkip} ถุงที่ยังเบิกออกอยู่หรืออยู่ในใบงานเคลียร์ที่ยังไม่ปิด`:''}</div>`;
+  if($('#impDrop0').checked){if(!impSets.length)$('#impSum').innerHTML='';$('#impSum').innerHTML+=`<div class="msg ${imp0?'bad':'ok'}">ถุงที่เหลือ 0 kg ในระบบ: จะลบ <b>${imp0}</b> ถุง${!$('#impSync').checked&&impSkip?` · ข้าม ${impSkip} ถุงที่อยู่ในใบงานเคลียร์ที่ยังไม่ปิด`:''}${$('#impSync').checked?' (รวมอยู่ในยอดลบด้านบนแล้ว)':''}</div>`}
   if(impUpd.length)$('#impSum').innerHTML+=`<div class="msg ok">ใส่วันหมดอายุจากไฟล์ให้ถุงเดิม <b>${impUpd.length}</b> ถุง</div>`;
   delete $('#impGo').dataset.sure;$('#impGo').disabled=!(tot||impDel.length||impUpd.length);$('#impGo').textContent=tot||impDel.length||impUpd.length?`นำเข้า ${tot} รายการ${impUpd.length?` · วันหมดอายุ ${impUpd.length}`:''}${impDel.length?` · ลบ ${impDel.length}`:''}`:'นำเข้า';
 }
 async function writeMany(list,fn,onP){let i=0,done=0,err=null;
   const work=async()=>{while(i<list.length&&!err){const x=list[i++];for(let a=0;;a++){try{await fn(x);break}catch(e){if((e?.code==='resource_exhausted'||e?.code==='unavailable')&&a<6){await new Promise(r=>setTimeout(r,700*(a+1)+Math.random()*300))}else{err=e;break}}}done++;onP&&onP(done)}};
   await Promise.all([0,1,2,3].map(work));if(err)throw err}
-$('#impChk').addEventListener('click',impCheck);$('#impFile').addEventListener('change',impCheck);$('#impSync').addEventListener('change',()=>{if(impSets.length||$('#imp').value.trim())impCheck()});
+$('#impChk').addEventListener('click',impCheck);$('#impFile').addEventListener('change',impCheck);$('#impSync').addEventListener('change',()=>{if(impSets.length||$('#imp').value.trim())impCheck()});$('#impDrop0').addEventListener('change',impCheck);
 $('#impGo').addEventListener('click',async()=>{
   const all=impSets.flatMap(x=>x.todo||[]),dels=impDel.slice(),ups=impUpd.slice();if(!all.length&&!dels.length&&!ups.length)return;
   const g=$('#impGo');if(dels.length&&!g.dataset.sure){g.dataset.sure=1;g.textContent=`กดอีกครั้งเพื่อยืนยัน ลบ ${dels.length} ถุง`;return}
@@ -1241,7 +1243,7 @@ $('#impGo').addEventListener('click',async()=>{
     for(let k=0;k<ups.length;k+=400)await tx(ups.slice(k,k+400).map(u=>({col:'items',id:u.id,data:{...strip(S.items.find(i=>i.id===u.id)),exp:u.exp}})));
     for(let k=0;k<rows.length;k+=400){await tx(rows.slice(k,k+400).map(x=>({col:'items',id:x.id,data:x.data})));prog(Math.min(k+400,rows.length))}
     $('#impMsg').textContent=`นำเข้าครบ ${all.length} รายการ${ups.length?` · ใส่วันหมดอายุ ${ups.length} ถุง`:''}${dels.length?` · ลบ ${dels.length} ถุงที่ไม่มีในไฟล์แล้ว`:''}`;$('#imp').value='';$('#impFile').value='';impSets=[];$('#impSum').innerHTML='';
-    await tx([L({act:'นำเข้า',name:`${all.length} รายการ`,lot:'',loc:'',kgBefore:0,kgMove:0,kgAfter:0,note:dels.length?`ซิงก์กับ Excel: ลบ ${dels.length} ถุง`:'นำเข้าจากระบบเดิม'})]);
+    await tx([L({act:'นำเข้า',name:`${all.length} รายการ`,lot:'',loc:'',kgBefore:0,kgMove:0,kgAfter:0,note:dels.length?`ลบ ${dels.length} ถุง (ซิงก์ Excel / เหลือ 0 kg)`:'นำเข้าจากระบบเดิม'})]);
   }catch(err){fail(err);$('#impMsg').textContent='หยุดกลางทาง กด "ตรวจข้อมูล" แล้วนำเข้าอีกครั้ง ระบบจะต่อจากที่ค้าง'}
   $('#impGo').disabled=false;
 });
