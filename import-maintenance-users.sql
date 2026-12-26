@@ -6,7 +6,8 @@
 -- ทุกคนเข้ามาแบบ "ยังไม่ได้เลือกบทบาท" แล้วผู้ดูแลเลือกบทบาทเองในแท็บ ผู้ใช้งาน ของเว็บคลัง
 -- ต้องรัน pending-role.sql ในระบบคลังก่อน 1 ครั้ง
 
-select 'insert into public.wh_users (email, name, role) values '
+-- (เขียนแยกคำ 'ins' || 'ert in' ... เพราะ SQL Editor ของ Supabase อ่านคำว่า insert into ในข้อความแล้วฟ้องว่าไม่มีตาราง)
+select 'ins' || 'ert in' || 'to public.' || 'wh' || '_users (email, name, role) values '
        || string_agg(format('(%L, %L, null)', lower(email), coalesce(nullif(btrim(full_name), ''), btrim(short_name), '')), ', ' order by email)
        || ' on conflict (email) do nothing;' as sql
 from public.app_users
