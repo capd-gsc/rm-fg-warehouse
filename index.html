@@ -352,6 +352,7 @@ header #themeT,header #logout{display:grid;place-items:center;width:38px;height:
 @media print{header{display:none!important}body{display:block!important}}
 body:not([data-me=admin]) #kRecv{display:none!important}.pcNote{display:none}
 @media(max-width:760px){body:not([data-me=admin]) #nav [data-v=stk]{display:none!important}body:not([data-me=admin]) #v-stk .pcNote{display:block}body:not([data-me=admin]) #v-stk>:not(.pcNote){display:none!important}}
+.phG{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.phT{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #d0d5dd;cursor:pointer;display:block;background:#f2f4f7}.phF{margin:0;display:grid;gap:2px;font-size:11px;max-width:96px}.lnk{background:none;border:0;padding:0;color:#c0392b;cursor:pointer;font:inherit;text-decoration:underline}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -644,6 +645,7 @@ body:not([data-me=admin]) #kRecv{display:none!important}.pcNote{display:none}
 </main>
 <datalist id="names"></datalist><datalist id="locs"></datalist>
 <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+<input type="file" id="phFile" accept="image/*" multiple hidden>
 <dialog id="dlg"><form method="dialog" id="dlgF">
   <h2 id="dlgT" style="margin:0">แก้ไขถุง</h2>
   <div class="f">
@@ -663,6 +665,7 @@ body:not([data-me=admin]) #kRecv{display:none!important}.pcNote{display:none}
     <div><label for="eQr">รหัส QR ที่ถุง</label><input id="eQr" placeholder="ว่าง = ใช้ชื่อ RM"></div>
     <div style="grid-column:1/-1"><label for="eRem">Remark</label><input id="eRem"></div>
   </div>
+  <div id="ePh" style="margin:4px 0 12px"></div>
   <div class="row" style="justify-content:space-between"><button type="button" class="btn sec sm" id="eDel">ลบถุงนี้</button><div class="row"><button type="button" class="btn sec" id="eCancel">ยกเลิก</button><button class="btn" id="eSave">บันทึก</button></div></div>
 </form></dialog>
 <div class="gate" id="gate">
@@ -927,7 +930,7 @@ function renderOut(){
   $('#outList').innerHTML=o.length?o.map(i=>`<button class="job" data-ret="${esc(i.id)}"><span class="nm">${esc(i.name)}${i.lot?` <span class="mut">Lot ${esc(i.lot)}</span>`:''}</span><span class="kg">${kgf(i.outKg??i.kg)} kg</span><span class="row"><span class="tag">${esc(i.lastLoc||'?')}</span><span class="mut">${esc(i.outBy||'')} ${i.outT?hm(i.outT):''} ${esc(i.outFor||'')}</span></span></button>`).join(''):`<div class="empty">ไม่มีถุงที่เบิกค้าง</div>`;
 }
 $('#outList').addEventListener('click',e=>{const b=e.target.closest('[data-ret]');if(!b)return;Object.assign(R,RCLR,{item:S.items.find(i=>i.id===b.dataset.ret)});renderRet();setTimeout(()=>$('#rKg')?.focus(),50)});
-const RCLR={item:null,nw:null,exp:'',remain:'',rack:null,msg:null,choices:null,m1:null,newName:'',n:'1'};
+const RCLR={item:null,nw:null,exp:'',remain:'',rack:null,msg:null,choices:null,m1:null,newName:'',n:'1',ph:[]};
 function qLine(q){return [q.kind==='FG'?'FG':'RM',q.name&&esc(q.name),q.ishida&&'Ishida '+esc(q.ishida),q.lot&&'Lot '+esc(q.lot),q.color&&esc(q.color),q.doc&&esc(q.doc),q.owner&&esc(q.owner)].filter(Boolean).join(' · ')}
 function renderRet(){
   const nw=R.nw;const it=R.item&&S.items.find(i=>i.id===R.item.id)||R.item;const s1=!!(it||nw);const before=it?+(it.outKg??it.kg):0;const rem=R.remain===''?null:+R.remain;const s2=rem!==null&&(nw?rem>0:rem>=0);const s3=!!R.rack;
@@ -939,6 +942,7 @@ function renderRet(){
    <div class="step ${s1?'done':''}"><span class="n">${s1?'✓':'1'}</span><div><h3>สแกน QR ที่ถุง</h3>${it?`<div class="msg ok">${itemLine(it)}${it.status!=='เบิกออก'?' (ถุงนี้ไม่ได้อยู่ในสถานะเบิกออก)':''}</div>`:nw?`<div class="msg ok">ถุงใหม่ ยังไม่มีในระบบ: ${qLine(nw)}</div>${nw.dup?`<div class="msg">${esc(nw.dup)}</div>`:''}${nw.name?'':`<label for="rName" style="margin-top:8px">Ishida ${esc(nw.ishida||'')} ยังไม่มีชื่อ RM ในระบบ ใส่ชื่อ</label><input id="rName" value="${esc(R.newName)}" list="names">`}${nw.kind==='RM'?`<label for="rExp" style="margin-top:8px">วันหมดอายุ (ถ้ามีบนถุง)</label><input id="rExp" type="date" value="${esc(R.exp||'')}" style="max-width:200px">${R.exp&&R.exp<today()?'<div class="msg bad">วันนี้เลยวันหมดอายุแล้ว ตรวจวันที่อีกครั้ง</div>':''}`:''}`:scanBox('sRet','ยิง QR ที่ถุง')+(R.m1?`<div class="msg bad">${esc(R.m1)}</div>${R.m1code?`<button class="btn blu sm" id="rNew" data-code="${esc(R.m1code)}" style="margin-top:8px">ลงทะเบียนเองเป็นถุงใหม่</button>`:''}`:'')}${R.choices?`<div class="pick"><span class="mut">พบหลายถุง เลือกถุงที่ถืออยู่</span>${R.choices.map(i=>`<button class="btn sec" data-rc="${esc(i.id)}">${itemLine(i)} · ${esc(i.status)}</button>`).join('')}</div>`:''}</div></div>
    <div class="step ${s2?'done':s1?'':'wait'}"><span class="n">${s2?'✓':'2'}</span><div><h3>${nw?'น้ำหนักถุง (kg)':'ชั่งแล้วเหลือกี่ kg'}</h3>${s1?`<div class="sr"><input id="rKg" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(R.remain)}" placeholder="${nw?'น้ำหนักถุง':'น้ำหนักที่เหลือ'}" style="font:600 20px 'IBM Plex Mono',monospace">${nw?'':'<button class="btn sec sm" id="rZero" type="button">ใช้หมด</button>'}</div>${nw?`<div class="row" style="margin-top:8px;align-items:center"><label for="rN" style="margin:0">จำนวนถุง</label><input id="rN" type="number" min="1" max="50" inputmode="numeric" value="${esc(R.n)}" style="width:90px"><span class="mut">ถุง (น้ำหนักเท่ากันทุกถุง)${+R.n>1&&rem>0?` รวม ${kgf(rem*R.n)} kg`:''}</span></div>`:''}<p class="mut" id="rUsed" style="margin:6px 0 0">${(nw||it)?.cat==='FG'&&rem>0?`แบ่งใส่ถุงซิป ${Math.ceil(rem/(+CR.bag||5))} ถุง (ถุงละ ${kgf(CR.bag)} kg) · `:''}${nw?(nw.kg?`น้ำหนักบนสติกเกอร์ ${kgf(nw.kg)} kg แก้ได้ถ้าชั่งจริงไม่ตรง`:'ชั่งแล้วใส่น้ำหนัก'):s2?`ใช้ไป ${kgf(before-rem)} kg จาก ${kgf(before)} kg`:`เบิกออกไป ${kgf(before)} kg`}</p>`:''}</div></div>
    <div class="step ${s3?'done':s2&&rem>0?'':'wait'}"><span class="n">${s3?'✓':'3'}</span><div><h3>สแกน QR ที่ Rack ที่วาง</h3>${s3?`<div class="msg ok">วางที่ ${esc(R.rack)}</div>`:s2&&rem>0?scanBox('sRetRack','ยิง QR ที่ Rack')+(it?.lastLoc?`<p class="mut" style="margin:6px 0 0">ที่เดิม ${esc(it.lastLoc)}</p>`:nw?.loc?`<p class="mut" style="margin:6px 0 0">สติกเกอร์ระบุ ${esc(nw.loc)}</p>`:''):s2&&rem===0?'<p class="mut" style="margin:0">ใช้หมดแล้ว ไม่ต้องวางคืน</p>':''}${m}
+    ${s1?`<div class="phG" style="margin-top:10px"><button type="button" class="btn sec sm" id="rPh">📷 ถ่ายรูป (ไม่บังคับ)</button>${(R.ph||[]).map((f,i)=>`<img class="phT" src="${f.u}" alt="รูปที่ ${i+1} แตะเพื่อเอาออก" title="แตะเพื่อเอาออก" data-rpx="${i}">`).join('')}</div>`:''}
     <div class="row" style="margin-top:10px"><button class="btn" id="rOk" ${ready?'':'disabled'}>${nw?'บันทึกรับเข้าคลัง'+(+R.n>1?` ${R.n} ถุง`:''):rem===0?'บันทึกว่าใช้หมด':'บันทึกคืนเข้าคลัง'}</button><button class="btn sec sm" id="rReset">เริ่มใหม่</button></div></div></div>
   </div>`;
   H.sRet=v=>{
@@ -960,27 +964,69 @@ $('#retMain').addEventListener('click',async e=>{
   const id=e.target.id;
   const rc=e.target.closest('[data-rc]');if(rc){R.item=S.items.find(i=>i.id===rc.dataset.rc);R.choices=null;renderRet();$('#rKg')?.focus();return}
   if(id==='rNew'){openEdit(null,{qr:e.target.dataset.code,name:e.target.dataset.code});return}
+  if(id==='rPh'){pickPhotos(fs=>{R.ph=[...(R.ph||[]),...fs.map(f=>({f,u:URL.createObjectURL(f)}))].slice(0,6);renderRet()});return}
+  const rx=e.target.closest('[data-rpx]');if(rx){R.ph=(R.ph||[]).filter((_,i)=>i!==+rx.dataset.rpx);renderRet();return}
   if(id==='rReset'){Object.assign(R,RCLR);renderRet();$('#sRet')?.focus();return}
   if(id==='rZero'){R.remain='0';R.rack=null;renderRet();return}
   if(id!=='rOk')return;
   if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
   e.target.disabled=true;const kg=Math.round(+R.remain*100)/100;
+  const phIds=[];
   try{
     if(R.nw){const q=R.nw,name=q.name||R.newName;
       const cl=q.kind==='RM'&&ishClash(q.ishida,name);if(cl){toast(cl+' แจ้งพนักงาน/เจ้าของให้พิมพ์สติกเกอร์ใหม่');e.target.disabled=false;return}
       const v={cat:q.kind,name,lot:q.lot||'',ishida:q.ishida||'',doc:q.doc||'',color:q.color||'',loc:R.rack,kg,type:q.type||'',owner:q.owner||'',remark:q.remark||'',sendTo:q.sendTo||'',exp:R.exp||'',date:today(),status:'ในคลัง',qr:'',lastLoc:'',inBy:me(),inT:Date.now()};
       const n=Math.max(1,Math.min(50,+R.n||1));
-      const ops=[];for(let c=0;c<n;c++){const id2=uid();ops.push({col:'items',id:id2,data:{...v}},L({act:'รับเข้า',itemId:id2,name,lot:v.lot,loc:R.rack,kgBefore:0,kgMove:kg,kgAfter:kg,note:[q.doc,q.color,n>1?`ถุง ${c+1}/${n}`:'',v.exp?'หมดอายุ '+dmy(v.exp):''].filter(Boolean).join(' ')}))}await tx(ops);
+      const ops=[];for(let c=0;c<n;c++){const id2=uid();phIds.push(id2);ops.push({col:'items',id:id2,data:{...v}},L({act:'รับเข้า',itemId:id2,name,lot:v.lot,loc:R.rack,kgBefore:0,kgMove:kg,kgAfter:kg,note:[q.doc,q.color,n>1?`ถุง ${c+1}/${n}`:'',v.exp?'หมดอายุ '+dmy(v.exp):''].filter(Boolean).join(' ')}))}await tx(ops);
       toast(n>1?`รับ ${name} ${n} ถุง × ${kgf(kg)} kg เข้า ${R.rack} แล้ว`:`รับ ${name} ${kgf(kg)} kg เข้า ${R.rack} แล้ว`);
     }else{
       const it=S.items.find(i=>i.id===R.item.id);if(!it||it.status!=='เบิกออก')throw stop('ถุงนี้ถูกคืนหรือปิดรายการจากอีกเครื่องแล้ว กด เริ่มใหม่');const before=+(it.outKg??it.kg);
       const nx={...strip(it),kg,status:kg>0?'ในคลัง':'หมด',loc:kg>0?R.rack:'',lastLoc:kg>0?'':(it.lastLoc||it.loc||''),date:kg>0?today():it.date,retBy:me(),retT:Date.now()};delete nx.outKg;delete nx.outFor;
-      await tx([{col:'items',id:it.id,data:nx},L({act:kg>0?'คืน':'ใช้หมด',itemId:it.id,name:it.name,lot:it.lot||'',loc:kg>0?R.rack:(it.lastLoc||''),kgBefore:before,kgMove:Math.round((before-kg)*100)/100,kgAfter:kg})]);
+      phIds.push(it.id);await tx([{col:'items',id:it.id,data:nx},L({act:kg>0?'คืน':'ใช้หมด',itemId:it.id,name:it.name,lot:it.lot||'',loc:kg>0?R.rack:(it.lastLoc||''),kgBefore:before,kgMove:Math.round((before-kg)*100)/100,kgAfter:kg})]);
       toast(kg>0?`คืน ${it.name} ${kgf(kg)} kg เข้า ${R.rack} แล้ว`:`บันทึก ${it.name} ใช้หมด`);
     }
-    Object.assign(R,RCLR);renderRet();setTimeout(()=>$('#sRet')?.focus(),30);
+    const ph=(R.ph||[]).map(x=>x.f);Object.assign(R,RCLR);renderRet();setTimeout(()=>$('#sRet')?.focus(),30);
+    if(ph.length)addPhotos(phIds,ph).then(n=>toast(`บันทึกแล้ว พร้อมรูป ${n} รูป`)).catch(err=>{console.error(err);toast('บันทึกรับเข้าแล้ว แต่อัปโหลดรูปไม่สำเร็จ '+phErr(err)+' เพิ่มรูปทีหลังได้ที่รายละเอียดถุง',5000)});
   }catch(err){fail(err);e.target.disabled=false}
 });
+
+/* ---------- รูปถ่ายถุง (ไม่บังคับ ทุกคนเพิ่มได้) ----------
+   ไฟล์รูปอยู่ใน Supabase Storage bucket wh-photos (ส่วนตัว เปิดดูได้เฉพาะคนในรายชื่อ ผ่านลิงก์ชั่วคราว 1 ชม.)
+   ตาราง wh_photos บอกว่ารูปไหนเป็นของถุงไหน ใครถ่าย (ตั้งค่าด้วย photos.sql) */
+const PB='wh-photos',PH={demo:[]};let phCb=null,phFor=null;
+const pickPhotos=cb=>{phCb=cb;const f=$('#phFile');f.value='';f.click()};
+$('#phFile').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name));if(fs.length&&phCb)phCb(fs);phCb=null});
+const phErr=e=>/wh_photos|relation|does not exist|schema cache|Bucket not found/i.test(e?.message||'')?'(ยังไม่ได้เปิดใช้รูป ให้ผู้ดูแลรัน photos.sql)':/row-level|policy|Unauthorized|403/i.test(e?.message||'')?'(ไม่มีสิทธิ์)':'';
+/* ย่อรูปให้ด้านยาวไม่เกิน 1280 px เป็น JPEG ประมาณ 150–300 KB */
+async function shrink(f){let src,w,h;try{src=await createImageBitmap(f,{imageOrientation:'from-image'});w=src.width;h=src.height}
+  catch(e){src=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('อ่านรูปไม่ได้'));im.src=URL.createObjectURL(f)});w=src.naturalWidth;h=src.naturalHeight}
+  const k=Math.min(1,1280/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',0.72))}
+async function addPhotos(ids,files){ids=[...new Set([].concat(ids))];const by=me()||'-';let n=0;
+  for(const f of files){const b=await shrink(f);if(!b)continue;
+    if(!sb){const url=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});ids.forEach(id=>PH.demo.push({id:uid(),item_id:id,path:url,by,acct:ME?.email||'',created_at:new Date().toISOString()}));n++;continue}
+    const path=`${today().slice(0,7)}/${uid()}.jpg`;const up=await sb.storage.from(PB).upload(path,b,{contentType:'image/jpeg'});if(up.error)throw up.error;
+    const {error}=await sb.from('wh_photos').insert(ids.map(id=>({item_id:id,path,by})));if(error){await sb.storage.from(PB).remove([path]).catch(()=>{});throw error}n++}
+  if(n){const its=ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean);try{await tx(its.slice(0,50).map(i=>L({act:'เพิ่มรูป',itemId:i.id,name:i.name,lot:i.lot||'',loc:i.loc||i.lastLoc||'',note:`${n} รูป`})))}catch(e){}}
+  return n}
+async function listPhotos(id){if(!sb)return PH.demo.filter(p=>p.item_id===id).map(p=>({...p,url:p.path}));
+  const {data,error}=await sb.from('wh_photos').select('id,item_id,path,by,acct,created_at').eq('item_id',id).order('created_at');if(error)throw error;if(!data.length)return[];
+  const {data:u,error:e2}=await sb.storage.from(PB).createSignedUrls([...new Set(data.map(p=>p.path))],3600);if(e2)throw e2;const m=new Map((u||[]).map(x=>[x.path,x.signedUrl]));return data.map(p=>({...p,url:m.get(p.path)||''}))}
+async function delPhoto(id,path){if(!sb){PH.demo=PH.demo.filter(p=>p.id!==id);return}
+  const {count}=await sb.from('wh_photos').select('id',{count:'exact',head:true}).eq('path',path);/* รูปเดียวใช้กับหลายถุง (รับเข้าทีละหลายถุง) ลบไฟล์เมื่อไม่เหลือถุงไหนใช้แล้ว */
+  if((count||0)<=1)await sb.storage.from(PB).remove([path]);const {error}=await sb.from('wh_photos').delete().eq('id',id);if(error)throw error}
+const canDelPh=p=>ME?.role==='admin'||(!!p.acct&&p.acct===ME?.email);
+async function renderPh(id){const box=$('#ePh');phFor=id;if(!id){box.innerHTML='';return}
+  box.innerHTML='<b>รูปถ่าย</b> <span class="mut">กำลังโหลด…</span>';let ps;
+  try{ps=await listPhotos(id)}catch(e){if(phFor===id)box.innerHTML=`<div class="row" style="justify-content:space-between"><b>รูปถ่าย</b><button type="button" class="btn sec sm" id="ePhAdd">📷 เพิ่มรูป</button></div><span class="mut">โหลดรูปไม่ได้ ${phErr(e)}</span>`;return}
+  if(phFor!==id)return;
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><b>รูปถ่าย${ps.length?' '+ps.length+' รูป':''}</b><button type="button" class="btn sec sm" id="ePhAdd">📷 เพิ่มรูป</button></div>
+   <div class="phG" style="margin-top:6px">${ps.length?ps.map(p=>`<figure class="phF"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img class="phT" src="${esc(p.url)}" alt="รูปถุง" loading="lazy"></a><figcaption class="mut">${esc(p.by||'')} ${dmy(String(p.created_at||'').slice(0,10))}${canDelPh(p)?` <button type="button" class="lnk" data-phdel="${esc(p.id)}" data-path="${esc(p.path)}">ลบ</button>`:''}</figcaption></figure>`).join(''):'<span class="mut">ยังไม่มีรูป</span>'}</div>`}
+$('#ePh').addEventListener('click',async e=>{const id=phFor;if(!id)return;
+  if(e.target.id==='ePhAdd'){if(!me()){toast('ใส่ชื่อผู้ทำรายการก่อน');return}pickPhotos(async fs=>{const b=$('#ePhAdd');if(b){b.disabled=true;b.textContent='กำลังอัปโหลด…'}
+    try{const n=await addPhotos([id],fs.slice(0,6));toast(`เพิ่มรูป ${n} รูปแล้ว`)}catch(err){console.error(err);toast('อัปโหลดรูปไม่สำเร็จ '+phErr(err),5000)}if(phFor===id)renderPh(id)});return}
+  const d=e.target.closest('[data-phdel]');if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='กดอีกครั้งเพื่อลบ';return}
+    try{await delPhoto(d.dataset.phdel,d.dataset.path);toast('ลบรูปแล้ว')}catch(err){toast('ลบรูปไม่ได้ '+phErr(err))}renderPh(id)}});
 
 /* ---------- DASHBOARD (search first) ---------- */
 let dSel='',dCat='',dMapF='',dMapMore=false,dOld=false,dExp=false,dAll=false,dOwAll=false,dChk=new Set(),rChk=new Set(),rChkFor='';
@@ -1171,7 +1217,7 @@ $('#tStock').addEventListener('click',e=>{const b=e.target.closest('[data-edit]'
 $('#addItem').addEventListener('click',()=>openEdit(null));
 
 let editId=null,editBase;const FL={name:'ชื่อ',cat:'ประเภท',lot:'Lot',loc:'Rack',kg:'kg',type:'Type',owner:'Owner',date:'วันที่เข้า',exp:'วันหมดอายุ',status:'สถานะ',ishida:'Ishida',doc:'Doc No.',color:'สี',qr:'QR',remark:'Remark'};const F={exp:'eExp',doc:'eDoc',color:'eColor',name:'eName',cat:'eCat',lot:'eLot',loc:'eLoc',kg:'eKg',type:'eType',owner:'eOwner',date:'eDate',status:'eSt',ishida:'eIsh',qr:'eQr',remark:'eRem'};
-function openEdit(it,pre={}){editId=it?.id||null;editBase=it&&sb?V.items.get(it.id)||null:undefined;const ed=it?can('owner','assistant'):can('owner','assistant');const v=it||{cat:'RM',status:'ในคลัง',date:today(),...pre};for(const[k,id]of Object.entries(F))document.getElementById(id).value=v[k]??'';$('#dlgT').textContent=it?(ed?'แก้ไขถุง':'รายละเอียดถุง (ดูอย่างเดียว)'):'ลงทะเบียนถุงใหม่';$('#dlgF').querySelectorAll('input,select').forEach(x=>x.disabled=!ed);$('#eSave').hidden=!ed;$('#eCancel').textContent=ed?'ยกเลิก':'ปิด';$('#eDel').style.visibility=it&&can('owner')?'visible':'hidden';$('#eDel').textContent='ลบถุงนี้';delete $('#eDel').dataset.sure;$('#dlg').showModal()}
+function openEdit(it,pre={}){editId=it?.id||null;editBase=it&&sb?V.items.get(it.id)||null:undefined;const ed=it?can('owner','assistant'):can('owner','assistant');const v=it||{cat:'RM',status:'ในคลัง',date:today(),...pre};for(const[k,id]of Object.entries(F))document.getElementById(id).value=v[k]??'';$('#dlgT').textContent=it?(ed?'แก้ไขถุง':'รายละเอียดถุง (ดูอย่างเดียว)'):'ลงทะเบียนถุงใหม่';$('#dlgF').querySelectorAll('input,select').forEach(x=>x.disabled=!ed);$('#eSave').hidden=!ed;$('#eCancel').textContent=ed?'ยกเลิก':'ปิด';$('#eDel').style.visibility=it&&can('owner')?'visible':'hidden';$('#eDel').textContent='ลบถุงนี้';delete $('#eDel').dataset.sure;renderPh(it?.id||null);$('#dlg').showModal()}
 $('#eCancel').addEventListener('click',()=>$('#dlg').close());
 $('#eIsh').addEventListener('change',()=>{const n=ishidaName($('#eIsh').value);if(n&&!$('#eName').value)$('#eName').value=n});
 $('#dlgF').addEventListener('submit',async e=>{e.preventDefault();
