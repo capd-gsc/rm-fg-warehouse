@@ -7,7 +7,7 @@
 <script src="config.js"></script>
 <script>window.WH_CONFIG=window.WH_CONFIG||{supabaseUrl:'',supabaseKey:''};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool on the warehouse floor: plain, fast, big targets for gloved hands
    IDEA a handheld scanner screen and the yellow-and-black rack labels it reads
@@ -276,30 +276,109 @@ dialog{border-radius:20px}
 .gate form{border-radius:20px;padding:28px}
 @media(max-width:760px){header{gap:8px 14px}header .who{margin-inline-start:auto}body[data-role=assistant] header nav{flex:none}
   body[data-role=assistant] #nav button{border-radius:0;background:transparent}body[data-role=assistant] #nav button[aria-selected=true]{color:#1d4ed8;background:var(--blub)}}
+/* ===== หน้าตาชุดเดียวกับเว็บซ่อมบำรุง: คอม = แถบบนสีเข้ม + เมนูซ้าย · มือถือ = การ์ดใหญ่ + เมนูล่าง ===== */
+:root{--page:#f4f5f8;--bg:#fff;--ink:#1a2030;--mut:#586174;--line:#e2e5ec;--line2:#cbd0db;--pan:#f3f4f8;--blu:#2563eb;--onblu:#fff;--blub:#e7eefe;--ok:#1f7a3e;--okb:#e3f3e8;--bad:#c0362c;--badb:#fbe7e5;--warn:#a1560a;--warnb:#fdf0dc;--warnc:#d97706;--head:#1b2236;--tagb:#eef1f5;--tagl:#e2e5ec;--acc:#2563eb;--hb:#1b2236;--hb2:#2b3450;--hbm:#ccd3e4;--mix:#000;--sh:0 1px 3px rgba(15,23,42,.08);--ff:"IBM Plex Sans Thai",Tahoma,sans-serif;--fd:"Prompt","IBM Plex Sans Thai",Tahoma,sans-serif;
+  --c-work:#2563eb;--c-plan:#0f766e;--c-stock:#7c3aed;--c-report:#be185d;--c-master:#475569}
+:root[data-theme=dark]{--page:#10151c;--bg:#182029;--ink:#e6eaf0;--mut:#9aa6b5;--line:#2b3542;--line2:#394555;--pan:#1e2732;--blu:#8ab0ff;--onblu:#0a1a3d;--blub:#1d2b4b;--ok:#5fcf86;--okb:#1d3326;--bad:#f28b82;--badb:#3d2120;--warn:#f0b35f;--warnb:#3a2c16;--warnc:#f0a64a;--head:#0c1826;--tagb:#242c37;--tagl:#394555;--acc:#8ab0ff;--mix:#fff;--sh:0 1px 2px rgba(0,0,0,.3);--ff:"IBM Plex Sans Thai",Tahoma,sans-serif;--c-master:#64748b}
+[data-hue=work]{--c:var(--c-work)}[data-hue=plan]{--c:var(--c-plan)}[data-hue=stock]{--c:var(--c-stock)}[data-hue=report]{--c:var(--c-report)}[data-hue=master]{--c:var(--c-master)}
+:root body :is(h1,h1 *,h2,.hx,.thead .big,.tile .v,.cam.tbig){font-family:var(--fd)!important}
+body{font-size:15px}h2{font-size:18px}.hx{font-size:26px;font-weight:600;letter-spacing:0}
+header .top{display:flex}header h1{color:inherit;font-weight:600}
+.btn,.btn.blu,.cam.tbig,:root[data-theme=dark] .btn:not(.sec){color:var(--onblu)}.btn.sec{color:var(--ink)}
+.btn.sec,.cam,.schips button,input,select,textarea,.dsearch input{border-color:var(--line2)}
+.st.out,.thead .w,nav button[aria-selected=true]{color:var(--blu)}
+.pan,.tile,.job,.fr,.tc,.ticket,.cell,.rk2{box-shadow:var(--sh)}
+.job.sel,.fr.sel{box-shadow:var(--sh)}
+.tile.warn,.tclr,.cell.warn,.rk2.warn{border-color:color-mix(in srgb,var(--warnc) 45%,var(--bg))}.tile.bad,.cell.over,.rk2.over{border-color:color-mix(in srgb,var(--bad) 35%,var(--bg))}
+.dbar{background:var(--hb)}.thead .tag{background:var(--hb)}:root[data-theme=dark] .dbar{background:var(--hb2)}
+.dbar .btn:not(.sec){color:var(--onblu)}
+.schips button[aria-pressed=true]{background:var(--blub);border-color:var(--blu);color:var(--blu)}.nb{background:#c2410c}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);background:var(--bg);border-bottom:1px solid var(--line);padding:9px 24px}.crumbs b{color:var(--ink);font-weight:600}.crumbs #mode{margin-inline-start:auto}
+header #toMt{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600}header #toMt[hidden]{display:none}
+header #themeT,header #logout{display:grid;place-items:center;width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer}header #logout[hidden]{display:none}
+#nav .side-g{display:none}#nav button>span:not(.nb):not(.fab){min-width:0}
+@media(min-width:821px){
+  body{display:grid;grid-template-columns:244px minmax(0,1fr);grid-template-rows:56px auto auto 1fr;min-height:100vh;align-content:start}
+  header{display:contents}
+  header .top{grid-area:1/1/2/3;position:sticky;top:0;z-index:7;flex-wrap:nowrap;gap:10px;height:56px;padding:0 20px;background:var(--hb);color:#fff}
+  header h1{font-size:16px;white-space:nowrap}header h1 b{color:var(--hbm);font-weight:500}header .brandI{box-sizing:border-box;width:30px;height:30px;padding:4px;border:2px solid #fff;border-radius:4px;color:#fff}
+  header .roles{margin:0 0 0 14px;background:var(--hb2);flex:none}header .roles button{min-height:32px;font-size:13.5px;color:var(--hbm)!important}header .roles button[aria-pressed=true]{background:#fff!important;color:#1a2030!important}
+  header #toMt{order:5;margin-inline-start:auto;height:38px;padding:0 14px;border:1px solid color-mix(in srgb,var(--hbm) 45%,transparent);border-radius:8px;background:none;color:#fff}header #toMt:hover,header #themeT:hover,header #logout:hover{background:var(--hb2)}
+  header #toMt[hidden]~.who{margin-inline-start:auto}
+  header .who{order:6;gap:6px;flex-wrap:nowrap;min-width:0}header .mechip{background:none;border:0;color:#fff;overflow:hidden;text-overflow:ellipsis;max-width:260px}header .mechip.tap{border:1px solid color-mix(in srgb,var(--hbm) 45%,transparent);border-radius:8px;color:#fff}
+  header #themeT,header #logout{color:var(--hbm);flex:none}
+  header nav{grid-area:2/1/5/2;position:sticky;top:56px;align-self:start;display:flex;flex-direction:column;flex-wrap:nowrap;gap:1px;height:calc(100vh - 56px);padding:12px 10px 24px;background:var(--bg);border-inline-end:1px solid var(--line);overflow-y:auto}
+  #nav .side-g{display:block;margin:14px 10px 4px;font-size:12px;font-weight:700;color:var(--mut)}#nav .side-g[hidden]{display:none}#nav .side-g:first-child{margin-top:4px}
+  #nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:4px 10px;font-size:14px;font-weight:400;color:var(--ink);text-align:start;border-radius:8px}
+  #nav button svg{box-sizing:border-box;width:28px;height:28px;padding:5px;border-radius:8px;background:var(--c);color:#fff;flex:none}
+  #nav button[aria-selected=true]{background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--ink);font-weight:600}
+  #nav button[hidden],#navScan{display:none!important}#nav .nb{margin-inline-start:auto}
+  .crumbs{grid-area:2/2}header .kpi{grid-area:3/2;order:0;width:auto;margin:16px 24px 0}
+  main{grid-area:4/2;width:100%;max-width:1320px;margin:0;padding:22px 24px 48px}
+  .pan,.tile,.job,.fr,.tc,.cell,.rk2{border-radius:10px}.ticket{border-radius:12px}.pan{padding:16px 18px}.btn,.cam,input,select,textarea{border-radius:8px}.btn{min-height:42px;font-size:15px}.cam.tbig{border-radius:10px;min-height:66px}.dsearch input{border-width:1px;border-radius:10px;min-height:48px;font-size:16px}
+  .tile{padding:14px 16px}.tile .v{font-size:26px;font-weight:600}
+  .kstrip{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}#dTiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.dbar input{flex-basis:130px}
+  #tStock td,#tStock th,table:has(#tStock) :is(td,th){padding-inline:8px}#tStock td:last-child{position:sticky;right:0;background:var(--page)}
+}
+@media(min-width:821px) and (max-width:1180px){body{grid-template-columns:212px minmax(0,1fr)}header .mechip{max-width:150px}header #toMt span{display:none}header .roles button{padding:0 9px}}
+@media(max-width:820px){
+  body{font-size:16px}
+  body[data-role] header{display:block;padding:0;background:var(--page);border:0}
+  header .top{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:auto auto;align-items:center;gap:0 6px;padding:10px max(12px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px))}
+  header .who{display:contents}
+  header h1{grid-area:1/1;font-size:18px;font-weight:500;gap:12px}header h1 b{font-weight:500}
+  header .brandI{box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:12px;background:var(--c-stock);color:#fff;translate:0 9px}
+  header .mechip,header .mechip.tap{grid-area:2/1;justify-self:start;margin-inline-start:50px;padding:0;min-height:0;border:0;background:none;font-size:13px;font-weight:400;color:var(--mut);max-width:calc(100% - 50px);overflow:hidden;text-overflow:ellipsis}header .mechip.tap{color:var(--blu);padding-block:2px}
+  header #toMt{grid-area:1/2/3/3;margin:0;width:44px;height:44px;padding:0;justify-content:center;border:0;border-radius:14px;background:var(--c-work);color:#fff}header #toMt span{display:none}
+  header #themeT{grid-area:1/3/3/4}header #logout{grid-area:1/4/3/5}header #themeT,header #logout{width:40px;height:44px;color:var(--mut)}
+  header .roles{grid-area:3/1/4/5;margin:8px 0 0!important}
+  .crumbs{padding:0 14px 4px;background:none;border:0;font-size:13px}body[data-role=assistant] .crumbs{display:none}.crumbs>:not(#mode){display:none}.crumbs #mode{margin:0}
+  header .kpi{width:auto;margin:4px 14px 6px}.kstrip,#dTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}.tile{padding:14px}.tile .v{font-size:26px;font-weight:600}.tile .s{overflow-wrap:anywhere}
+  body[data-role] #nav{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));overflow:visible}
+  body[data-role] #nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:50px;padding:4px 1px;border:0;border-radius:10px;background:none;font-size:12px;line-height:1.2;font-weight:400;color:var(--mut);text-align:center;white-space:normal}
+  body[data-role] #nav button[hidden]{display:none}#nav button svg{width:22px;height:22px;flex:none}
+  body[data-role] #nav button[aria-selected=true]{background:none;font-weight:600;color:color-mix(in srgb,var(--c) 62%,var(--mix))}
+  #nav .nb{position:absolute;top:0;left:calc(50% + 6px);margin:0;font-size:11px;line-height:17px;min-width:18px;padding:0 5px}
+  #nav .fab{display:grid;place-items:center;width:56px;height:56px;margin-top:-26px;border-radius:20px;background:var(--blu);color:var(--onblu);box-shadow:0 6px 16px color-mix(in srgb,var(--blu) 40%,transparent)}#nav .fab svg{width:26px;height:26px}
+  body[data-role] main{padding:10px 14px calc(104px + env(safe-area-inset-bottom,0px))}body[data-role] .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  #cReqV>.grid2{grid-template-columns:minmax(0,1fr)!important;gap:4px}.hx{font-size:24px;font-weight:500}h2{font-weight:500}
+  .pan,.tile,.job,.fr,.tc,.ticket,.tclr{border-radius:18px;border-color:transparent}.job.sel,.fr.sel,.tc:first-of-type{border-color:var(--blu)}
+  .btn,.cam,input:not([type=checkbox]),select,textarea{border-radius:14px}.btn{min-height:48px}.btn.sm{min-height:38px;border-radius:10px}
+  .cam.tbig{min-height:92px;border-radius:20px;font-size:20px;font-weight:500}
+  .ttabs button{border-radius:16px;background:var(--bg);border-color:transparent;box-shadow:var(--sh)}.ttabs button[aria-pressed=true]{background:var(--blub);border-color:var(--blu)}
+  .dbar{bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:4}
+}
+@media(max-width:600px){.stack tr{background:var(--bg);border:0;border-radius:18px;box-shadow:var(--sh);padding:12px 16px;margin-bottom:10px}}
+@media print{header{display:none!important}body{display:block!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body data-v="dash" data-role="owner">
 <header>
   <div class="top">
-    <h1><svg class="brandI" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 20v-6h8v6"/></svg>คลัง RM / FG</h1><a class="chip" id="toMt" hidden title="ไปเว็บซ่อมบำรุง" style="text-decoration:none">ซ่อมบำรุง ›</a>
+    <h1><svg class="brandI" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 20v-6h8v6"/></svg><span>คลัง <b>RM / FG</b></span></h1><a class="chip" id="toMt" hidden title="ไปเว็บซ่อมบำรุง" aria-label="ไปเว็บซ่อมบำรุง"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a72,72,0,0,1-100.94,66L79,222.22c-.12.14-.26.29-.39.42a32,32,0,0,1-45.26-45.26c.14-.13.28-.27.43-.39L94,124.94a72.07,72.07,0,0,1,83.54-98.78,8,8,0,0,1,3.93,13.19L144,80l5.66,26.35L176,112l40.65-37.52a8,8,0,0,1,13.19,3.93A72.6,72.6,0,0,1,232,96Z"/></svg><span>ซ่อมบำรุง</span></a>
     <div class="seg roles" id="roleSeg" role="group" aria-label="มุมมองตามบทบาท"><button type="button" data-role="owner" aria-pressed="false">เจ้าของ RM/FG</button><button type="button" data-role="staff" aria-pressed="false">พนักงาน</button><button type="button" data-role="assistant" aria-pressed="false">ผู้ช่วยคลัง</button></div>
-    <div class="who"><input id="who" type="hidden"><span class="chip mechip" id="meChip"></span><button type="button" class="chip" id="themeT" title="สลับธีมสว่าง / มืด">ธีมมืด</button><span class="chip" id="mode">กำลังเชื่อมต่อ…</span><button type="button" class="chip" id="logout" hidden style="border:0;cursor:pointer">ออกจากระบบ</button></div>
+    <div class="who"><input id="who" type="hidden"><span class="chip mechip" id="meChip"></span><button type="button" class="chip" id="themeT" title="สลับธีมสว่าง / มืด"></button><button type="button" class="chip" id="logout" hidden title="ออกจากระบบ" aria-label="ออกจากระบบ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h12M10 7l-5 5 5 5"/></svg></button></div>
   </div>
-  <div class="kpi" id="kpi"></div>
-  <nav role="tablist" id="nav">
-    <button role="tab" data-v="mine" data-r="owner" aria-selected="false">ของของฉัน</button>
-    <button role="tab" data-v="find" data-r="staff" aria-selected="false">หาของ / ออกใบเบิก</button>
-    <button role="tab" data-v="task" data-r="assistant" aria-selected="false">งาน<span class="nb" id="tNb"></span></button>
-    <button role="tab" data-v="dash" data-r="owner staff" aria-selected="false">ภาพรวมคลัง</button>
-    <button role="tab" data-v="pick" data-r="" aria-selected="false">เบิกตามใบเบิก</button>
-    <button role="tab" data-v="ret" data-r="assistant" aria-selected="false">รับของใหม่</button>
-    <button role="tab" data-v="clr" data-r="admin" aria-selected="false">เคลียร์คลัง</button>
-    <button role="tab" data-v="stock" data-r="owner" aria-selected="false">ข้อมูลคลัง</button>
-    <button role="tab" data-v="stk" data-r="assistant" aria-selected="false">สติกเกอร์ QR</button>
-    <button role="tab" data-v="log" data-r="owner staff assistant" aria-selected="false">ประวัติ</button>
-    <button role="tab" data-v="users" data-r="admin" aria-selected="false">ผู้ใช้งาน</button>
+  <nav role="tablist" id="nav" aria-label="เมนูหลัก">
+    <div class="side-g" role="presentation">งานเบิก–คืน</div>
+    <button role="tab" data-v="mine" data-r="owner" data-hue="work" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z"/></svg><span>ของของฉัน</span></button>
+    <button role="tab" data-v="find" data-r="staff" data-hue="work" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></svg><span>หาของ / ออกใบเบิก</span></button>
+    <button role="tab" data-v="task" data-r="assistant" data-hue="work" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></svg><span>งาน</span><span class="nb" id="tNb"></span></button>
+    <button role="tab" data-v="pick" data-r="" data-hue="work" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM117.66,149.66l-32,32a8,8,0,0,1-11.32,0l-16-16a8,8,0,0,1,11.32-11.32L80,164.69l26.34-26.35a8,8,0,0,1,11.32,11.32Zm0-64-32,32a8,8,0,0,1-11.32,0l-16-16A8,8,0,0,1,69.66,90.34L80,100.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM192,168H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Zm0-64H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Z"/></svg><span>เบิกตามใบเบิก</span></button>
+    <button role="tab" data-v="ret" data-r="assistant" data-hue="plan" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM90.34,114.34a8,8,0,0,1,11.32,0L120,132.69V72a8,8,0,0,1,16,0v60.69l18.34-18.35a8,8,0,0,1,11.32,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32A8,8,0,0,1,90.34,114.34ZM208,208H48V168H76.69L96,187.32A15.89,15.89,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"/></svg><span>รับของใหม่</span></button>
+    <button type="button" id="navScan" data-r="assistant" aria-label="สแกน QR"><span class="fab"><svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm-16,80H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96-96H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40ZM144,184a8,8,0,0,0,8-8V144a8,8,0,0,0-16,0v32A8,8,0,0,0,144,184Zm64-32H184v-8a8,8,0,0,0-16,0v56H144a8,8,0,0,0,0,16h32a8,8,0,0,0,8-8V168h24a8,8,0,0,0,0-16Zm0,32a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V192A8,8,0,0,0,208,184Z"/></svg></span><span>สแกน</span></button>
+    <div class="side-g" role="presentation">คลัง</div>
+    <button role="tab" data-v="dash" data-r="owner staff" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z"/></svg><span>ภาพรวมคลัง</span></button>
+    <button role="tab" data-v="stock" data-r="owner" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.35,44L178.57,92.29l-80.35-44Zm0,88L47.65,76,81.56,57.43l80.35,44Zm88,55.85h0l-80,43.79V133.83l32-17.51V152a8,8,0,0,0,16,0V107.56l32-17.51v85.76Z"/></svg><span>ข้อมูลคลัง</span></button>
+    <button role="tab" data-v="stk" data-r="assistant" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm-16,80H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96-96H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40ZM144,184a8,8,0,0,0,8-8V144a8,8,0,0,0-16,0v32A8,8,0,0,0,144,184Zm64-32H184v-8a8,8,0,0,0-16,0v56H144a8,8,0,0,0,0,16h32a8,8,0,0,0,8-8V168h24a8,8,0,0,0,0-16Zm0,32a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V192A8,8,0,0,0,208,184Z"/></svg><span>สติกเกอร์ QR</span></button>
+    <button role="tab" data-v="clr" data-r="admin" data-hue="plan" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M235.29,216.7C212.86,205.69,200,182.12,200,152V134.69a15.94,15.94,0,0,0-10.09-14.87l-28.65-11.46A8,8,0,0,1,156.79,98l22.32-56.67C184,28.79,178,14.21,165.34,9.51a24,24,0,0,0-30.7,13.71L112.25,80.08a8,8,0,0,1-10.41,4.5L73.11,73.08a15.91,15.91,0,0,0-17.38,3.66C34.68,98.4,24,123.71,24,152a111.53,111.53,0,0,0,31.15,77.53A8.06,8.06,0,0,0,61,232H232a8,8,0,0,0,8-7.51A8.21,8.21,0,0,0,235.29,216.7ZM115.11,216a87.52,87.52,0,0,1-24.26-41.71,8.21,8.21,0,0,0-9.25-6.18A8,8,0,0,0,75.28,178a105.33,105.33,0,0,0,18.36,38H64.44A95.62,95.62,0,0,1,40,152a85.92,85.92,0,0,1,7.73-36.3l137.8,55.13c3,18.06,10.55,33.5,21.89,45.19Z"/></svg><span>เคลียร์คลัง</span></button>
+    <div class="side-g" role="presentation">รายงานและระบบ</div>
+    <button role="tab" data-v="log" data-r="owner staff assistant" data-hue="report" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128A96,96,0,0,1,62.11,197.82a8,8,0,1,1,11-11.64A80,80,0,1,0,71.43,71.43C67.9,75,64.58,78.51,61.35,82L77.66,98.34A8,8,0,0,1,72,112H32a8,8,0,0,1-8-8V64a8,8,0,0,1,13.66-5.66L50,70.7c3.22-3.49,6.54-7,10.06-10.55A96,96,0,0,1,224,128ZM128,72a8,8,0,0,0-8,8v48a8,8,0,0,0,3.88,6.86l40,24a8,8,0,1,0,8.24-13.72L136,123.47V80A8,8,0,0,0,128,72Z"/></svg><span>ประวัติ</span></button>
+    <button role="tab" data-v="users" data-r="admin" data-hue="master" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></svg><span>ผู้ใช้งาน</span></button>
   </nav>
+  <div class="crumbs"><span id="crG"></span><span aria-hidden="true">›</span><b id="crV"></b><span id="mode">กำลังเชื่อมต่อ…</span></div>
+  <div class="kpi" id="kpi"></div>
 </header>
 <main>
   <section class="view" id="v-mine">
@@ -1529,7 +1608,7 @@ function renderFind(){if(!$('#v-find').classList.contains('on'))return;
       <div class="f"><div><label for="fKg">น้ำหนักที่ต้องใช้ (kg)</label><input id="fKg" type="number" min="0" step="0.1" inputmode="decimal" value="${i.cat==='FG'?esc(i.kg):''}"></div><div><label for="fNote">ส่งที่ / หมายเหตุ</label><input id="fNote" placeholder="เช่น Line 3" value="${esc(lsg('whLastLine'))}"></div></div>
       ${expSt(i)==='expired'?`<div class="msg bad"><b>ถุงนี้หมดอายุแล้ว ${dmy(i.exp)}</b> เลือกถุงอื่นถ้ามี</div>`:''}<p class="mut" id="fHint" style="margin:8px 0">ผู้ช่วยจะเบิกทั้งถุงไปให้ ใช้เหลือค่อยคืนเข้าคลัง</p>
       <div class="row"><button type="button" class="btn" id="fGo" style="flex:1">ส่งใบเบิกให้ผู้ช่วย</button><button type="button" class="btn sec" id="fX">ยกเลิก</button></div>`
-    :'<h2>ออกใบเบิกให้ผู้ช่วย</h2><p class="mut">ค้นหาของทางซ้าย แล้วแตะถุงที่ต้องการ</p>';
+    :'<h2>ออกใบเบิกให้ผู้ช่วย</h2><p class="mut">ค้นหาของ แล้วแตะถุงที่ต้องการ</p>';
   const mineJ=S.jobs.filter(j=>j.by===me()&&(j.state==='รอเบิก'||Date.now()-(j.doneT||j.t||0)<864e5)).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,12);
   const nw=mineJ.filter(j=>j.state==='รอเบิก').length,nd=mineJ.filter(j=>j.state==='เบิกแล้ว').length;
   $('#fMine').innerHTML=`<h2>ใบเบิกที่ฉันส่ง <span class="mut">วันนี้</span></h2><div class="row" style="margin-bottom:8px"><span class="st out">รอเบิก ${nw}</span><span class="st in">เบิกแล้ว ${nd}</span></div>${mineJ.length?mineJ.map(j=>`<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(j.name)}</b> <span class="tag">${esc(j.loc||'?')}</span><br><span class="mut" style="font-size:13px">${kgf(j.kg)} kg · ${esc(j.note||'')} · ${hm(j.t)} · ${j.state==='เบิกแล้ว'?'เบิกแล้วโดย '+esc(j.doneBy||''):esc(j.state)}</span></span>${j.state==='รอเบิก'?`<button type="button" class="btn sec sm" data-fx="${esc(j.id)}">ยกเลิก</button>`:''}</div>`).join(''):'<p class="mut">ยังไม่มี</p>'}`}
@@ -1605,14 +1684,16 @@ $('#uList').addEventListener('click',async e=>{const b=e.target.closest('[data-u
 /* ---------- tabs & boot ---------- */
 let ROLE='owner';
 function showView(v){const b=document.querySelector(`#nav [data-v="${v}"]`);document.body.dataset.v=v;document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  if(b){let g=b;while(g&&!g.classList.contains('side-g'))g=g.previousElementSibling;$('#crG').textContent=g?.textContent||'';$('#crV').textContent=b.querySelector('span').textContent}
   if(v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(v==='ai')renderChat();if(v==='stk')renderStk();if(v==='clr')showCMode();if(v==='users')renderUsers();
   if(v==='mine')renderMine();if(v==='find')renderFind();if(v==='task'){renderTask();setTimeout(()=>{if(matchMedia('(min-width:761px)').matches)$('#tQ')?.focus()},30)}lss('whView_'+ROLE,v);window.scrollTo(0,0)}
 function setRole(r,keepView){ROLE=r;document.body.dataset.role=r;lss('whRole',r);$('#roleSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));
-  const adm=ME?.role==='admin';document.querySelectorAll('#nav button').forEach(b=>{const rs=b.dataset.r.split(' ');b.hidden=!(rs.includes(r)||(adm&&rs.includes('admin')))});
+  const adm=ME?.role==='admin';document.querySelectorAll('#nav button').forEach(b=>{const rs=b.dataset.r.split(' ');b.hidden=!(rs.includes(r)||(adm&&rs.includes('admin')))});$('#navScan').hidden=r!=='assistant'||adm;
+  document.querySelectorAll('#nav .side-g').forEach(g=>{let n=g,on=false;while((n=n.nextElementSibling)&&!n.classList.contains('side-g'))if(!n.hidden&&n.id!=='navScan')on=true;g.hidden=!on});
   if((r==='assistant'||ME?.role!=='admin')&&cMode!=='job'){cMode='job'}
   const first={owner:'mine',staff:'find',assistant:'task'}[r],saved=lsg('whView_'+r),ok=v=>v&&!document.querySelector(`#nav [data-v="${v}"]`)?.hidden;
   if(!keepView)showView(ok(saved)?saved:first)}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showView(b.dataset.v)});
+$('#nav').addEventListener('click',e=>{if(e.target.closest('#navScan')){showView('task');return document.querySelector('#v-task .tbig')?.click()}const b=e.target.closest('button[data-v]');if(b)showView(b.dataset.v)});
 $('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b)setRole(b.dataset.role)});
 function setMe(u){ME=u;document.body.dataset.me=u.role;who.value=(u.name||u.email.split('@')[0]).trim();$('#meChip').textContent=`${who.value} · ${ROLE_TH[u.role]||u.role}`;$('#meChip').title=u.email||'';
   $('#meChip').classList.toggle('tap',u.role==='assistant');if(u.role==='assistant'&&!helperOk())setTimeout(askHelper,50);
@@ -1673,8 +1754,10 @@ $('#gLogin').addEventListener('submit',e=>{e.preventDefault();$('#gErr2').innerH
 $('#gReset').addEventListener('click',()=>{lss('whSbUrl','');lss('whSbKey','');location.reload()});
 {const u=String(window.WH_CONFIG?.maintenanceUrl||'');if(/^https:/.test(u)){$('#toMt').href=u;$('#toMt').hidden=false}}
 $('#logout').addEventListener('click',()=>{lss('whUser','');lss('capd-trial-user','');/* ออกทั้งสองเว็บ */lss('whRole','');location.reload()});
-(()=>{const t=lsg('whTheme')==='dark'?'dark':'light',set=v=>{document.documentElement.dataset.theme=v;$('#themeT').textContent=v==='dark'?'ธีมสว่าง':'ธีมมืด'};set(t);
-  $('#themeT').addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';lss('whTheme',v==='dark'?'dark':'');set(v)})})();
+(()=>{const K='capd-theme',mq=matchMedia('(prefers-color-scheme:dark)'),I={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+  const cur=()=>{const t=lsg(K);return t==='dark'||t==='light'?t:lsg('whTheme')==='dark'||mq.matches?'dark':'light'};
+  const set=()=>{const v=cur(),T=$('#themeT');document.documentElement.dataset.theme=v;T.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(v==='dark'?I.sun:I.moon)+'</svg>';T.setAttribute('aria-label',v==='dark'?'เปลี่ยนเป็นธีมสว่าง':'เปลี่ยนเป็นธีมมืด')};set();
+  mq.addEventListener('change',set);$('#themeT').addEventListener('click',()=>{lss(K,cur()==='dark'?'light':'dark');lss('whTheme','');set()})})();
 boot();
 
 }
