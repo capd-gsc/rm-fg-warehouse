@@ -1240,7 +1240,7 @@ async function drawLabel(cv,it,size){
   const q=qrcode(0,'M');qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];q.addData(it.payload||' ','Byte');q.make();
   const n=q.getModuleCount(),rack=it.kind==='RACK',qs=Math.min(H-2*pd,rack?W*0.4:W*0.48),m=Math.floor(qs/n),qy=Math.round((H-m*n)/2);
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(pd+c*m,qy+r*m,m,m);
-  const tx=pd*2+m*n,tw=W-tx-pd;const F='"IBM Plex Sans Thai",sans-serif';
+  const tx=pd*2+m*n,tw=W-tx-pd;const F='"Noto Sans Thai",sans-serif';
   const fit=(t,b,mx)=>{let z=mx;do{x.font=`${b} ${z}px ${F}`;z-=2}while(x.measureText(t).width>tw&&z>10);return z+2};
   x.textBaseline='top';
   if(rack){const z=fit(it.title,'700',H*0.42);x.font=`700 ${z}px ${F}`;x.fillText(it.title,tx,(H-z)/2);x.fillRect(tx,(H+z)/2+k,tw,k*0.6);return}
@@ -1321,7 +1321,7 @@ function cjAct(no,id,st){cQ=cQ.then(async()=>{const c=(S.clears||[]).find(x=>x.n
   if(!left)toast(`ใบงาน ${no} เคลียร์ครบแล้ว`)}).catch(fail)}
 async function clrPdf(c){
   try{await loadLib('pdf',PDFLIB);await document.fonts?.ready;const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
-    const W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),F='"IBM Plex Sans Thai",sans-serif';
+    const W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),F='"Noto Sans Thai",sans-serif';
     const rows=(c.items||[]).slice().sort((a,b)=>natural(a.loc||'~',b.loc||'~')),per=26,pages=Math.max(1,Math.ceil(rows.length/per));
     const cut=(t,w)=>{t=String(t??'');if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
     const C=[[60,40,''],[110,190,'Location'],[310,300,'ชื่อ / Grade'],[620,170,'Lot'],[800,130,'สี'],[940,90,'kg'],[1040,140,'ทำ']];
