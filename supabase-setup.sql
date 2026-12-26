@@ -15,12 +15,15 @@ begin
       updated_at timestamptz not null default now())', t);
     execute format('create index if not exists %I on public.%I (created_at desc)', t||'_created_idx', t);
     -- ให้สิทธิ์เฉพาะผู้ที่ล็อกอิน (จำเป็นเมื่อไม่ได้ติ๊ก "Grant API access to new tables automatically") ไม่ให้ anon
-    execute format('revoke all on public.%I from anon', t);
+    -- (ถ้ารัน safety.sql แล้ว จะไม่แตะสิทธิ์ที่ตั้งไว้)
+    if to_regprocedure('public.wh_commit(jsonb)') is null then execute format('revoke all on public.%I from anon', t); end if;
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
     -- เปิด Row Level Security: เฉพาะผู้ที่ล็อกอินแล้วเท่านั้นที่อ่าน/เขียนได้
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists wh_authenticated_all on public.%I', t);
-    execute format('create policy wh_authenticated_all on public.%I for all to authenticated using (true) with check (true)', t);
+    if to_regprocedure('public.wh_commit(jsonb)') is null then
+      execute format('create policy wh_authenticated_all on public.%I for all to authenticated using (true) with check (true)', t);
+    end if;
     -- เปิด Realtime ให้ทุกเครื่องเห็นการเปลี่ยนแปลงทันที
     begin
       execute format('alter publication supabase_realtime add table public.%I', t);
@@ -30,7 +33,7 @@ begin
 end $$;
 
 create or replace function public.wh_touch() returns trigger
-language plpgsql as $$ begin new.updated_at = now(); return new; end $$;
+language plpgsql as $$ begin new.updated_at = greatest(clock_timestamp(), old.updated_at + interval '1 microsecond'); return new; end $$;
 
 do $$
 declare t text;
@@ -52,7 +55,7 @@ select id,
   data->>'color' as color, data->>'doc' as doc_no, data->>'loc' as location,
   nullif(data->>'kg','')::numeric as kg, data->>'type' as type, data->>'owner' as owner,
   data->>'list' as fg_list, data->>'date' as date_in, data->>'status' as status,
-  data->>'remark' as remark, created_at, updated_at
+  data->>'remark' as remark, created_at, updated_at, nullif(data->>'exp','') as expiry
 from public.wh_items;
 revoke all on public.wh_items_view from anon;
 grant select on public.wh_items_view to authenticated;

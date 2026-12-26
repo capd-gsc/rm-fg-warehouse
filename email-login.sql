@@ -71,7 +71,10 @@ begin
     execute format('grant select, insert, update, delete on public.%I to anon, authenticated', t);
     execute format('drop policy if exists wh_authenticated_all on public.%I', t);
     execute format('drop policy if exists wh_listed_users on public.%I', t);
-    execute format('create policy wh_listed_users on public.%I for all to anon, authenticated using (public.wh_ok()) with check (public.wh_ok())', t);
+    -- ถ้ารัน safety.sql แล้ว ให้ใช้สิทธิ์ตามหน้าที่ของไฟล์นั้นต่อไป
+    if to_regprocedure('public.wh_commit(jsonb)') is null then
+      execute format('create policy wh_listed_users on public.%I for all to anon, authenticated using (public.wh_ok()) with check (public.wh_ok())', t);
+    end if;
   end loop;
 end $$;
 grant usage on schema public to anon;
