@@ -65,21 +65,8 @@ drop policy if exists wh_sds_file_del on storage.objects;
 create policy wh_sds_file_del on storage.objects for delete to anon, authenticated
   using (bucket_id = 'wh-sds' and public.wh_sds_edit());
 
--- 3) ข้อมูลที่ระบบอ่านจากไฟล์ (รหัส H) และสรุปจาก AI
+-- 3) รหัส H ที่ระบบอ่านจากไฟล์ SDS
 alter table public.wh_sds add column if not exists hcodes text[] not null default '{}';
-alter table public.wh_sds add column if not exists ai jsonb;
-
--- 4) บันทึกการใช้ AI (ใช้จำกัดจำนวนครั้งต่อวัน) อ่าน/เขียนได้เฉพาะฟังก์ชัน sds-ai บน server
-create table if not exists public.wh_ai_log (
-  id bigserial primary key,
-  email text not null,
-  kind text not null,
-  sds_key text,
-  at timestamptz not null default now()
-);
-create index if not exists wh_ai_log_email_at on public.wh_ai_log (email, at);
-alter table public.wh_ai_log enable row level security;
-revoke all on public.wh_ai_log from anon, authenticated;
 
 -- ตรวจผล: ควรได้ 1 แถว wh-sds และ public = false
 select id, public, file_size_limit from storage.buckets where id = 'wh-sds';
