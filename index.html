@@ -65,7 +65,8 @@ label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tag{display:inline-flex;align-items:center;font:600 13px "IBM Plex Mono",monospace;background:var(--tagb);color:var(--ink);border:1px solid var(--tagl);border-radius:6px;padding:1px 8px;white-space:nowrap}
 .st{font-size:13px;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
-.st.in{background:var(--okb);color:var(--ok);border-color:transparent}.st.out{background:color-mix(in srgb,var(--blu) 15%,transparent);color:var(--blu);border-color:transparent}.st.zero{color:var(--mut)}.st.expired{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad);border-color:transparent;font-weight:600}.st.soon{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);border-color:transparent}
+.st.in{background:var(--okb);color:var(--ok);border-color:transparent}.st.out{background:color-mix(in srgb,var(--blu) 15%,transparent);color:var(--blu);border-color:transparent}.st.zero{color:var(--mut)}
+.st.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);border-color:transparent}.st.expired{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad);border-color:transparent;font-weight:600}.st.soon{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);border-color:transparent}
 .job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;margin-bottom:8px;width:100%;text-align:start;color:var(--ink);font:inherit}
 .job:hover{border-color:var(--ink)}.job.sel{border-color:var(--ink);box-shadow:inset 5px 0 0 var(--blu)}
 .job .nm{font-weight:700;font-size:18px}
@@ -353,7 +354,7 @@ header #themeT,header #logout{display:grid;place-items:center;width:38px;height:
 body:not([data-me=admin]) #kRecv{display:none!important}.pcNote{display:none}
 @media(max-width:760px){body:not([data-me=admin]) #nav [data-v=stk]{display:none!important}body:not([data-me=admin]) #v-stk .pcNote{display:block}body:not([data-me=admin]) #v-stk>:not(.pcNote){display:none!important}}
 .phG{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.phT{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #d0d5dd;cursor:pointer;display:block;background:#f2f4f7}.phF{margin:0;display:grid;gap:2px;font-size:11px;max-width:96px}.lnk{background:none;border:0;padding:0;color:#c0392b;cursor:pointer;font:inherit;text-decoration:underline}
-.sdsT{display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap;cursor:pointer;background:none;font-family:inherit}.sdsT.ok{color:#1e7b4f;border-color:#9fd6b9;background:#eefaf3}.sdsT.no{color:#a35200;border-color:#f3c48b;background:#fff5e8}.sdsT.old{color:#a35200;border-color:#f3c48b;background:#fff5e8}.hz{font-size:12px;color:#b42318;font-weight:600}.hzAuto{outline:2px solid #2e90fa;background:#eff8ff}
+.sdsT{display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap;cursor:pointer;background:none;font-family:inherit}.sdsT.ok{color:#1e7b4f;border-color:#9fd6b9;background:#eefaf3}.sdsT.no{color:#a35200;border-color:#f3c48b;background:#fff5e8}.sdsT.old{color:#a35200;border-color:#f3c48b;background:#fff5e8}.hz{font-size:12px;color:#b42318;font-weight:600}.cList{display:grid;gap:6px;margin-top:10px}.cRow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-left-width:4px;border-radius:8px}.cRow.ok{border-left-color:#1e7b4f}.cRow.warn{border-left-color:#f79009}.cRow.bad{border-left-color:#d92d20}.cSt{font-size:13px;color:var(--mut);margin-top:2px}.hzAuto{outline:2px solid #2e90fa;background:#eff8ff}
 body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -377,6 +378,7 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
     <button role="tab" data-v="dash" data-r="owner staff" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z"/></svg><span>ภาพรวมคลัง</span></button>
     <button role="tab" data-v="stock" data-r="owner" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.35,44L178.57,92.29l-80.35-44Zm0,88L47.65,76,81.56,57.43l80.35,44Zm88,55.85h0l-80,43.79V133.83l32-17.51V152a8,8,0,0,0,16,0V107.56l32-17.51v85.76Z"/></svg><span>ข้อมูลคลัง</span></button>
     <button role="tab" data-v="stk" data-r="staff owner admin" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm-16,80H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96-96H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40ZM144,184a8,8,0,0,0,8-8V144a8,8,0,0,0-16,0v32A8,8,0,0,0,144,184Zm64-32H184v-8a8,8,0,0,0-16,0v56H144a8,8,0,0,0,0,16h32a8,8,0,0,0,8-8V168h24a8,8,0,0,0,0-16Zm0,32a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V192A8,8,0,0,0,208,184Z"/></svg><span>สติกเกอร์ QR</span></button>
+    <button role="tab" data-v="cnt" data-r="assistant owner staff admin" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm72,184H56V48H82.75A47.93,47.93,0,0,0,80,64v8a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V64a47.93,47.93,0,0,0-2.75-16H200Zm-34.34-93.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,164.69l42.34-42.35A8,8,0,0,1,165.66,122.34Z"/></svg><span>ตรวจนับ</span><span class="nb" id="cntNb" hidden></span></button>
     <button role="tab" data-v="sds" data-r="owner staff" data-hue="plan" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-64-80v40a8,8,0,0,1-16,0V136a8,8,0,0,1,16,0Zm-20-24a12,12,0,1,1,12,12A12,12,0,0,1,116,112Z"/></svg><span>SDS สารเคมี</span><span class="nb" id="sdsNb" hidden></span></button>
     <button role="tab" data-v="clr" data-r="admin" data-hue="plan" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M235.29,216.7C212.86,205.69,200,182.12,200,152V134.69a15.94,15.94,0,0,0-10.09-14.87l-28.65-11.46A8,8,0,0,1,156.79,98l22.32-56.67C184,28.79,178,14.21,165.34,9.51a24,24,0,0,0-30.7,13.71L112.25,80.08a8,8,0,0,1-10.41,4.5L73.11,73.08a15.91,15.91,0,0,0-17.38,3.66C34.68,98.4,24,123.71,24,152a111.53,111.53,0,0,0,31.15,77.53A8.06,8.06,0,0,0,61,232H232a8,8,0,0,0,8-7.51A8.21,8.21,0,0,0,235.29,216.7ZM115.11,216a87.52,87.52,0,0,1-24.26-41.71,8.21,8.21,0,0,0-9.25-6.18A8,8,0,0,0,75.28,178a105.33,105.33,0,0,0,18.36,38H64.44A95.62,95.62,0,0,1,40,152a85.92,85.92,0,0,1,7.73-36.3l137.8,55.13c3,18.06,10.55,33.5,21.89,45.19Z"/></svg><span>เคลียร์คลัง</span></button>
     <div class="side-g" role="presentation">รายงานและระบบ</div>
@@ -475,6 +477,10 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
         <div id="outList"></div>
       </div>
     </div>
+  </section>
+
+  <section class="view" id="v-cnt">
+    <div class="grid2"><div id="cntMain"></div><div id="cntSide"></div></div>
   </section>
 
   <section class="view" id="v-stock">
@@ -632,7 +638,7 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
 
   <section class="view" id="v-log">
     <div class="kpi" id="today" style="margin:0 0 14px"></div>
-    <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><input id="lq" placeholder="ค้นหาในประวัติ" aria-label="ค้นหาในประวัติ"><select id="lAct" aria-label="รายการ"><option value="">ทุกรายการ</option><option>รับเข้า</option><option>เบิก</option><option>คืน</option><option>ใช้หมด</option><option>เคลียร์</option><option>แก้ไข</option><option>ลบ</option><option>แก้ใบเบิก</option><option>ยกเลิกใบเบิก</option></select></div>
+    <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><input id="lq" placeholder="ค้นหาในประวัติ" aria-label="ค้นหาในประวัติ"><select id="lAct" aria-label="รายการ"><option value="">ทุกรายการ</option><option>รับเข้า</option><option>เบิก</option><option>คืน</option><option>ใช้หมด</option><option>เคลียร์</option><option>ตรวจนับ</option><option>ตัดยอด</option><option>แก้ไข</option><option>ลบ</option><option>แก้ใบเบิก</option><option>ยกเลิกใบเบิก</option></select></div>
     <div class="scroll"><table class="stack" id="tLog"></table></div>
   </section>
 
@@ -773,7 +779,7 @@ const SEED=()=>{const d='2025-06-15',I=(name,loc,kg,type,o={})=>({id:uid(),cat:'
  const t=Date.now();
  return{items,jobs:[{id:uid(),name:'SP171',lot:'',loc:'RUBBER-9',kg:25,note:'Line 3',by:'ฝ่ายผลิต',t:t-1200000,state:'รอเบิก'},{id:uid(),name:'EXACT8201',lot:'',loc:'RUBBER-1',kg:10,note:'Line 2',by:'ฝ่ายผลิต',t:t-300000,state:'รอเบิก'}],
  logs:[{id:uid(),t:t-5400000,act:'เบิก',name:'X9930H',lot:'',loc:'RUBBER-9',kgBefore:6.2,kgMove:6.2,kgAfter:0,by:'ผู้ช่วย'}]}};
-const loadLocal=()=>{try{JSON.parse(localStorage.getItem('whSds')||'[]').forEach(r=>SD.set(r.key,r))}catch(e){}let d=null;try{d=JSON.parse(localStorage.getItem('whDemo')||'null')}catch(e){}d=d||SEED();S.items=d.items;S.jobs=d.jobs;S.logs=d.logs;S.clears=d.clears||[]};
+const loadLocal=()=>{try{JSON.parse(localStorage.getItem('whSds')||'[]').forEach(r=>SD.set(r.key,r))}catch(e){}let d=null;try{d=JSON.parse(localStorage.getItem('whDemo')||'null')}catch(e){}if(!d){d=SEED();try{localStorage.setItem('whDemo',JSON.stringify(d))}catch(e){}}S.items=d.items;S.jobs=d.jobs;S.logs=d.logs;S.clears=d.clears||[]};
 const saveLocal=()=>{try{localStorage.setItem('whDemo',JSON.stringify(S))}catch(e){}};
 
 const NSH=8,shard=id=>[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%NSH;
@@ -838,7 +844,7 @@ function findItems(code,{loc,status}={}){
   return m;
 }
 const same=a=>a.length>1&&new Set(a.map(i=>[i.cat,norm(i.name),norm(i.lot),norm(i.ishida),+i.kg,+(i.outKg??0),i.date,i.exp||'',norm(i.color),norm(i.loc||i.lastLoc)].join('|'))).size===1;
-const itemLine=i=>(i.cat==='RM'?sdsTag(i.name)+' ':'')+`${esc(i.name)}${i.color?' · '+esc(i.color):''}${i.ishida?' · Ishida '+esc(i.ishida):''}${i.lot?' · Lot '+esc(i.lot):''} · ${kgf(i.kg)} kg · เข้า ${dmy(i.date)}${i.exp?' · '+expTxt(i):''}`;
+const itemLine=i=>(i.cat==='RM'?sdsTag(i.name)+' ':'')+`${esc(i.name)}${i.color?' · '+esc(i.color):''}${i.ishida?' · Ishida '+esc(i.ishida):''}${i.lot?' · Lot '+esc(i.lot):''} · ${kgf(i.kg)} kg · เข้า ${dmy(i.date)}${i.exp?' · '+expTxt(i):''}${i.miss&&i.status==='ในคลัง'?' · <span class="hz">⚠ นับไม่พบ</span>':''}`;
 
 /* ---------- scanning: keyboard-wedge scanner or photo ---------- */
 const H={};
@@ -926,7 +932,7 @@ $('#pickMain').addEventListener('click',async e=>{
     e.target.disabled=true;const t=Date.now(),rest=+it.kg<+j.kg?Math.round((j.kg-it.kg)*100)/100:0;
     try{
       await tx([{col:'jobs',id:j.id,data:{...strip(j),state:'เบิกแล้ว',itemId:it.id,doneBy:me(),doneT:t}},
-        {col:'items',id:it.id,data:{...strip(it),status:'เบิกออก',lastLoc:it.loc,loc:'',outKg:+it.kg,outBy:me(),outT:t,outFor:j.note||''}},
+        {col:'items',id:it.id,data:{...strip(it),status:'เบิกออก',lastLoc:it.loc,loc:'',outKg:+it.kg,outBy:me(),outT:t,outFor:j.note||'',miss:undefined}},
         L({act:'เบิก',itemId:it.id,name:it.name,lot:it.lot||'',loc:it.loc,kgBefore:+it.kg,kgMove:+it.kg,kgAfter:0,note:`ขอ ${kgf(j.kg)} kg ${j.note||''}${expSt(it)==='expired'?' · หมดอายุ '+dmy(it.exp):''}`}),
         ...(rest?[{col:'jobs',id:uid(),data:{name:j.name,lot:j.lot||'',loc:j.loc,kg:rest,note:j.note||'',by:j.by||'',t:Date.now(),state:'รอเบิก'}}]:[])]);
       toast(`ตัด ${it.name} ${kgf(it.kg)} kg ออกจาก ${it.loc} แล้ว${rest?` · สร้างใบเบิกส่วนที่ขาดอีก ${kgf(rest)} kg`:''}`);
@@ -1018,6 +1024,87 @@ $('#retMain').addEventListener('click',async e=>{
     if(ph.length)addPhotos(phIds,ph).then(n=>toast(`บันทึกแล้ว พร้อมรูป ${n} รูป`)).catch(err=>{console.error(err);toast('บันทึกรับเข้าแล้ว แต่อัปโหลดรูปไม่สำเร็จ '+phErr(err)+' เพิ่มรูปทีหลังได้ที่รายละเอียดถุง',5000)});
   }catch(err){fail(err);e.target.disabled=false}
 });
+
+/* ---------- ตรวจนับสต็อกตาม Rack: สแกน Rack แล้วสแกนทุกถุงในนั้น เทียบกับระบบ ----------
+   บันทึก: ถุงที่เจอ → cnt (เวลานับล่าสุด) · อยู่ผิด Rack → ย้าย loc ตามของจริง · ไม่เจอ → miss (รอเจ้าของตรวจ) ไม่เปลี่ยนสถานะเอง */
+const CNK='whCnt';let CN=(()=>{try{return JSON.parse(localStorage.getItem(CNK)||'null')}catch(e){return null}})()||{rack:null,seen:[],found:[]};
+const cnSave=()=>{try{localStorage.setItem(CNK,JSON.stringify(CN))}catch(e){}};
+const cntCan=()=>can('owner','assistant');
+const cntDT=t=>{const d=new Date(t);return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const cntExp=r=>S.items.filter(i=>i.status==='ในคลัง'&&norm(i.loc)===r);
+const CNK_T={ok:['ok','✓ ตรงกับระบบ'],moved:['warn','ย้ายมาไว้ที่นี่'],out:['bad','ระบบบอกว่าเบิกออกอยู่'],gone:['bad','ระบบบอกว่าหมด/ทิ้งแล้ว'],extra:['bad','สแกนเกินจำนวนในระบบ'],new:['bad','ไม่มีในระบบ'],bad:['bad','อ่านไม่ออก']};
+function cntScan(v){const r=CN.rack,all=findItems(v),q=parseQR(v),cand=all.filter(i=>!CN.found.includes(i.id));let s;
+  const pick=f=>{const i=cand.find(f);if(i)CN.found.push(i.id);return i};let i;
+  if(i=pick(x=>x.status==='ในคลัง'&&norm(x.loc)===r))s={k:'ok',id:i.id};
+  else if(i=pick(x=>x.status==='ในคลัง'))s={k:'moved',id:i.id,from:i.loc||'-'};
+  else if(i=pick(x=>x.status==='เบิกออก'))s={k:'out',id:i.id};
+  else if(i=pick(x=>x.status==='หมด'||x.status==='ทิ้งแล้ว'))s={k:'gone',id:i.id};
+  else if(all.length)s={k:'extra',code:v,name:all[0].name};
+  else if(q)s={k:'new',code:v,name:q.name||(q.ishida?'Ishida '+q.ishida:'')||q.lot||''};
+  else if(isLoc(v)){toast(norm(v)===r?`นี่คือ QR ของ Rack ${r} ที่กำลังนับอยู่ สแกนที่ถุงต่อ`:`นี่คือ QR ของ Rack ${norm(v)} บันทึกผล Rack ${r} ก่อน แล้วค่อยนับ Rack ใหม่`,4000);return}
+  else s={k:'bad',code:v};
+  s.t=Date.now();CN.seen.unshift(s);cnSave();try{navigator.vibrate?.(s.k==='ok'?60:[60,60,60])}catch(e){}renderCnt();setTimeout(()=>$('#sCnt')?.focus(),20)}
+function cntRow(s){const it=s.id&&S.items.find(x=>x.id===s.id),[c,t]=CNK_T[s.k];
+  return `<div class="cRow ${c}"><div><b>${esc(it?.name||s.name||s.code)}</b> ${it?`<span class="mut">${it.lot?'Lot '+esc(it.lot)+' · ':''}${kgf(it.kg)} kg</span>`:''}<div class="cSt">${t}${s.k==='moved'?` จาก <span class="tag">${esc(s.from)}</span>`:''}${s.k==='out'?' ถ้ามีของจริงให้ทำคืนที่หน้า รับของใหม่':s.k==='new'?' รับเข้าที่หน้า รับของใหม่':s.k==='gone'?' แจ้งเจ้าของตรวจ':s.k==='bad'?': '+esc(s.code):''}</div></div><button type="button" class="btn sec sm" data-cundo="${s.t}" aria-label="เอาออก">✕</button></div>`}
+function renderCnt(){const el=$('#cntMain');if(!el)return;const r=CN.rack,ok=cntCan();
+  if(!r){el.innerHTML=`<div class="ticket"><div class="thead"><div><div class="mut">ตรวจนับสต็อก</div><div class="big">สแกน QR ที่ Rack</div></div></div>
+    <div class="step"><span class="n">1</span><div><h3>เลือก Rack ที่จะนับ</h3>${ok?scanBox('sCntRack','ยิง QR ที่ Rack หรือพิมพ์ชื่อ Rack'):'<div class="msg">พนักงานดูผลนับได้อย่างเดียว การนับทำโดยผู้ช่วยคลัง เจ้าของ RM/FG หรือผู้ดูแลระบบ</div>'}<p class="mut" style="margin:8px 0 0">หรือกด <b>นับ</b> ที่รายชื่อ Rack ด้านล่าง</p></div></div>
+    <div class="step wait"><span class="n">2</span><div><h3>สแกนทุกถุงใน Rack</h3></div></div><div class="step wait"><span class="n">3</span><div><h3>บันทึกผลนับ</h3></div></div></div>`}
+  else{const exp=cntExp(r),fd=new Set(CN.found),okN=exp.filter(i=>fd.has(i.id)).length,miss=exp.filter(i=>!fd.has(i.id)),probs=CN.seen.filter(s=>s.k!=='ok');
+    el.innerHTML=`<div class="ticket"><div class="thead"><div><div class="mut">กำลังนับ Rack</div><div class="big">${esc(r)}</div><div class="mut" style="margin-top:4px">ในระบบ ${exp.length} ถุง ${kgf(exp.reduce((a,i)=>a+(+i.kg||0),0))} kg</div></div><div style="text-align:right"><div class="big">${okN}/${exp.length}</div><div class="mut">ตรงกับระบบ</div></div></div>
+     <div class="step"><span class="n">2</span><div><h3>สแกน QR ทุกถุงใน Rack นี้</h3>${scanBox('sCnt','ยิง QR ที่ถุง ทีละถุง')}<p class="mut" style="margin:6px 0 0">ถุงเหมือนกันหลายถุง สแกนทุกถุง (ถุงละ 1 ครั้ง)</p>
+      ${CN.seen.length?`<div class="cList">${CN.seen.slice(0,40).map(cntRow).join('')}</div>`:''}</div></div>
+     <div class="step"><span class="n">3</span><div><h3>ยังไม่ได้สแกน ${miss.length} ถุง</h3>${miss.length?`<div class="cList">${miss.map(i=>`<div class="cRow"><div><b>${esc(i.name)}</b> <span class="mut">${i.lot?'Lot '+esc(i.lot)+' · ':''}${kgf(i.kg)} kg${i.owner?' · '+esc(i.owner):''}</span></div></div>`).join('')}</div>`:'<div class="msg ok">สแกนครบทุกถุงในระบบแล้ว</div>'}
+      ${miss.length?'<p class="mut" style="margin:6px 0 0">หาให้ทั่ว Rack ก่อนบันทึก ถุงที่ไม่เจอจะถูกแจ้งว่า "นับไม่พบ" ให้เจ้าของตรวจ (ยังไม่ตัดยอด)</p>':''}
+      <div class="row" style="margin-top:10px"><button class="btn" id="cntOk">บันทึกผลนับ Rack ${esc(r)}</button><button class="btn sec sm" id="cntX">ยกเลิกการนับ</button></div>${probs.length?`<p class="mut" style="margin:6px 0 0">มีรายการต้องตรวจ ${probs.length} รายการ (กรอบสีส้ม/แดง)</p>`:''}</div></div></div>`}
+  H.sCntRack=v=>{const r=norm(v),known=S.items.some(i=>norm(i.loc)===r||norm(i.lastLoc)===r);const x=$('#sCntRack');if(x)x.value='';
+    if(!known&&(parseQR(v)||findItems(v).length)){toast('นี่คือ QR ของถุง สแกน QR ที่ Rack ก่อน',4000);return}
+    if(!known&&!isLoc(v)&&!confirm(`ไม่พบ Rack "${r}" ในระบบ นับ Rack นี้ต่อไหม?`))return;cntStart(v)};H.sCnt=v=>{const i=$('#sCnt');if(i)i.value='';cntScan(v)};
+  renderCntSide()}
+function cntStart(v){const r=norm(v);if(!r)return;if(!cntCan()){toast('หน้าที่ของคุณนับสต็อกไม่ได้');return}
+  if(CN.rack&&CN.rack!==r&&CN.seen.length&&!confirm(`กำลังนับ Rack ${CN.rack} อยู่ (สแกนแล้ว ${CN.seen.length} ถุง) ทิ้งผลนี้แล้วเริ่มนับ ${r}?`))return;
+  CN={rack:r,seen:[],found:[],t0:Date.now()};cnSave();if(!cntExp(r).length)toast(`Rack ${r} ไม่มีของในระบบ ถ้ามีของจริงให้สแกนเพื่อบันทึก`,4000);renderCnt();window.scrollTo(0,0);setTimeout(()=>$('#sCnt')?.focus(),30)}
+$('#cntMain').addEventListener('click',async e=>{const u=e.target.closest('[data-cundo]');
+  if(u){const s=CN.seen.find(x=>String(x.t)===u.dataset.cundo);if(s){CN.seen=CN.seen.filter(x=>x!==s);if(s.id)CN.found=CN.found.filter(x=>x!==s.id);cnSave();renderCnt()}return}
+  if(e.target.id==='cntX'){if(CN.seen.length&&!confirm('ยกเลิกการนับ Rack นี้? ผลที่สแกนไว้จะหาย'))return;CN={rack:null,seen:[],found:[]};cnSave();renderCnt();return}
+  if(e.target.id!=='cntOk')return;if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
+  const r=CN.rack,exp=cntExp(r),fd=new Set(CN.found),miss=exp.filter(i=>!fd.has(i.id)),b=e.target;
+  if(miss.length&&!b.dataset.sure){b.dataset.sure=1;b.textContent=`ยังไม่เจอ ${miss.length} ถุง กดอีกครั้งเพื่อบันทึก`;return}
+  const t=Date.now(),by=me(),ops=[],cnt=k=>CN.seen.filter(s=>s.k===k).length;
+  for(const s of CN.seen){const it=s.id&&S.items.find(x=>x.id===s.id);if(!it)continue;
+    if(s.k==='ok'&&it.status==='ในคลัง'&&norm(it.loc)===r)ops.push({col:'items',id:it.id,data:{...strip(it),cnt:t,cntBy:by,miss:undefined}});
+    if(s.k==='moved'&&it.status==='ในคลัง'){ops.push({col:'items',id:it.id,data:{...strip(it),loc:r,cnt:t,cntBy:by,miss:undefined}},L({act:'ตรวจนับ',itemId:it.id,name:it.name,lot:it.lot||'',loc:r,note:`ย้ายที่ ${it.loc||'-'} → ${r} ตามของจริง`}))}}
+  for(const it of miss)ops.push({col:'items',id:it.id,data:{...strip(it),miss:{t,by,rack:r}}},L({act:'ตรวจนับ',itemId:it.id,name:it.name,lot:it.lot||'',loc:r,note:'นับไม่พบ รอเจ้าของตรวจ'}));
+  const sum=[`ตรง ${cnt('ok')}/${exp.length}`,miss.length&&`ไม่พบ ${miss.length}`,cnt('moved')&&`ย้ายมาที่นี่ ${cnt('moved')}`,cnt('out')&&`ระบบว่าเบิกออก ${cnt('out')}`,cnt('gone')&&`ระบบว่าหมด ${cnt('gone')}`,(cnt('new')+cnt('extra'))&&`ไม่มีในระบบ ${cnt('new')+cnt('extra')}`,cnt('bad')&&`อ่านไม่ออก ${cnt('bad')}`].filter(Boolean).join(' · ');
+  const xs=CN.seen.filter(s=>['out','gone','new','extra'].includes(s.k)).map(s=>{const it=s.id&&S.items.find(x=>x.id===s.id);return (it?.name||s.name||s.code||'?')+(it?.lot?' Lot '+it.lot:'')}).slice(0,10).join(', ');
+  ops.push(L({act:'ตรวจนับ',name:`Rack ${r}`,loc:r,note:sum+(xs?' · ต้องตรวจ: '+xs:'')}));b.disabled=true;
+  try{await tx(ops);toast(`บันทึกผลนับ Rack ${r} แล้ว: ${sum}`,5000);CN={rack:null,seen:[],found:[]};cnSave();renderCnt();setTimeout(()=>$('#sCntRack')?.focus(),30)}catch(err){fail(err);b.disabled=false}});
+let cntQ='',cntF='old';
+function renderCntSide(){const el=$('#cntSide');if(!el)return;const ins=S.items.filter(i=>i.status==='ในคลัง'),racks={};
+  ins.forEach(i=>{const l=norm(i.loc);if(!l)return;const o=racks[l]||(racks[l]={r:l,n:0,kg:0,min:Infinity,max:0,un:0,by:''});o.n++;o.kg+=+i.kg||0;const ct=i.cnt||i.miss?.t;if(ct){o.min=Math.min(o.min,ct);if(ct>o.max){o.max=ct;o.by=i.cnt?i.cntBy||'':i.miss.by||''}}else o.un++});
+  const rs=Object.values(racks),day=864e5,now=Date.now(),D=30,miss=ins.filter(i=>i.miss),ed=can('owner');
+  const st=o=>o.un===o.n?'never':o.un?'part':now-o.min>D*day?'old':'ok';
+  const n=k=>rs.filter(o=>st(o)===k).length;
+  let list=rs.filter(o=>(!cntQ||o.r.includes(norm(cntQ)))&&(cntF==='all'||(cntF==='old'?st(o)!=='ok':st(o)===cntF)));
+  list.sort((a,b)=>({never:0,part:1,old:2,ok:3}[st(a)]-{never:0,part:1,old:2,ok:3}[st(b)])||(a.min===Infinity?0:a.min)-(b.min===Infinity?0:b.min)||natural(a.r,b.r));
+  el.innerHTML=`<div class="kpi" style="margin:0 0 14px"><span><b>${rs.length}</b>Rack ที่มีของ</span><span><b>${n('ok')}</b>นับแล้วใน ${D} วัน</span><span><b style="color:#a35200">${n('never')+n('part')}</b>ยังนับไม่ครบ</span><span><b style="color:${miss.length?'#b42318':'inherit'}">${miss.length}</b>ถุงนับไม่พบ</span></div>
+   ${miss.length?`<h2>ถุงที่นับไม่พบ <span class="mut" style="font-size:14px;font-weight:400">${kgf(miss.reduce((a,i)=>a+(+i.kg||0),0))} kg</span></h2><p class="mut" style="margin-top:0">${ed?'ตรวจของจริงก่อน: ถ้าเจอแล้วกด <b>เจอแล้ว</b> · ถ้าหายจริงกด <b>ตัดยอด</b> (สถานะเป็น หมด บันทึกในประวัติ)':'เจ้าของ RM/FG หรือผู้ดูแลระบบเป็นคนตรวจและตัดยอด'}</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>ถุง</th><th>Rack</th><th class="num">kg</th><th>Owner</th><th>นับไม่พบเมื่อ</th>${ed?'<th></th>':''}</tr></thead><tbody>${miss.sort((a,b)=>b.miss.t-a.miss.t).slice(0,200).map(i=>`<tr><td data-l="ถุง"><b>${esc(i.name)}</b>${i.lot?' <span class="mut">Lot '+esc(i.lot)+'</span>':''}</td><td data-l="Rack"><span class="tag">${esc(i.loc||'')}</span></td><td class="num" data-l="kg">${kgf(i.kg)}</td><td data-l="Owner">${esc(i.owner||'')}</td><td data-l="นับไม่พบเมื่อ">${cntDT(i.miss.t)} · ${esc(i.miss.by||'')}</td>${ed?`<td><div class="row" style="gap:6px;flex-wrap:nowrap"><button type="button" class="btn sec sm" data-cfound="${i.id}">เจอแล้ว</button><button type="button" class="btn sec sm" data-clost="${i.id}">ตัดยอด</button></div></td>`:''}</tr>`).join('')}</tbody></table></div>`:''}
+   <h2 style="margin-top:16px">Rack ที่ควรนับ</h2>
+   <div class="row" style="margin-bottom:8px"><input id="cntQ" placeholder="ค้นหา Rack" value="${esc(cntQ)}" style="flex:1;min-width:140px" autocomplete="off"><select id="cntF"><option value="old">ยังไม่นับ / เกิน ${D} วัน</option><option value="never">ยังไม่เคยนับ</option><option value="ok">นับแล้ว</option><option value="all">ทั้งหมด</option></select></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Rack</th><th class="num">ถุง</th><th class="num">kg</th><th>นับล่าสุด</th>${cntCan()?'<th></th>':''}</tr></thead><tbody>${list.slice(0,150).map(o=>{const s=st(o);return `<tr><td data-l="Rack"><b>${esc(o.r)}</b></td><td class="num" data-l="ถุง">${o.n}</td><td class="num" data-l="kg">${kgf(o.kg)}</td>
+     <td data-l="นับล่าสุด">${s==='never'?'<span class="st warn">ยังไม่เคยนับ</span>':s==='part'?`<span class="st warn">ยังไม่ได้นับ ${o.un} ถุง</span>`:`${s==='old'?'<span class="st warn">เกิน '+D+' วัน</span> ':''}${cntDT(o.min)}${o.by?' · '+esc(o.by):''}`}</td>${cntCan()?`<td><button type="button" class="btn sec sm" data-cstart="${esc(o.r)}">นับ</button></td>`:''}</tr>`}).join('')||`<tr><td colspan="5" class="mut">${cntF==='old'?'ทุก Rack นับครบภายใน '+D+' วันแล้ว':'ไม่พบ Rack'}</td></tr>`}</tbody></table>${list.length>150?`<p class="mut">แสดง 150 จาก ${list.length} Rack ค้นหาเพื่อดูเพิ่ม</p>`:''}</div>`;
+  $('#cntF').value=cntF;cntBadge()}
+function cntBadge(){const b=$('#cntNb');if(!b)return;const n=can('owner')?S.items.filter(i=>i.status==='ในคลัง'&&i.miss).length:0;b.hidden=!n;b.textContent=n}
+$('#cntSide').addEventListener('input',e=>{if(e.target.id==='cntQ'){cntQ=e.target.value;const p=e.target.selectionStart;renderCntSide();const q=$('#cntQ');q.focus();q.setSelectionRange(p,p)}});
+$('#cntSide').addEventListener('change',e=>{if(e.target.id==='cntF'){cntF=e.target.value;renderCntSide()}});
+$('#cntSide').addEventListener('click',async e=>{const s=e.target.closest('[data-cstart]');if(s){cntStart(s.dataset.cstart);return}
+  const f=e.target.closest('[data-cfound]'),l=e.target.closest('[data-clost]'),b=f||l;if(!b)return;const it=S.items.find(i=>i.id===(f?f.dataset.cfound:l.dataset.clost));if(!it)return;
+  if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');return}
+  if(l&&!b.dataset.sure){b.dataset.sure=1;b.textContent=`ยืนยันตัดยอด ${kgf(it.kg)} kg`;return}b.disabled=true;
+  try{if(f)await tx([{col:'items',id:it.id,data:{...strip(it),miss:undefined,cnt:Date.now(),cntBy:me()}},L({act:'ตรวจนับ',itemId:it.id,name:it.name,lot:it.lot||'',loc:it.loc,note:'เจอแล้ว (ยกเลิกนับไม่พบ)'})]);
+    else await tx([{col:'items',id:it.id,data:{...strip(it),status:'หมด',lastLoc:it.loc||'',loc:'',kg:0,lost:{t:Date.now(),by:me(),kg:+it.kg},miss:undefined}},L({act:'ตัดยอด',itemId:it.id,name:it.name,lot:it.lot||'',loc:it.loc||'',kgBefore:+it.kg,kgMove:+it.kg,kgAfter:0,note:`หาย (นับไม่พบเมื่อ ${cntDT(it.miss?.t||Date.now())})`})]);
+    toast(f?`${it.name}: เจอแล้ว`:`ตัดยอด ${it.name} ${kgf(it.kg)} kg แล้ว`)}catch(err){fail(err);b.disabled=false}});
 
 /* ---------- SDS (Safety Data Sheet) ต่อชนิด RM ----------
    ตาราง wh_sds: 1 แถวต่อ RM (key = ชื่อ RM ตัวพิมพ์ใหญ่) · ไฟล์ใน Storage bucket wh-sds (ส่วนตัว) · ตั้งค่าด้วย sds.sql
@@ -1320,7 +1407,7 @@ async function outNow(set,note,btn){const its=S.items.filter(i=>set.has(i.id)&&i
   if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');who.focus();return}
   if(!btn.dataset.sure){btn.dataset.sure=1;const x=its.filter(i=>expSt(i)==='expired').length;btn.textContent=`กดอีกครั้งเพื่อเบิก ${its.length} ถุง ${kgf(sumKg(its))} kg${x?` (หมดอายุแล้ว ${x} ถุง)`:''}`;return}
   btn.disabled=true;const t=Date.now(),kgs=sumKg(its);
-  try{await tx(its.flatMap(it=>[{col:'items',id:it.id,data:{...strip(it),status:'เบิกออก',lastLoc:it.loc,loc:'',outKg:+it.kg,outBy:me(),outT:t,outFor:note}},
+  try{await tx(its.flatMap(it=>[{col:'items',id:it.id,data:{...strip(it),status:'เบิกออก',lastLoc:it.loc,loc:'',outKg:+it.kg,outBy:me(),outT:t,outFor:note,miss:undefined}},
       L({act:'เบิก',itemId:it.id,name:it.name,lot:it.lot||'',loc:it.loc,kgBefore:+it.kg,kgMove:+it.kg,kgAfter:0,note:['เบิกเอง',expSt(it)==='expired'?'หมดอายุ '+dmy(it.exp):'',note].filter(Boolean).join(' · ')})]));
     toast(`เบิก ${its.length} ถุง ${kgf(kgs)} kg แล้ว ใช้เหลือให้คืนที่แท็บ รับเข้า / คืน`);set.clear();renderDash();renderMine()}catch(err){fail(err);btn.disabled=false;renderDash();renderMine()}}
 async function jobNow(set,note,btn){const its=S.items.filter(i=>set.has(i.id)&&i.status==='ในคลัง');if(!its.length)return;
@@ -1747,7 +1834,7 @@ function renderLog(){
   const d0=new Date();d0.setHours(0,0,0,0);const td=S.logs.filter(l=>l.t>=d0.getTime());
   const used=td.filter(l=>l.act==='คืน'||l.act==='ใช้หมด').reduce((s,l)=>s+(+l.kgMove||0),0);
   $('#today').innerHTML=`<span>วันนี้</span><span><b>${td.filter(l=>l.act==='เบิก').length}</b>ครั้งเบิก</span><span><b>${td.filter(l=>l.act==='คืน'||l.act==='ใช้หมด').length}</b>ครั้งคืน</span><span><b>${kgf(used)}</b>kg ใช้ไปจริง</span>`;
-  $('#tLog').innerHTML=`<thead><tr><th>เวลา</th><th>รายการ</th><th>ชื่อ</th><th>Lot</th><th>Location</th><th class="num">ก่อน</th><th class="num">ออก/ใช้</th><th class="num">คงเหลือ</th><th>ผู้ทำ</th><th>หมายเหตุ</th></tr></thead><tbody>${rows.length?rows.map(l=>`<tr><td style="white-space:nowrap">${hm(l.t)}</td><td><span class="st ${l.act==='คืน'||l.act==='รับเข้า'?'in':l.act==='เบิก'?'out':'zero'}">${esc(l.act)}</span></td><td><b>${esc(l.name)}</b></td><td>${esc(l.lot)}</td><td>${l.loc?`<span class="tag">${esc(l.loc)}</span>`:''}</td><td class="num">${kgf(l.kgBefore)}</td><td class="num">${kgf(l.kgMove)}</td><td class="num">${kgf(l.kgAfter)}</td><td>${esc(l.by)}</td><td>${esc(l.note)}</td></tr>`).join(''):`<tr><td colspan="10" class="mut">ยังไม่มีประวัติ</td></tr>`}</tbody>`;
+  $('#tLog').innerHTML=`<thead><tr><th>เวลา</th><th>รายการ</th><th>ชื่อ</th><th>Lot</th><th>Location</th><th class="num">ก่อน</th><th class="num">ออก/ใช้</th><th class="num">คงเหลือ</th><th>ผู้ทำ</th><th>หมายเหตุ</th></tr></thead><tbody>${rows.length?rows.map(l=>`<tr><td style="white-space:nowrap">${hm(l.t)}</td><td><span class="st ${l.act==='คืน'||l.act==='รับเข้า'?'in':l.act==='เบิก'?'out':'zero'}">${esc(l.act)}</span></td><td><b>${esc(l.name)}</b></td><td>${esc(l.lot)}</td><td>${l.loc?`<span class="tag">${esc(l.loc)}</span>`:''}</td><td class="num">${l.kgBefore==null?'':kgf(l.kgBefore)}</td><td class="num">${l.kgMove==null?'':kgf(l.kgMove)}</td><td class="num">${l.kgAfter==null?'':kgf(l.kgAfter)}</td><td>${esc(l.by)}</td><td>${esc(l.note)}</td></tr>`).join(''):`<tr><td colspan="10" class="mut">ยังไม่มีประวัติ</td></tr>`}</tbody>`;
 }
 ['#lq','#lAct'].forEach(s=>$(s).addEventListener('input',renderLog));
 
@@ -1935,7 +2022,7 @@ $('#uList').addEventListener('click',async e=>{const b=e.target.closest('[data-u
 let ROLE='owner';
 function showView(v){const b=document.querySelector(`#nav [data-v="${v}"]`);document.body.dataset.v=v;document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   if(b){let g=b;while(g&&!g.classList.contains('side-g'))g=g.previousElementSibling;$('#crG').textContent=g?.textContent||'';$('#crV').textContent=b.querySelector('span').textContent}
-  if(v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(v==='ai')renderChat();if(v==='stk')renderStk();if(v==='clr')showCMode();if(v==='users')renderUsers();if(v==='sds')renderSds();
+  if(v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(v==='ai')renderChat();if(v==='stk')renderStk();if(v==='clr')showCMode();if(v==='users')renderUsers();if(v==='sds')renderSds();if(v==='cnt'){renderCnt();setTimeout(()=>$(CN.rack?'#sCnt':'#sCntRack')?.focus(),30)}
   if(v==='mine')renderMine();if(v==='find')renderFind();if(v==='task'){renderTask();setTimeout(()=>{if(matchMedia('(min-width:761px)').matches)$('#tQ')?.focus()},30)}lss('whView_'+ROLE,v);window.scrollTo(0,0)}
 function setRole(r,keepView){ROLE=r;document.body.dataset.role=r;lss('whRole',r);$('#roleSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));
   const adm=ME?.role==='admin';document.querySelectorAll('#nav button').forEach(b=>{const rs=b.dataset.r.split(' ');b.hidden=!(rs.includes(r)||(adm&&rs.includes('admin')))});$('#navScan').hidden=r!=='assistant'||adm;
@@ -1948,7 +2035,7 @@ $('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-role]
 function setMe(u){ME=u;document.body.dataset.me=u.role;who.value=(u.name||u.email.split('@')[0]).trim();$('#meChip').textContent=`${who.value} · ${ROLE_TH[u.role]||u.role}`;$('#meChip').title=u.email||'';
   $('#meChip').classList.toggle('tap',u.role==='assistant');if(u.role==='assistant'&&!helperOk())setTimeout(askHelper,50);
   const r=u.role==='admin'?(lsg('whRole')||'owner'):u.role;setRole(['owner','staff','assistant'].includes(r)?r:'owner')}
-function renderAll(){if($('#v-sds')?.classList.contains('on'))renderSds();sdsBadge();renderDash();renderMine();renderFind();renderTask();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
+function renderAll(){if($('#v-sds')?.classList.contains('on'))renderSds();sdsBadge();if($('#v-cnt')?.classList.contains('on')&&!document.activeElement?.matches?.('#cntQ'))renderCnt();else cntBadge();renderDash();renderMine();renderFind();renderTask();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
   if(P.jobId&&!S.jobs.some(j=>j.id===P.jobId&&j.state==='รอเบิก')){Object.assign(P,{jobId:null,rack:null,item:null});renderPick()}
   if(!$('#pickMain').innerHTML)renderPick();if(!$('#retMain').innerHTML)renderRet()}
 renderChat();
