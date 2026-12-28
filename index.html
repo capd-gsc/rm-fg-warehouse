@@ -622,7 +622,9 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
       <div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2 style="margin:0">SDS (Safety Data Sheet) ของ RM</h2><p class="mut" style="margin:4px 0 0">1 RM = 1 SDS ใช้กับทุกถุงของ RM ตัวนั้น · ติ๊ก "ต้องมี SDS" ให้ RM ที่เป็นสารเคมี/อันตราย แล้วอัปโหลดไฟล์ PDF</p></div>
         <div class="row sdsEd"><button type="button" class="btn sec sm" id="sdsBulk">อัปโหลดหลายไฟล์ (ชื่อไฟล์ = ชื่อ RM)</button></div></div>
       <div class="kpi" id="sdsK" style="margin:12px 0"></div>
-      <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)"><input id="sdsQ" placeholder="ค้นหา ชื่อ RM / Ishida / Type" aria-label="ค้นหา SDS"><select id="sdsF" aria-label="กรอง"><option value="">ทุก RM</option><option value="need">ต้องมี SDS</option><option value="none" selected>ต้องมี แต่ยังไม่มีไฟล์</option><option value="old">SDS เกินอายุ</option><option value="ok">มี SDS แล้ว</option><option value="instock">มีของในคลัง</option></select>
+      <div class="phG" id="sdsHzF" style="margin:0 0 10px"></div>
+      <div id="sdsHzSum"></div>
+      <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)"><input id="sdsQ" placeholder="ค้นหา ชื่อ RM / Ishida / Type / อันตราย เช่น ไวไฟ" aria-label="ค้นหา SDS"><select id="sdsF" aria-label="กรอง"><option value="">ทุก RM</option><option value="need">ต้องมี SDS</option><option value="none" selected>ต้องมี แต่ยังไม่มีไฟล์</option><option value="old">SDS เกินอายุ</option><option value="ok">มี SDS แล้ว</option><option value="instock">มีของในคลัง</option></select>
         <div class="row sdsEd"><select id="sdsType" aria-label="Type"><option value="">ติ๊กต้องมี SDS ทั้ง Type…</option></select></div></div>
       <div class="scroll"><table class="stack" id="tSds"></table></div>
     </div>
@@ -1048,20 +1050,25 @@ async function sdsOpen(key){const r=SD.get(key);if(!r?.path){if(sdsCan())openSds
   if(w)w.location=data.signedUrl;else location.href=data.signedUrl}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sdsv]');if(!b)return;e.preventDefault();e.stopPropagation();sdsOpen(b.dataset.sdsv)},true);
 function sdsRows(){const by=new Map();
-  S.items.filter(i=>i.cat==='RM'&&i.name&&i.status!=='ทิ้งแล้ว').forEach(i=>{const k=norm(i.name);const o=by.get(k)||{key:k,name:i.name,ishida:'',type:'',kg:0,n:0};if(!o.ishida&&i.ishida)o.ishida=i.ishida;if(!o.type&&i.type)o.type=i.type;if(i.status==='ในคลัง'){o.kg+=+i.kg||0;o.n++}by.set(k,o)});
-  for(const r of SD.values())if(!by.has(r.key))by.set(r.key,{key:r.key,name:r.name,ishida:'',type:'',kg:0,n:0});return [...by.values()]}
+  S.items.filter(i=>i.cat==='RM'&&i.name&&i.status!=='ทิ้งแล้ว').forEach(i=>{const k=norm(i.name);const o=by.get(k)||{key:k,name:i.name,ishida:'',type:'',kg:0,n:0,locs:{}};if(!o.ishida&&i.ishida)o.ishida=i.ishida;if(!o.type&&i.type)o.type=i.type;if(i.status==='ในคลัง'){o.kg+=+i.kg||0;o.n++;if(i.loc)o.locs[i.loc]=(o.locs[i.loc]||0)+(+i.kg||0)}by.set(k,o)});
+  for(const r of SD.values())if(!by.has(r.key))by.set(r.key,{key:r.key,name:r.name,ishida:'',type:'',kg:0,n:0,locs:{}});return [...by.values()]}
+let sdsHzSel='';
+$('#sdsHzF').addEventListener('click',e=>{const b=e.target.closest('[data-hzf]');if(!b)return;sdsHzSel=sdsHzSel===b.dataset.hzf?'':b.dataset.hzf;if(sdsHzSel)$('#sdsF').value='';renderSds()});
 function sdsBadge(){const n=sdsRows().filter(o=>o.n&&sdsState(o.name)==='none').length;const b=$('#sdsNb');if(b){b.hidden=!n;b.textContent=n}}
-function renderSds(){const all=sdsRows(),q=norm($('#sdsQ').value),f=$('#sdsF').value;
+function renderSds(){const all=sdsRows(),q=norm($('#sdsQ').value),f=$('#sdsF').value,hzOf=o=>sdsOf(o.name)?.hz||[];
+  $('#sdsHzF').innerHTML='<span class="mut">หาตามอันตราย:</span>'+HZ.map(([k,ic,t])=>{const n=all.filter(o=>hzOf(o).includes(k)).length;return `<button type="button" class="btn ${sdsHzSel===k?'':'sec'} sm" data-hzf="${k}" ${n?'':'disabled'}>${ic} ${t} ${n}</button>`}).join('');
   const st=o=>sdsState(o.name),cnt=x=>all.filter(o=>st(o)===x).length,need=all.filter(o=>sdsOf(o.name)?.need||sdsOf(o.name)?.path).length;
   $('#sdsK').innerHTML=SDS_ERR?`<div class="msg bad">${SDS_ERR}</div>`:`<span><b>${all.length}</b>RM ทั้งหมด</span><span><b>${need}</b>ต้องมี SDS</span><span><b>${cnt('ok')}</b>มี SDS แล้ว</span><span><b style="color:#a35200">${cnt('none')}</b>ยังไม่มีไฟล์</span><span><b style="color:#a35200">${cnt('old')}</b>เกิน ${CR.sdsY||3} ปี</span>`;
   const ts=[...new Set(all.map(o=>o.type).filter(Boolean))].sort();const sel=$('#sdsType');if(sel.options.length-1!==ts.length)sel.innerHTML='<option value="">ติ๊กต้องมี SDS ทั้ง Type…</option>'+ts.map(t=>`<option>${esc(t)}</option>`).join('');
-  let rows=all.filter(o=>(!q||[o.name,o.ishida,o.type].some(v=>norm(v).includes(q)))&&(!f||(f==='need'?(sdsOf(o.name)?.need||sdsOf(o.name)?.path):f==='instock'?o.n>0:st(o)===f)));
+  let rows=all.filter(o=>(!sdsHzSel||hzOf(o).includes(sdsHzSel))&&(!q||[o.name,o.ishida,o.type,sdsHzTxt(o.name)].some(v=>norm(v).includes(q)))&&(!f||(f==='need'?(sdsOf(o.name)?.need||sdsOf(o.name)?.path):f==='instock'?o.n>0:st(o)===f)));
   rows.sort((a,b)=>(b.n>0)-(a.n>0)||natural(a.name,b.name));const ed=sdsCan();
-  $('#tSds').innerHTML=`<thead><tr><th>RM</th><th>Ishida</th><th>Type</th><th class="num">ในคลัง</th><th>ต้องมี SDS</th><th>อันตราย</th><th>SDS</th><th></th></tr></thead><tbody>${rows.slice(0,400).map(o=>{const r=sdsOf(o.name);return `<tr>
-   <td data-l="RM"><b>${esc(o.name)}</b></td><td data-l="Ishida">${esc(o.ishida||'')}</td><td data-l="Type">${esc(o.type||'')}</td><td class="num" data-l="ในคลัง">${o.n?`${kgf(o.kg)} kg · ${o.n} ถุง`:'<span class="mut">ไม่มี</span>'}</td>
+  {const h=HZM[sdsHzSel],ins=rows.filter(o=>o.n),racks={};ins.forEach(o=>Object.entries(o.locs).forEach(([l,kg])=>racks[l]=(racks[l]||0)+kg));const rl=Object.entries(racks).sort((a,b)=>b[1]-a[1]);
+   $('#sdsHzSum').innerHTML=h?`<div class="msg" style="margin:0 0 10px"><b>${h[1]} ${h[2]}</b>: ${rows.length} RM · มีของในคลัง ${ins.length} RM รวม <b>${kgf(ins.reduce((a,o)=>a+o.kg,0))} kg</b> ใน ${rl.length} Rack${rl.length?`<br><span class="mut">เก็บที่:</span> ${rl.slice(0,30).map(([l,kg])=>`<span class="tag">${esc(l)}</span> ${kgf(kg)} kg`).join(' · ')}${rl.length>30?' …':''}`:''}</div>`:''}
+  $('#tSds').innerHTML=`<thead><tr><th>RM</th><th>Ishida</th><th>Type</th><th class="num">ในคลัง</th><th>Rack</th><th>ต้องมี SDS</th><th>อันตราย</th><th>SDS</th><th></th></tr></thead><tbody>${rows.slice(0,400).map(o=>{const r=sdsOf(o.name);return `<tr>
+   <td data-l="RM"><b>${esc(o.name)}</b></td><td data-l="Ishida">${esc(o.ishida||'')}</td><td data-l="Type">${esc(o.type||'')}</td><td class="num" data-l="ในคลัง">${o.n?`${kgf(o.kg)} kg · ${o.n} ถุง`:'<span class="mut">ไม่มี</span>'}</td><td data-l="Rack">${Object.keys(o.locs).slice(0,3).map(l=>`<span class="tag">${esc(l)}</span>`).join(' ')}${Object.keys(o.locs).length>3?' …':''}</td>
    <td data-l="ต้องมี SDS">${ed?`<input type="checkbox" data-sdsneed="${esc(o.key)}" data-n="${esc(o.name)}" ${r?.need?'checked':''} aria-label="ต้องมี SDS">`:r?.need?'ต้องมี':''}</td>
    <td data-l="อันตราย">${sdsHzIco(r)}</td><td data-l="SDS">${sdsTag(o.name,true)}</td>
-   <td>${ed?`<button type="button" class="btn sec sm" data-sdsed="${esc(o.key)}" data-n="${esc(o.name)}">${r?.path?'แก้ / เปลี่ยนไฟล์':'อัปโหลด SDS'}</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="8" class="mut">ไม่พบ RM ตามเงื่อนไข</td></tr>'}</tbody>${rows.length>400?`<caption class="mut">แสดง 400 จาก ${rows.length} รายการ ค้นหาเพื่อดูเพิ่ม</caption>`:''}`;
+   <td>${ed?`<button type="button" class="btn sec sm" data-sdsed="${esc(o.key)}" data-n="${esc(o.name)}">${r?.path?'แก้ / เปลี่ยนไฟล์':'อัปโหลด SDS'}</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="9" class="mut">ไม่พบ RM ตามเงื่อนไข</td></tr>'}</tbody>${rows.length>400?`<caption class="mut">แสดง 400 จาก ${rows.length} รายการ ค้นหาเพื่อดูเพิ่ม</caption>`:''}`;
   sdsBadge()}
 ['sdsQ','sdsF'].forEach(id=>$('#'+id).addEventListener('input',renderSds));
 $('#tSds').addEventListener('change',async e=>{const c=e.target.closest('[data-sdsneed]');if(!c)return;const r=sdsOf(c.dataset.n)||{};
@@ -1156,7 +1163,7 @@ function dMatch(){const raw=$('#dQ').value.trim(),q=parseQR(raw),ow=$('#dOwn').v
   let base=S.items.filter(i=>i.status==='ในคลัง'||i.status==='เบิกออก');
   if(dCat)base=base.filter(i=>i.cat===dCat);if(ow)base=base.filter(i=>own(i)===(ow==='-'?'':ow));if(dOld)base=base.filter(i=>i.status==='ในคลัง'&&isOld(i));if(dExp)base=base.filter(i=>i.status==='ในคลัง'&&expSt(i));
   if(raw){if(q&&(q.lot||q.ishida)){const ids=new Set(findItems(raw).map(i=>i.id));base=base.filter(i=>ids.has(i.id))}
-    else{const tk=norm(raw).split(/\s+/).filter(Boolean);base=base.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.owner,i.list,i.loc,i.lastLoc,i.doc,i.type,i.remark].map(norm).join(' ');return tk.every(t=>h.includes(t))})}}
+    else{const tk=norm(raw).split(/\s+/).filter(Boolean);base=base.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.owner,i.list,i.loc,i.lastLoc,i.doc,i.type,i.remark,sdsHzTxt(i.name)].map(norm).join(' ');return tk.every(t=>h.includes(t))})}}
   return{list:base,active:!!(raw||dCat||ow||dOld||dExp)}}
 function rackState(k,kg){const fl=fgLocs(),cap=fl.has(k)?fl.cap(k):0;if(!cap)return{st:'none',cap:0};const r=kg/cap;return{st:r>1.0001?'over':r>=.8?'warn':'ok',cap,r}}
 const actCls=a=>/เบิก/.test(a)&&!/แก้/.test(a)?'o':/คืน|รับเข้า/.test(a)?'i':/ทิ้ง|หมด|ลบ/.test(a)?'x':'';
@@ -1305,7 +1312,7 @@ const fgLocs=()=>{const rs=String(CR.locs||'').split(',').map(x=>x.trim()).filte
 const own=i=>norm(i.list||i.owner||'');
 function rackLoad(){const by={};S.items.filter(i=>i.status==='ในคลัง'&&i.loc).forEach(i=>{const k=norm(i.loc);(by[k]=by[k]||{n:0,kg:0,names:new Set()});by[k].n++;by[k].kg+=+i.kg||0;by[k].names.add(i.name)});return by}
 function stockRows(){const q=norm($('#q').value),c=$('#fCat').value,s=$('#fSt').value,o=$('#fOwn').value;
-  return S.items.filter(i=>(!c||i.cat===c)&&(!s||i.status===s)&&(!o||own(i)===o)&&(!rackSel||norm(i.loc)===rackSel)&&(!q||[i.name,i.lot,i.loc,i.lastLoc,i.ishida,i.type,i.owner,i.list,i.remark,i.qr,i.doc,i.color].some(v=>norm(v).includes(q))))
+  return S.items.filter(i=>(!c||i.cat===c)&&(!s||i.status===s)&&(!o||own(i)===o)&&(!rackSel||norm(i.loc)===rackSel)&&(!q||[i.name,i.lot,i.loc,i.lastLoc,i.ishida,i.type,i.owner,i.list,i.remark,i.qr,i.doc,i.color,sdsHzTxt(i.name)].some(v=>norm(v).includes(q))))
    .sort((a,b)=>natural(a.loc||'~'+(a.lastLoc||''),b.loc||'~'+(b.lastLoc||''))||natural(a.name||'',b.name||''))}
 function renderStock(){
   const by=rackLoad(),fl=fgLocs();
@@ -1724,7 +1731,7 @@ function renderMine(){if(!$('#v-mine').classList.contains('on'))return;
   // list
   const exs=inS.filter(expSt).sort(byExp);
   let rows=all;if(mF==='old')rows=old;else if(mF==='exp')rows=exs;else if(mF==='out')rows=all.filter(i=>i.status==='เบิกออก');else if(mF==='wait')rows=all.filter(i=>pend.has(i.id)||jw.has(i.id));
-  if(q){const qq=parseQR(q);if(qq&&(qq.lot||qq.ishida)){const ids=new Set(findItems(q).map(i=>i.id));rows=rows.filter(i=>ids.has(i.id))}else{const tk=norm(q).split(/\s+/);rows=rows.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.loc,i.lastLoc,i.doc,i.type,i.remark].map(norm).join(' ');return tk.every(t=>h.includes(t))})}}
+  if(q){const qq=parseQR(q);if(qq&&(qq.lot||qq.ishida)){const ids=new Set(findItems(q).map(i=>i.id));rows=rows.filter(i=>ids.has(i.id))}else{const tk=norm(q).split(/\s+/);rows=rows.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.loc,i.lastLoc,i.doc,i.type,i.remark,sdsHzTxt(i.name)].map(norm).join(' ');return tk.every(t=>h.includes(t))})}}
   rows=rows.slice().sort(mF==='exp'?byExp:(a,b)=>natural(a.loc||'￿',b.loc||'￿')||natural(a.name||'',b.name||''));
   const nW=all.filter(i=>pend.has(i.id)||jw.has(i.id)).length,nO=all.filter(i=>i.status==='เบิกออก').length;
   $('#mChips').innerHTML=[['all','ทั้งหมด',all.length],['old','เก็บนาน',old.length],['exp','ใกล้ / หมดอายุ',exs.length],['wait','รอเบิก / รอเคลียร์',nW],['out','เบิกออกอยู่',nO]].map(([k,t,n])=>`<button type="button" data-mo="${k}" aria-pressed="${mF===k}">${t} <b>${n}</b></button>`).join('');
@@ -1769,7 +1776,7 @@ function renderFind(){if(!$('#v-find').classList.contains('on'))return;
   const raw=$('#fQ').value.trim(),pend=pendingIds(),jw=jobWant();let rows=[];
   if(raw){const q=parseQR(raw);let base=S.items.filter(i=>i.status==='ในคลัง'||i.status==='เบิกออก');if(fCat)base=base.filter(i=>i.cat===fCat);
     if(q&&(q.lot||q.ishida)){const ids=new Set(findItems(raw).map(i=>i.id));rows=base.filter(i=>ids.has(i.id))}
-    else{const tk=norm(raw).split(/\s+/);rows=base.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.owner,i.list,i.loc,i.doc,i.type,i.remark].map(norm).join(' ');return tk.every(t=>h.includes(t))})}
+    else{const tk=norm(raw).split(/\s+/);rows=base.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.owner,i.list,i.loc,i.doc,i.type,i.remark,sdsHzTxt(i.name)].map(norm).join(' ');return tk.every(t=>h.includes(t))})}
     rows.sort((a,b)=>(a.status==='เบิกออก')-(b.status==='เบิกออก')||natural(a.name||'',b.name||'')||byUse(a,b))}
   const first=new Set();const fifo=new Set();rows.forEach(i=>{const k=norm(i.name)+'|'+i.cat;if(i.status==='ในคลัง'&&expSt(i)!=='expired'&&!first.has(k)){first.add(k);fifo.add(i.id)}});
   const ok=i=>i.status==='ในคลัง'&&!pend.has(i.id)&&!jw.has(i.id);if(fSel&&!S.items.some(i=>i.id===fSel&&ok(i)))fSel=null;
