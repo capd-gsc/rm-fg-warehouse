@@ -353,7 +353,7 @@ header #themeT,header #logout{display:grid;place-items:center;width:38px;height:
 body:not([data-me=admin]) #kRecv{display:none!important}.pcNote{display:none}
 @media(max-width:760px){body:not([data-me=admin]) #nav [data-v=stk]{display:none!important}body:not([data-me=admin]) #v-stk .pcNote{display:block}body:not([data-me=admin]) #v-stk>:not(.pcNote){display:none!important}}
 .phG{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.phT{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #d0d5dd;cursor:pointer;display:block;background:#f2f4f7}.phF{margin:0;display:grid;gap:2px;font-size:11px;max-width:96px}.lnk{background:none;border:0;padding:0;color:#c0392b;cursor:pointer;font:inherit;text-decoration:underline}
-.sdsT{display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap;cursor:pointer;background:none;font-family:inherit}.sdsT.ok{color:#1e7b4f;border-color:#9fd6b9;background:#eefaf3}.sdsT.no{color:#a35200;border-color:#f3c48b;background:#fff5e8}.sdsT.old{color:#a35200;border-color:#f3c48b;background:#fff5e8}.hz{font-size:12px;color:#b42318;font-weight:600}
+.sdsT{display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap;cursor:pointer;background:none;font-family:inherit}.sdsT.ok{color:#1e7b4f;border-color:#9fd6b9;background:#eefaf3}.sdsT.no{color:#a35200;border-color:#f3c48b;background:#fff5e8}.sdsT.old{color:#a35200;border-color:#f3c48b;background:#fff5e8}.hz{font-size:12px;color:#b42318;font-weight:600}.hzAuto{outline:2px solid #2e90fa;background:#eff8ff}.saB{padding:10px 12px;border-radius:10px;background:#f2f4f7;white-space:pre-wrap;line-height:1.55}.saB.q{background:#eff8ff;justify-self:end;max-width:85%}.saS{display:grid;gap:6px}.saS dt{font-weight:700;margin-top:4px}.saS dd{margin:0;white-space:pre-wrap}
 body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -663,15 +663,25 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
 <datalist id="names"></datalist><datalist id="locs"></datalist>
 <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
 <input type="file" id="phFile" accept="image/*" multiple hidden>
-<input type="file" id="sdsFile" accept="application/pdf,image/*" hidden><input type="file" id="sdsFiles" accept="application/pdf" multiple hidden>
+<input type="file" id="sdsFile" accept="application/pdf,image/*" hidden><input type="file" id="sdsFiles" accept="application/pdf,image/*" multiple hidden>
 <dialog id="sdsDlg"><form method="dialog" id="sdsForm" style="padding:18px;display:grid;gap:12px;min-width:min(520px,92vw)">
   <h2 style="margin:0" id="sdsT">SDS</h2><div class="mut" id="sdsSub"></div>
   <label class="ck"><input type="checkbox" id="sdsNeed"> RM นี้ <b>ต้องมี SDS</b> (สารเคมี / มีอันตราย)</label>
   <div><div style="font-weight:600;margin-bottom:6px">ประเภทอันตราย (GHS)</div><div class="phG" id="sdsHz"></div></div>
   <div class="f"><div><label for="sdsIss">วันที่ออก SDS (Revision date)</label><input id="sdsIss" type="date"></div><div><label for="sdsSup">ผู้ผลิต / ผู้ขาย</label><input id="sdsSup" autocomplete="off"></div></div>
   <div id="sdsCur"></div>
-  <div class="row"><button type="button" class="btn sec sm" id="sdsPick">เลือกไฟล์ SDS (PDF)</button><span class="mut" id="sdsPicked"></span></div>
+  <div class="row"><button type="button" class="btn sec sm" id="sdsPick">เลือกไฟล์ SDS (PDF / รูปสแกน)</button><span class="mut" id="sdsPicked"></span><button type="button" class="btn sec sm" id="sdsReread" hidden>อ่านข้อมูลจากไฟล์นี้อัตโนมัติ</button><button type="button" class="btn sec sm" id="sdsAiBtn" hidden>🤖 AI สรุป / ถาม</button></div>
+  <div id="sdsAuto" aria-live="polite"></div>
   <div class="row" style="justify-content:space-between"><button type="button" class="btn sec sm" id="sdsRm">ลบไฟล์ SDS</button><div class="row"><button type="button" class="btn sec" id="sdsCancel">ปิด</button><button type="button" class="btn" id="sdsSave">บันทึก</button></div></div>
+</form></dialog>
+<dialog id="saDlg"><form method="dialog" style="padding:18px;display:grid;gap:12px;width:min(680px,94vw)">
+  <h2 style="margin:0" id="saT">🤖 AI อ่าน SDS</h2>
+  <div class="msg" style="margin:0">AI อาจตอบผิดได้ ใช้ประกอบการทำงานเท่านั้น ตรวจกับไฟล์ SDS จริงทุกครั้ง · เหตุฉุกเฉินให้ทำตามขั้นตอนของโรงงานและแจ้งหัวหน้าทันที</div>
+  <div id="saSum"></div>
+  <div class="row"><button type="button" class="btn sec sm sdsEd" id="saSumBtn">สรุปด้วย AI</button><button type="button" class="btn sec sm sdsEd" id="saApply" hidden>ใช้ข้อมูลอันตรายจาก AI</button><button type="button" class="btn sec sm" id="saOpen">เปิดไฟล์ SDS</button></div>
+  <div id="saChat" style="display:grid;gap:8px;max-height:42vh;overflow:auto"></div>
+  <div class="row"><input id="saQ" placeholder="ถามจาก SDS นี้ เช่น ต้องใส่ถุงมืออะไร · ถ้าหกต้องทำยังไง · เก็บใกล้อะไรไม่ได้" style="flex:1;min-width:200px" maxlength="500" autocomplete="off"><button type="button" class="btn" id="saAsk">ถาม</button></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn sec">ปิด</button></div>
 </form></dialog>
 <dialog id="dlg"><form method="dialog" id="dlgF">
   <h2 id="dlgT" style="margin:0">แก้ไขถุง</h2>
@@ -1038,8 +1048,12 @@ async function loadSds(){if(!sb){return}try{const {data,error}=await sb.from('wh
 let SDS_ERR='';
 const saveSdsLocal=()=>{try{localStorage.setItem('whSds',JSON.stringify([...SD.values()]))}catch(e){}};
 async function sdsPut(row){row={...row,key:norm(row.name),by:me()||'-'};
-  if(!sb){row.updated_at=new Date().toISOString();SD.set(row.key,row);saveSdsLocal();schedule();return row}
-  const {data,error}=await sb.from('wh_sds').upsert(row,{onConflict:'key'}).select().single();if(error)throw error;SD.set(data.key,data);schedule();return data}
+  if(!sb){row={...SD.get(row.key),...row,updated_at:new Date().toISOString()};SD.set(row.key,row);saveSdsLocal();schedule();return row}
+  if(SDS_OLDCOL)SDS_OLDCOL.forEach(k=>delete row[k]);
+  let {data,error}=await sb.from('wh_sds').upsert(row,{onConflict:'key'}).select().single();
+  if(error&&/'(hcodes|ai)' column/i.test(error.message||'')){SDS_OLDCOL=['hcodes','ai'];SDS_OLDCOL.forEach(k=>delete row[k]);({data,error}=await sb.from('wh_sds').upsert(row,{onConflict:'key'}).select().single())}
+  if(error)throw error;SD.set(data.key,data);schedule();return data}
+let SDS_OLDCOL=null;
 async function sdsUpload(name,f){const ext=(f.name.match(/\.(pdf|png|jpe?g|webp)$/i)||['','pdf'])[1].toLowerCase(),path=`${uid()}.${ext}`;
   if(f.size>10*1024*1024)throw stop('ไฟล์ใหญ่เกิน 10 MB');
   if(!sb){SDF[path]=URL.createObjectURL(f);return path}
@@ -1068,13 +1082,13 @@ function renderSds(){const all=sdsRows(),q=norm($('#sdsQ').value),f=$('#sdsF').v
    <td data-l="RM"><b>${esc(o.name)}</b></td><td data-l="Ishida">${esc(o.ishida||'')}</td><td data-l="Type">${esc(o.type||'')}</td><td class="num" data-l="ในคลัง">${o.n?`${kgf(o.kg)} kg · ${o.n} ถุง`:'<span class="mut">ไม่มี</span>'}</td><td data-l="Rack">${Object.keys(o.locs).slice(0,3).map(l=>`<span class="tag">${esc(l)}</span>`).join(' ')}${Object.keys(o.locs).length>3?' …':''}</td>
    <td data-l="ต้องมี SDS">${ed?`<input type="checkbox" data-sdsneed="${esc(o.key)}" data-n="${esc(o.name)}" ${r?.need?'checked':''} aria-label="ต้องมี SDS">`:r?.need?'ต้องมี':''}</td>
    <td data-l="อันตราย">${sdsHzIco(r)}</td><td data-l="SDS">${sdsTag(o.name,true)}</td>
-   <td>${ed?`<button type="button" class="btn sec sm" data-sdsed="${esc(o.key)}" data-n="${esc(o.name)}">${r?.path?'แก้ / เปลี่ยนไฟล์':'อัปโหลด SDS'}</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="9" class="mut">ไม่พบ RM ตามเงื่อนไข</td></tr>'}</tbody>${rows.length>400?`<caption class="mut">แสดง 400 จาก ${rows.length} รายการ ค้นหาเพื่อดูเพิ่ม</caption>`:''}`;
+   <td><div class="row" style="gap:6px;flex-wrap:nowrap">${r?.path?`<button type="button" class="btn sec sm" data-sdsai="${esc(o.key)}" title="ให้ AI สรุปและตอบคำถามจาก SDS">🤖 ถาม AI</button>`:''}${ed?`<button type="button" class="btn sec sm" data-sdsed="${esc(o.key)}" data-n="${esc(o.name)}">${r?.path?'แก้ / เปลี่ยนไฟล์':'อัปโหลด SDS'}</button>`:''}</div></td></tr>`}).join('')||'<tr><td colspan="9" class="mut">ไม่พบ RM ตามเงื่อนไข</td></tr>'}</tbody>${rows.length>400?`<caption class="mut">แสดง 400 จาก ${rows.length} รายการ ค้นหาเพื่อดูเพิ่ม</caption>`:''}`;
   sdsBadge()}
 ['sdsQ','sdsF'].forEach(id=>$('#'+id).addEventListener('input',renderSds));
 $('#tSds').addEventListener('change',async e=>{const c=e.target.closest('[data-sdsneed]');if(!c)return;const r=sdsOf(c.dataset.n)||{};
   try{await sdsPut({...strip0(r),name:r.name||c.dataset.n,need:c.checked});toast(c.checked?`${c.dataset.n}: ต้องมี SDS`:`${c.dataset.n}: ไม่ต้องมี SDS`)}catch(err){c.checked=!c.checked;toast('บันทึกไม่ได้ '+sdsErr(err))}});
 $('#tSds').addEventListener('click',e=>{const b=e.target.closest('[data-sdsed]');if(b)openSds(b.dataset.sdsed,b.dataset.n)});
-const strip0=r=>{const c={...r};['updated_at','acct','by','key'].forEach(k=>delete c[k]);return c};
+const strip0=r=>{const c={...r};['updated_at','acct','by','key','ai'].forEach(k=>delete c[k]);return c};
 const sdsErr=e=>/wh_sds|relation|does not exist|schema cache|Bucket not found/i.test(e?.message||'')?'(ยังไม่ได้เปิดใช้ SDS ให้ผู้ดูแลรัน sds.sql)':/row-level|policy|Unauthorized|403/i.test(e?.message||'')?'(เฉพาะเจ้าของ RM/FG หรือผู้ดูแลระบบ)':e?.user?e.message:'';
 $('#sdsType').addEventListener('change',async e=>{const t=e.target.value;if(!t)return;const rs=sdsRows().filter(o=>norm(o.type)===norm(t)&&!sdsOf(o.name)?.need);e.target.value='';
   if(!rs.length){toast(`RM Type ${t} ติ๊กต้องมี SDS ครบแล้ว`);return}if(!confirm(`ติ๊ก "ต้องมี SDS" ให้ RM Type ${t} อีก ${rs.length} ตัว?`))return;
@@ -1085,13 +1099,14 @@ function openSds(key,name){sdsKey=key;sdsNewFile=null;const r=SD.get(key)||{},o=
   $('#sdsNeed').checked=r.need??true;$('#sdsIss').value=r.issued||'';$('#sdsSup').value=r.sup||'';
   $('#sdsHz').innerHTML=HZ.map(([k,ic,t])=>`<label class="ck" style="border:1px solid #d0d5dd;border-radius:8px;padding:4px 8px"><input type="checkbox" value="${k}" ${(r.hz||[]).includes(k)?'checked':''}> ${ic} ${t}</label>`).join('');
   $('#sdsCur').innerHTML=r.path?`<div class="row"><span>ไฟล์ปัจจุบัน:</span>${sdsTag(nm,true)}${r.fname?` <span class="mut">${esc(r.fname)}</span>`:''}</div>`:'<span class="mut">ยังไม่มีไฟล์ SDS</span>';
-  $('#sdsPicked').textContent='';$('#sdsRm').hidden=!r.path;delete $('#sdsRm').dataset.sure;$('#sdsRm').textContent='ลบไฟล์ SDS';$('#sdsDlg').showModal()}
+  $('#sdsPicked').textContent='';sdsAutoRun++;sdsLast=null;$('#sdsAuto').innerHTML='';$('#sdsReread').hidden=!r.path;$('#sdsAiBtn').hidden=!r.path;$('#sdsRm').hidden=!r.path;delete $('#sdsRm').dataset.sure;$('#sdsRm').textContent='ลบไฟล์ SDS';$('#sdsDlg').showModal()}
 $('#sdsCancel').addEventListener('click',()=>$('#sdsDlg').close());
 $('#sdsPick').addEventListener('click',()=>{const f=$('#sdsFile');f.value='';f.click()});
-$('#sdsFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;sdsNewFile=f;$('#sdsPicked').textContent=`${f.name} (${Math.round(f.size/1024)} KB)`});
+$('#sdsFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;sdsNewFile=f;$('#sdsPicked').textContent=`${f.name} (${Math.round(f.size/1024)} KB)`;$('#sdsReread').hidden=true;$('#sdsAiBtn').hidden=true;sdsAuto(f)});
 $('#sdsSave').addEventListener('click',async e=>{const b=e.target,r=SD.get(sdsKey)||{},nm=$('#sdsT').dataset.n;b.disabled=true;
   try{const row={...strip0(r),name:nm,need:$('#sdsNeed').checked,issued:$('#sdsIss').value||null,sup:$('#sdsSup').value.trim(),hz:[...$('#sdsHz').querySelectorAll('input:checked')].map(x=>x.value)};
-    if(sdsNewFile){row.path=await sdsUpload(nm,sdsNewFile);row.fname=sdsNewFile.name;if(r.path&&sb)sb.storage.from(SDB).remove([r.path]).catch(()=>{})}
+    if(sdsLast)row.hcodes=sdsLast.hcodes;
+    if(sdsNewFile){row.path=await sdsUpload(nm,sdsNewFile);row.fname=sdsNewFile.name;row.ai=null;if(!sdsLast)row.hcodes=[];if(r.path&&sb)sb.storage.from(SDB).remove([r.path]).catch(()=>{})}
     await sdsPut(row);try{await tx([L({act:'SDS',name:nm,note:sdsNewFile?'อัปโหลด SDS '+sdsNewFile.name:'แก้ข้อมูล SDS'})])}catch(x){}
     toast(sdsNewFile?`อัปโหลด SDS ของ ${nm} แล้ว`:`บันทึก SDS ของ ${nm} แล้ว`);$('#sdsDlg').close();renderSds()}catch(err){console.error(err);toast('บันทึกไม่ได้ '+sdsErr(err),5000)}b.disabled=false});
 $('#sdsRm').addEventListener('click',async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อลบไฟล์';return}const r=SD.get(sdsKey);if(!r)return;
@@ -1102,10 +1117,102 @@ $('#sdsFiles').addEventListener('change',async e=>{const fs=[...e.target.files];
   const pick=f=>{const b=cl(f.name.replace(/\.[a-z0-9]+$/i,'').replace(/\b(M?SDS|SAFETY DATA SHEET|REV\.?\s*\d+|TH|EN|ENG|THAI)\b/gi,' '));if(!b)return null;return rows.find(o=>cl(o.name)===b)||rows.filter(o=>cl(o.name).length>=3&&b.includes(cl(o.name))).sort((x,y)=>cl(y.name).length-cl(x.name).length)[0]||null};
   const m=fs.map(f=>({f,o:pick(f)})),ok=m.filter(x=>x.o),bad=m.filter(x=>!x.o);
   if(!ok.length){toast('ไม่พบชื่อ RM ที่ตรงกับชื่อไฟล์ ตั้งชื่อไฟล์ให้มีชื่อ RM เช่น SDS_GT305.pdf',6000);return}
-  if(!confirm(`จับคู่ได้ ${ok.length} ไฟล์:\n${ok.slice(0,15).map(x=>`${x.f.name} → ${x.o.name}`).join('\n')}${ok.length>15?'\n…':''}${bad.length?`\n\nไม่พบ RM ${bad.length} ไฟล์ (ข้าม): ${bad.slice(0,8).map(x=>x.f.name).join(', ')}`:''}\n\nอัปโหลดเลยไหม? (ไฟล์เดิมของ RM นั้นจะถูกแทนที่)`))return;
-  let n=0;for(const {f,o} of ok){try{const r=sdsOf(o.name)||{};const path=await sdsUpload(o.name,f);if(r.path&&sb)sb.storage.from(SDB).remove([r.path]).catch(()=>{});await sdsPut({...strip0(r),name:r.name||o.name,need:true,path,fname:f.name});n++;toast(`อัปโหลด ${n}/${ok.length}…`)}catch(err){toast(`${f.name}: อัปโหลดไม่ได้ ${sdsErr(err)}`,5000);break}}
+  let ri=0;for(const x of ok){ri++;try{const {text,skipped}=await sdsRead(x.f,m=>toast(`อ่านไฟล์ ${ri}/${ok.length}: ${m}`,1500),false);x.p=skipped?null:sdsParse(text,x.o.name);x.scan=skipped}catch(err){console.error(err);x.p=null}}
+  const nScan=ok.filter(x=>x.scan).length,ptxt=x=>x.p?(x.p.hcodes.length?` [${x.p.hcodes.join(',')}]`:x.p.none?' [ไม่เป็นสารอันตราย]':' [ไม่พบรหัส H]')+(x.p.issued?' ออก '+dmy(x.p.issued):'')+(x.p.nameOk?'':' ⚠ไม่พบชื่อ RM ในไฟล์'):x.scan?' [ไฟล์สแกน: เปิดแก้ทีละไฟล์เพื่ออ่าน]':'';
+  if(!confirm(`จับคู่ได้ ${ok.length} ไฟล์:\n${ok.slice(0,15).map(x=>`${x.f.name} → ${x.o.name}${ptxt(x)}`).join('\n')}${ok.length>15?'\n…':''}${bad.length?`\n\nไม่พบ RM ${bad.length} ไฟล์ (ข้าม): ${bad.slice(0,8).map(x=>x.f.name).join(', ')}`:''}\n\nระบบติ๊กประเภทอันตรายและวันที่ออกให้ตามที่อ่านได้ ตรวจอีกครั้งในหน้า SDS${nScan?`\nไฟล์สแกน ${nScan} ไฟล์ยังไม่ได้อ่าน`:''}\n\nอัปโหลดเลยไหม? (ไฟล์เดิมของ RM นั้นจะถูกแทนที่)`))return;
+  let n=0;for(const {f,o,p} of ok){try{const r=sdsOf(o.name)||{};const path=await sdsUpload(o.name,f);if(r.path&&sb)sb.storage.from(SDB).remove([r.path]).catch(()=>{});
+    const rd=p?{hcodes:p.hcodes,...(p.hz.length?{hz:p.hz}:{}),...(p.issued?{issued:p.issued}:{}),...(p.sup&&!r.sup?{sup:p.sup}:{})}:{hcodes:[]};
+    await sdsPut({...strip0(r),name:r.name||o.name,need:true,path,fname:f.name,ai:null,...rd});n++;toast(`อัปโหลด ${n}/${ok.length}…`)}catch(err){toast(`${f.name}: อัปโหลดไม่ได้ ${sdsErr(err)}`,5000);break}}
   if(n)try{await tx([L({act:'SDS',name:`${n} RM`,note:'อัปโหลด SDS หลายไฟล์'})])}catch(x){}
   toast(`อัปโหลด SDS แล้ว ${n} ไฟล์${bad.length?` · ไม่พบ RM ${bad.length} ไฟล์`:''}`,5000);renderSds()});
+
+/* ---------- อ่าน SDS อัตโนมัติ: ข้อความใน PDF → ถ้าเป็นไฟล์สแกนใช้ OCR (ไทย+อังกฤษ) ทำในเครื่อง ไม่ส่งไฟล์ออกไปไหน ----------
+   หา รหัส H / GHS01-09 → ติ๊กประเภทอันตราย, วันที่ออก, ผู้ผลิต ให้คนตรวจก่อนบันทึก */
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/',TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+let pdfjsP=null,tessP=null,ocrProg=null;
+const loadPdfjs=()=>pdfjsP||(pdfjsP=import(PDFJS+'pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';return m}).catch(e=>{pdfjsP=null;throw e}));
+const tessWorker=()=>tessP||(tessP=loadLib('tess',TESS).then(()=>window.Tesseract.createWorker(['tha','eng'],1,{logger:m=>{if(!ocrProg)return;
+  if(/traineddata/.test(m.status))ocrProg('กำลังโหลดตัวอ่านภาษาไทย/อังกฤษ (ครั้งแรกประมาณ 4 MB)…');else if(m.status==='recognizing text')ocrProg(`สแกนตัวอักษร ${Math.round(m.progress*100)}%`)}})).catch(e=>{tessP=null;throw e}));
+async function ocrImg(src,prog){ocrProg=prog;try{const w=await tessWorker();const {data}=await w.recognize(src);return data.text||''}finally{ocrProg=null}}
+async function sdsRead(f,prog=()=>{},allowOcr=true){const pdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||'');let text='',ocr=false;
+  if(pdf){const pj=await loadPdfjs();const doc=await pj.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+    try{const N=Math.min(doc.numPages,15);for(let i=1;i<=N;i++){prog(`อ่านข้อความ หน้า ${i}/${N}`);const c=await (await doc.getPage(i)).getTextContent();text+=c.items.map(t=>t.str+(t.hasEOL?'\n':' ')).join('')+'\n'}
+      if(text.replace(/\s/g,'').length<200){if(!allowOcr)return {text:'',ocr:true,skipped:true};ocr=true;text='';const M=Math.min(doc.numPages,3);
+        for(let i=1;i<=M;i++){const p=await doc.getPage(i),vp=p.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+          await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;text+=await ocrImg(cv,m=>prog(`ไฟล์สแกน หน้า ${i}/${M}: ${m}`))+'\n'}}}
+    finally{doc.destroy()}}
+  else{if(!allowOcr)return {text:'',ocr:true,skipped:true};ocr=true;text=await ocrImg(f,m=>prog('รูปสแกน: '+m))}
+  return {text,ocr}}
+const HMAP=[[200,208,'expl'],[220,228,'flam'],[229,229,'gas'],[230,232,'flam'],[240,240,'expl'],[241,242,'flam'],[250,261,'flam'],[270,272,'oxid'],[280,281,'gas'],[290,290,'corr'],[300,301,'tox'],[302,302,'irr'],[304,304,'health'],[310,311,'tox'],[312,312,'irr'],[314,314,'corr'],[315,317,'irr'],[318,318,'corr'],[319,320,'irr'],[330,331,'tox'],[332,332,'irr'],[334,334,'health'],[335,336,'irr'],[340,373,'health'],[400,413,'env'],[420,420,'irr']];
+const HOK=new Set('200 201 202 203 204 205 206 207 208 220 221 222 223 224 225 226 227 228 229 230 231 232 240 241 242 250 251 252 260 261 270 271 272 280 281 290 300 301 302 304 310 311 312 314 315 317 318 319 320 330 331 332 334 335 336 340 341 350 351 360 361 362 370 371 372 373 400 410 411 412 413 420'.split(' '));
+const hClass=n=>HMAP.find(([a,b])=>n>=a&&n<=b)?.[2];
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,'ม.ค':1,'ก.พ':2,'มี.ค':3,'เม.ย':4,'พ.ค':5,'มิ.ย':6,'ก.ค':7,'ส.ค':8,'ก.ย':9,'ต.ค':10,'พ.ย':11,'ธ.ค':12,'มกรา':1,'กุมภา':2,'มีนา':3,'เมษา':4,'พฤษภา':5,'มิถุนา':6,'กรกฎา':7,'สิงหา':8,'กันยา':9,'ตุลา':10,'พฤศจิกา':11,'ธันวา':12};
+function sdsDate(s){s=String(s||'');let y,m,d,x;
+  if(x=s.match(/(\d{4})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})/))[y,m,d]=[+x[1],+x[2],+x[3]];
+  else if(x=s.match(/(\d{1,2})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{4}|\d{2})(?!\d)/)){[d,m,y]=[+x[1],+x[2],+x[3]];if(m>12&&d<=12)[d,m]=[m,d]}
+  else if(x=s.match(/(\d{1,2})\s*[-\s.]?\s*([A-Za-z]{3,9}|[ก-๙][ก-๙.]{2,11})\s*[-\s.,]?\s*(\d{4})/)){const k=x[2].toLowerCase().replace(/\.$/,'');m=MON[k.slice(0,3)]||Object.entries(MON).find(([a])=>/[ก-๙]/.test(a)&&k.startsWith(a))?.[1];[d,y]=[+x[1],+x[3]]}
+  else if(x=s.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})/)){m=MON[x[1].toLowerCase().slice(0,3)];[d,y]=[+x[2],+x[3]]}
+  if(!m||!d||!y)return '';if(y<100)y+=2000;if(y>2400)y-=543;if(m>12||d>31||y<1990)return '';
+  const t=new Date(Date.UTC(y,m-1,d));if(t.getUTCDate()!==d||t>new Date(Date.now()+864e5*31))return '';return t.toISOString().slice(0,10)}
+function sdsParse(text,name){const T=String(text||'').replace(/\r/g,'').replace(/[ \t\u00a0]+/g,' ');
+  const s3=T.search(/(SECTION|Section|ส่วนที่|หัวข้อที่?|หมวดที่?)\s*:?\s*3\b|\n\s*3\s*[.)]?\s*(Composition|COMPOSITION|องค์ประกอบ|ส่วนประกอบ)/);
+  const head=s3>150?T.slice(0,s3):T;
+  const hc=new Set();for(const x of head.matchAll(/(?<![A-Za-z])H\s?([2-4][0-9OoIl]{2})(?=[A-Za-z]{0,2}(?![0-9]))/g)){const c=x[1].replace(/[Oo]/g,'0').replace(/[Il]/g,'1');if(HOK.has(c))hc.add('H'+c)}
+  const hz=new Set([...hc].map(c=>hClass(+c.slice(1))).filter(Boolean));const G=['expl','flam','oxid','gas','corr','tox','irr','health','env'];
+  for(const x of head.matchAll(/GHS\s?0?([1-9])(?![0-9])/g))hz.add(G[+x[1]-1]);
+  let issued='';for(const re of [/(revision date|date of revision|revised(?: on)?|last revised|วันที่แก้ไข(?:ล่าสุด)?|วันที่ปรับปรุง(?:ล่าสุด)?|แก้ไขครั้งล่าสุด)/i,/(date of issue|issue date|issued(?: on)?|version date|date prepared|preparation date|วันที่ออก(?:เอกสาร)?|วันที่จัดทำ|วันที่เผยแพร่)/i,/(print date|printing date|date printed|วันที่พิมพ์)/i]){
+    for(const x of T.matchAll(new RegExp(re.source+'[^\\n\\d]{0,30}?([^\\n]{0,40})','gi'))){issued=sdsDate(x[2]);if(issued)break}if(issued)break}
+  let sup='';const ms=T.match(/(manufacturer|supplier|company name|name of (?:the )?(?:company|supplier)|ผู้ผลิต|ผู้จัดจำหน่าย|ผู้จำหน่าย|ผู้นำเข้า|ชื่อบริษัท)[^\n:：]{0,25}[:：]?\s*\n?\s*([^\n]{3,90})/i);
+  if(ms){sup=ms[2].replace(/\s*(address|ที่อยู่|tel|phone|โทร|e-?mail|fax)\b.*$/i,'').replace(/^[\s:：\-–]+|[\s,;:\-–]+$/g,'').slice(0,80);if(sup.length<3||/^(name|ชื่อ|address|ที่อยู่)$/i.test(sup))sup=''}
+  const cl=x=>norm(x).replace(/[^A-Z0-9ก-๙]/g,''),nameOk=!name||cl(T).includes(cl(name));
+  const none=!hc.size&&!hz.size&&/not (?:a )?(?:hazardous|classified)|non-?hazardous|no hazard|ไม่จัดเป็น(?:สาร|วัตถุ)อันตราย|ไม่เป็นสารอันตราย/i.test(head);
+  return {hcodes:[...hc].sort(),hz:G.filter(k=>hz.has(k)),issued,sup,nameOk,none,chars:T.replace(/\s/g,'').length}}
+const sdsFound=(p,ocr)=>{const ic=p.hz.map(k=>HZM[k][1]+' '+HZM[k][2]).join(', ');
+  return [p.hcodes.length?`พบ <b>${p.hcodes.join(', ')}</b>`:p.none?'เอกสารระบุว่า<b>ไม่จัดเป็นสารอันตราย</b>':'ไม่พบรหัส H ในหัวข้อ 2',ic&&`→ ${ic}`,p.issued&&`วันที่ออก ${dmy(p.issued)}`,p.sup&&`ผู้ผลิต ${esc(p.sup)}`].filter(Boolean).join(' · ')+(ocr?' <span class="mut">(อ่านจากไฟล์สแกน อาจคลาดเคลื่อน)</span>':'')};
+let sdsAutoRun=0;
+async function sdsAuto(f){const run=++sdsAutoRun,box=$('#sdsAuto'),nm=$('#sdsT').dataset.n;box.innerHTML='<div class="msg" style="margin:0">⏳ กำลังอ่านไฟล์…</div>';
+  try{const {text,ocr}=await sdsRead(f,m=>{if(run===sdsAutoRun)box.innerHTML=`<div class="msg" style="margin:0">⏳ ${esc(m)}</div>`});if(run!==sdsAutoRun)return;
+    const p=sdsParse(text,nm);sdsLast=p;
+    if(p.chars<40){box.innerHTML='<div class="msg bad" style="margin:0">อ่านตัวอักษรในไฟล์ไม่ได้ กรอกข้อมูลเอง</div>';return}
+    if(p.hz.length)$('#sdsHz').querySelectorAll('input').forEach(c=>{c.checked=p.hz.includes(c.value);c.parentElement.classList.toggle('hzAuto',c.checked)});
+    if(p.issued)$('#sdsIss').value=p.issued;if(p.sup&&!$('#sdsSup').value.trim())$('#sdsSup').value=p.sup;if(p.hz.length||p.hcodes.length)$('#sdsNeed').checked=true;
+    box.innerHTML=`<div class="msg ${p.nameOk?'':'bad'}" style="margin:0">🔎 ${sdsFound(p,ocr)}${p.hz.length?'<br>ติ๊กประเภทอันตรายให้แล้ว (กรอบสีฟ้า)':''}${p.nameOk?'':`<br>⚠ ไม่พบชื่อ "${esc(nm)}" ในเอกสาร ตรวจว่าเป็นไฟล์ของ RM ตัวนี้`}<br><b>ตรวจสอบให้ถูกต้องก่อนกดบันทึก</b></div>`}
+  catch(e){console.error(e);if(run===sdsAutoRun)box.innerHTML='<div class="msg bad" style="margin:0">อ่านไฟล์อัตโนมัติไม่ได้ (ต้องต่ออินเทอร์เน็ตเพื่อโหลดตัวอ่าน) กรอกข้อมูลเอง</div>'}}
+let sdsLast=null;
+async function sdsBlob(r){if(!sb){const u=SDF[r.path];if(!u)throw stop('โหมดทดลอง: ไฟล์ตัวอย่างหายเมื่อรีเฟรช');return await (await fetch(u)).blob()}
+  const {data,error}=await sb.storage.from(SDB).download(r.path);if(error)throw error;return data}
+$('#sdsReread').addEventListener('click',async()=>{const r=SD.get(sdsKey);if(!r?.path)return;try{const b=await sdsBlob(r);await sdsAuto(new File([b],r.fname||r.path,{type:b.type||(/\.pdf$/i.test(r.path)?'application/pdf':'image/jpeg')}))}catch(e){toast('เปิดไฟล์ไม่ได้ '+(e.user?e.message:''))}});
+
+/* ---------- AI สรุปและตอบคำถาม SDS: เรียกฟังก์ชัน sds-ai บน Supabase (คีย์ Claude อยู่บน server เท่านั้น) ---------- */
+async function sdsAi(body){if(!sb&&typeof window.WH_AI_DEMO==='function')return window.WH_AI_DEMO(body);/* โหมดทดลองเท่านั้น ใช้ทดสอบหน้าจอ */
+  if(!sb)throw stop('โหมดทดลอง: AI ใช้ได้เมื่อเชื่อมต่อ Supabase และติดตั้งฟังก์ชัน sds-ai แล้ว');
+  const {data,error}=await sb.functions.invoke('sds-ai',{body});
+  if(error){const res=error.context;let m='';try{m=(await res.json()).error||''}catch(x){}
+    if(!m)m=res?.status===404?'ยังไม่ได้ติดตั้ง AI (ฟังก์ชัน sds-ai) แจ้งผู้ดูแลระบบ':res?.status===401?'ฟังก์ชัน sds-ai ต้องปิด Verify JWT แจ้งผู้ดูแลระบบ':'เชื่อมต่อ AI ไม่ได้ ลองใหม่อีกครั้ง';throw stop(m)}
+  return data}
+let saKey=null,saH=[];
+const SAF=[['hazard_summary','⚠ อันตรายหลัก'],['ppe','🧤 อุปกรณ์ป้องกัน (PPE)'],['first_aid','🩹 ปฐมพยาบาล'],['fire','🧯 ดับเพลิง'],['spill','🧹 หกรั่วไหล'],['storage','📦 การจัดเก็บ / ขนย้าย'],['incompatible','🚫 ห้ามเก็บรวมกับ'],['disposal','🗑 การกำจัด']];
+function saRender(){const r=SD.get(saKey)||{},a=r.ai,ed=sdsCan();
+  $('#saSum').innerHTML=a?`${a.is_sds===false?'<div class="msg bad" style="margin:0 0 8px">AI เห็นว่าไฟล์นี้อาจไม่ใช่ SDS ตรวจไฟล์อีกครั้ง</div>':''}<div class="row" style="gap:6px 14px"><b>${esc(a.product||r.name)}</b>${a.signal_word?`<span class="hz">${esc(a.signal_word)}</span>`:''}${a.hazard_codes?.length?`<span>${esc(a.hazard_codes.join(', '))}</span>`:''}<span>${(a.hazards||[]).map(k=>HZM[k]?`${HZM[k][1]} ${HZM[k][2]}`:'').join(' · ')}</span></div>
+   <div class="mut">${[a.supplier,a.revision_date&&'ออก '+dmy(a.revision_date)].filter(Boolean).map(esc).join(' · ')}</div>
+   <dl class="saS">${SAF.filter(([k])=>a[k]).map(([k,t])=>`<dt>${t}</dt><dd>${esc(a[k])}</dd>`).join('')}</dl><div class="mut" style="font-size:12px">สรุปโดย AI ${a.at?dmy(a.at.slice(0,10)):''}</div>`
+   :`<div class="mut">${ed?'ยังไม่มีสรุป กด "สรุปด้วย AI" (ใช้เวลาประมาณ 20-60 วินาที)':'ยังไม่มีสรุปจาก AI (เจ้าของ RM สั่งสรุปได้) ถามคำถามด้านล่างได้เลย'}</div>`;
+  $('#saSumBtn').textContent=a?'สรุปใหม่':'สรุปด้วย AI';
+  const diff=a&&ed&&(String((a.hazards||[]).slice().sort())!==String((r.hz||[]).slice().sort())||(a.revision_date&&a.revision_date!==r.issued)||(a.supplier&&!r.sup));$('#saApply').hidden=!diff;
+  $('#saChat').innerHTML=saH.map(h=>`<div class="saB q">${esc(h.q)}</div><div class="saB">${h.a==null?'⏳ AI กำลังอ่าน SDS…':esc(h.a)}</div>`).join('')}
+function openSa(key){const r=SD.get(key);if(!r?.path){toast('RM นี้ยังไม่มีไฟล์ SDS');return}saKey=key;saH=[];$('#saT').textContent='🤖 AI อ่าน SDS · '+r.name;$('#saQ').value='';saRender();$('#saDlg').showModal();setTimeout(()=>$('#saQ').focus(),50)}
+$('#saOpen').addEventListener('click',()=>sdsOpen(saKey));
+$('#saSumBtn').addEventListener('click',async e=>{const b=e.target,k=saKey;b.disabled=true;const t=b.textContent;b.textContent='⏳ AI กำลังสรุป…';
+  try{const d=await sdsAi({action:'summary',key:k});const r=SD.get(k);if(r){r.ai=d.ai;SD.set(k,r);if(!sb)saveSdsLocal()}if(saKey===k)saRender();try{await tx([L({act:'SDS',name:r?.name||k,note:'AI สรุป SDS'})])}catch(x){}}
+  catch(err){toast(err.user?err.message:'AI ผิดพลาด',6000);b.textContent=t}b.disabled=false});
+$('#saApply').addEventListener('click',async()=>{const r=SD.get(saKey),a=r?.ai;if(!a)return;
+  try{await sdsPut({...strip0(r),need:true,hz:(a.hazards||[]).filter(k=>HZM[k]),hcodes:a.hazard_codes||r.hcodes||[],issued:a.revision_date||r.issued||null,sup:r.sup||a.supplier||''});toast('ใช้ข้อมูลจาก AI แล้ว');saRender();renderSds()}catch(err){toast('บันทึกไม่ได้ '+sdsErr(err))}});
+async function saAsk(){const q=$('#saQ').value.trim(),k=saKey;if(!q)return;if(saH.some(h=>h.a==null))return;$('#saQ').value='';const h={q,a:null},hist=saH.filter(x=>x.a&&!x.err).slice(-4).map(({q,a})=>({q,a}));saH.push(h);saRender();$('#saChat').scrollTop=1e6;
+  try{const d=await sdsAi({action:'ask',key:k,q,hist});h.a=d.a}catch(err){h.a='❌ '+(err.user?err.message:'AI ผิดพลาด');h.err=true}if(saKey===k){saRender();$('#saChat').scrollTop=1e6}}
+$('#saAsk').addEventListener('click',saAsk);
+$('#saQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();saAsk()}});
+$('#sdsAiBtn').addEventListener('click',()=>{const k=sdsKey;$('#sdsDlg').close();openSa(k)});
+$('#tSds').addEventListener('click',e=>{const b=e.target.closest('[data-sdsai]');if(b)openSa(b.dataset.sdsai)});
 
 /* ---------- รูปถ่ายถุง (ไม่บังคับ ทุกคนเพิ่มได้) ----------
    ไฟล์รูปอยู่ใน Supabase Storage bucket wh-photos (ส่วนตัว เปิดดูได้เฉพาะคนในรายชื่อ ผ่านลิงก์ชั่วคราว 1 ชม.)
