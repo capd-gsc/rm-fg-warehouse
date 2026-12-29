@@ -1,12 +1,25 @@
--- คิวรอเบิก SAP: ให้ผู้ใช้สิทธิ์ "ผู้ขอเบิก" (staff) เปลี่ยนสถานะรายการในคิวได้
--- (เจ้าของ / ผู้ช่วย / ผู้ดูแลระบบ ทำได้อยู่แล้ว ไม่ต้องรันไฟล์นี้ถ้า staff ไม่ได้เป็นคนเบิก SAP)
--- รันซ้ำได้ ไม่ลบข้อมูล
+-- สิทธิ์ใบเบิก / คิวรอเบิก SAP (รันใน Supabase SQL Editor 1 ครั้ง รันซ้ำได้ ไม่ลบข้อมูล)
+--   เจ้าของ RM/FG (owner) และผู้ดูแลระบบ : ทำได้ทุกอย่าง
+--   พนักงาน (staff)  : ออกใบเบิก / แก้-ยกเลิกใบเบิกที่ยังรอเบิก / ส่งเข้าคิวและเบิก SAP
+--   ผู้ช่วย (assistant) : เบิกของตามใบเบิกเท่านั้น ห้ามออกหรือแก้ใบเบิก ห้ามแตะคิว SAP
+--                     (ยังสร้างใบเบิกส่วนที่เหลือได้ เมื่อหยิบได้ไม่ครบตามใบเบิก)
+-- ถ้ารัน safety.sql ซ้ำภายหลัง ต้องรันไฟล์นี้ตามอีกครั้ง
+
+drop policy if exists wh_add on public.wh_jobs;
+create policy wh_add on public.wh_jobs for insert to anon, authenticated
+  with check ((select public.wh_ok()) and (
+    (select public.wh_role()) in ('owner','staff','admin')
+    or ((select public.wh_role()) = 'assistant' and coalesce(data->>'sap','') <> '1' and data->>'state' = 'รอเบิก')));
+
 drop policy if exists wh_edit on public.wh_jobs;
 create policy wh_edit on public.wh_jobs for update to anon, authenticated
-  using ((select public.wh_role()) in ('owner','assistant','admin')
-         or ((select public.wh_role()) = 'staff' and data->>'state' in ('รอเบิก','รอเบิก SAP','ส่ง SAP แล้ว')))
-  with check ((select public.wh_role()) in ('owner','assistant','admin')
+  using ((select public.wh_role()) in ('owner','admin')
+         or ((select public.wh_role()) = 'staff' and data->>'state' in ('รอเบิก','รอเบิก SAP','ส่ง SAP แล้ว'))
+         or ((select public.wh_role()) = 'assistant' and coalesce(data->>'sap','') <> '1' and data->>'state' = 'รอเบิก'))
+  with check ((select public.wh_role()) in ('owner','admin')
          or ((select public.wh_role()) = 'staff' and (
               data->>'state' in ('รอเบิก','ยกเลิก')
-              or (data->>'sap' = '1' and data->>'state' in ('รอเบิก SAP','ส่ง SAP แล้ว','เบิก SAP แล้ว','ยกเลิก')))));
-select 'คิวรอเบิก SAP ✓' as "ผล";
+              or (data->>'sap' = '1' and data->>'state' in ('รอเบิก SAP','ส่ง SAP แล้ว','เบิก SAP แล้ว','ยกเลิก'))))
+         or ((select public.wh_role()) = 'assistant' and coalesce(data->>'sap','') <> '1' and data->>'state' = 'เบิกแล้ว'));
+
+select 'สิทธิ์ใบเบิก / คิวรอเบิก SAP ✓' as "ผล";
