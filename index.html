@@ -135,6 +135,15 @@ body[data-v=dash] #kpi,body[data-v=mine] #kpi,body[data-v=find] #kpi,body[data-v
 .k2t input:not([type=checkbox]){font:13.5px "IBM Plex Mono",monospace;min-height:36px;padding:2px 8px;width:100%;box-sizing:border-box;min-width:90px}.st.ln{background:var(--blub);color:var(--blu);border-color:transparent}.k2t tr.off td{opacity:.55}.k2lots{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:13px}.k2lots .use{color:var(--ok);font-weight:500}.k2lots .use::after{content:' ← หยิบ'}.k2t tr.rk td{background:color-mix(in srgb,var(--ok) 7%,var(--bg))}.k2t tr.chk td{background:var(--warnb)}
 .k2pre{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;margin:0;max-height:240px;overflow:auto}
 @media(max-width:760px){body:not([data-me=admin]) #nav [data-v=sap]{display:none!important}}
+.fcols{gap:6px;margin:8px 0 4px;flex-wrap:wrap}.fcols:empty{display:none}.chip[aria-pressed=true]{background:var(--blu);color:#fff;border-color:var(--blu)}
+.fg{margin:14px 0 6px}.fg-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 8px;font-size:17px}.fg-h .mut{font-size:13.5px}.fg-c{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--pan);border:1px solid var(--line)}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px;align-items:start}.chip .n{opacity:.7;font-size:12px}
+.fc{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"rk kg" "nm nm" "lot lot" "tg tg" "d d";gap:6px 10px;text-align:start;background:var(--bg);color:var(--ink);font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;align-content:start}
+.fc:hover{border-color:var(--blu)}.fc.sel{border-color:var(--blu);box-shadow:0 0 0 3px var(--blub)}.fc.dim{opacity:.55;cursor:default}
+.fc-rk{grid-area:rk;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;line-height:1.15;min-width:84px}.fc-rk small{font-size:10px;opacity:.75;letter-spacing:.05em}.fc-rk b{font-size:15px;overflow-wrap:anywhere}
+.fc-kg{grid-area:kg;white-space:nowrap;justify-self:end;align-self:center;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.fc-kg small{font-size:12px;font-weight:400;color:var(--mut)}
+.fc-nm{grid-area:nm;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:16px}.fc-nm .mut{font-size:12px}.fc-lot{grid-area:lot;font-size:14.5px}.fc-lot b{font-family:"IBM Plex Mono",monospace;font-weight:600}.fc-tg{grid-area:tg;display:flex;gap:4px;flex-wrap:wrap}.fc-tg:empty{display:none}.fc-d{grid-area:d;font-size:12.5px;color:var(--mut)}
+@media(max-width:760px){.fview{display:none!important}.fcards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fc{padding:8px 10px;gap:4px 6px}.fc-rk{min-width:0;padding:3px 8px}.fc-rk b{font-size:13px}.fc-kg{font-size:18px;white-space:nowrap}.fc-kg small{font-size:11px}.fc-nm{font-size:14.5px;gap:4px}.fc-nm .fg-c{font-size:11.5px;padding:1px 7px}.fc-lot{font-size:13px}.fc-d{font-size:11.5px}}
 .today{margin-bottom:16px}.today h2{margin:0 0 10px;font-size:22px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .tcard{display:flex;flex-direction:column;gap:2px;text-align:start;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:44px}
@@ -436,7 +445,8 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
         <h2 class="hx">หาของ</h2>
         <div class="dsearch"><input id="fQ" type="search" placeholder="ค้นหา RM / FG: ชื่อ, Lot, Ishida, สี, เจ้าของ หรือยิง QR" autocomplete="off" enterkeyhint="search" aria-label="ค้นหา RM / FG"><button type="button" class="cam" data-for="fQ">สแกนกล้อง</button></div>
         <div class="frecent" id="fRecent"></div>
-        <div class="row dfil"><div class="seg" id="fCatS" role="group" aria-label="ประเภท"><button type="button" data-c="" aria-pressed="true">ทั้งหมด</button><button type="button" data-c="RM" aria-pressed="false">RM</button><button type="button" data-c="FG" aria-pressed="false">FG</button></div><span class="mut" id="fInfo"></span></div>
+        <div class="row dfil"><div class="seg" id="fCatS" role="group" aria-label="ประเภท"><button type="button" data-c="" aria-pressed="true">ทั้งหมด</button><button type="button" data-c="RM" aria-pressed="false">RM</button><button type="button" data-c="FG" aria-pressed="false">FG</button></div><span class="mut" id="fInfo"></span><div class="seg fview" id="fViewS" role="group" aria-label="มุมมอง" style="margin-inline-start:auto"><button type="button" data-fv="card">การ์ด</button><button type="button" data-fv="list">รายการ</button></div></div>
+        <div class="row fcols" id="fCols"></div>
         <div id="fRes"></div>
       </div>
       <aside class="fside">
@@ -2120,21 +2130,33 @@ $('#v-mine').addEventListener('click',e=>{if(e.target.matches('input'))return;
   const it=e.target.closest('[data-di]');if(it){const i=S.items.find(x=>x.id===it.dataset.di);if(i)openEdit(i)}});
 
 /* ---------- STAFF: หาของ / ออกใบเบิก ---------- */
-let fCat='',fSel=null,fLim=60;
+let fCat='',fSel=null,fLim=60,fCol='',fColQ='';
+const fView=()=>lsg('whFView')||'card';
+function fCardH(i,c,t,can,first){const kg=i.status==='เบิกออก'?(i.outKg??i.kg):i.kg;
+  return `<button type="button" class="fc${can?'':' dim'}${fSel===i.id?' sel':''}" ${can?`data-fs="${esc(i.id)}"`:'disabled'}>
+    <span class="fc-rk"><small>${i.loc?'RACK':'เดิม'}</small><b>${esc(i.loc||i.lastLoc||'?')}</b></span>
+    <span class="fc-kg">${kgf(kg)}<small> kg</small></span>
+    <span class="fc-nm"><b>${esc(i.name)}</b>${i.color?`<span class="fg-c">${esc(i.color)}</span>`:''}<span class="mut">${i.cat}</span></span>
+    <span class="fc-lot">${i.lot?'Lot <b>'+esc(i.lot)+'</b>':'<span class="mut">ไม่มี Lot</span>'}</span>
+    <span class="fc-tg">${first?`<span class="st in">${i.exp?'หมดอายุก่อน':'เก่าสุด'} ใช้ก่อน</span>`:''}${expTag(i)}${i.cat==='RM'&&sdsHzTxt(i.name)?`<span class="st hzs">${esc(sdsHzTxt(i.name))}</span>`:''}${c==='out'?`<span class="st out">${esc(t)}</span>`:''}</span>
+    <span class="fc-d">${own(i)?esc(own(i))+' · ':''}เข้า ${dmy(i.date)} ${ageTxt(i)}</span></button>`}
+function fBody(rs,rowH,cardH){if(fView()==='list')return rs.map(rowH).join('');return `<div class="fcards">${rs.map(cardH).join('')}</div>`}
 const fRecent=()=>{try{return JSON.parse(lsg('whRecent')||'[]').slice(0,6)}catch(e){return[]}};
 const fRemember=v=>{v=String(v||'').trim();if(!v||v.length>40)return;lss('whRecent',JSON.stringify([v,...fRecent().filter(x=>norm(x)!==norm(v))].slice(0,6)))};
-function renderFind(){if(!$('#v-find').classList.contains('on'))return;
+function renderFind(){if(!$('#v-find').classList.contains('on'))return;$('#fViewS')?.querySelectorAll('[data-fv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fv===fView()));
   const raw=$('#fQ').value.trim(),pend=pendingIds(),jw=jobWant();let rows=[];
   if(raw){const q=parseQR(raw);let base=S.items.filter(i=>i.status==='ในคลัง'||i.status==='เบิกออก');if(fCat)base=base.filter(i=>i.cat===fCat);
     if(q&&(q.lot||q.ishida)){const ids=new Set(findItems(raw).map(i=>i.id));rows=base.filter(i=>ids.has(i.id))}
     else{const tk=norm(raw).split(/\s+/);rows=base.filter(i=>{const h=[i.name,i.lot,i.ishida,i.color,i.owner,i.list,i.loc,i.doc,i.type,i.remark,sdsHzTxt(i.name)].map(norm).join(' ');return tk.every(t=>h.includes(t))})}
-    rows.sort((a,b)=>(a.status==='เบิกออก')-(b.status==='เบิกออก')||natural(a.name||'',b.name||'')||byUse(a,b))}
+    rows.sort((a,b)=>(a.status==='เบิกออก')-(b.status==='เบิกออก')||natural(a.name||'',b.name||'')||natural(a.color||'',b.color||'')||byUse(a,b))}
+  if(fColQ!==raw){fColQ=raw;fCol=''}const cols=[...new Set(rows.map(i=>i.color||''))].filter(Boolean).sort(natural);if(fCol&&!cols.includes(fCol))fCol='';const allN=rows.length,cnt={};rows.forEach(i=>{if(i.color)cnt[i.color]=(cnt[i.color]||0)+1});if(fCol)rows=rows.filter(i=>(i.color||'')===fCol);
+  $('#fCols').innerHTML=raw&&cols.length>1?`<span class="mut">สี:</span><button type="button" class="chip" data-fcol="" aria-pressed="${!fCol}">ทั้งหมด ${allN}</button>${cols.slice(0,14).map(c=>`<button type="button" class="chip" data-fcol="${esc(c)}" aria-pressed="${fCol===c}">${esc(c)} <span class="n">${cnt[c]}</span></button>`).join('')}`:'';
   const first=new Set();const fifo=new Set();rows.forEach(i=>{const k=norm(i.name)+'|'+i.cat;if(i.status==='ในคลัง'&&expSt(i)!=='expired'&&!first.has(k)){first.add(k);fifo.add(i.id)}});
   const ok=i=>i.status==='ในคลัง'&&!pend.has(i.id)&&!jw.has(i.id);if(fSel&&!S.items.some(i=>i.id===fSel&&ok(i)))fSel=null;
   $('#fInfo').textContent=raw?`พบ ${rows.length} ถุง · ในคลัง ${kgf(sumKg(rows.filter(i=>i.status==='ในคลัง')))} kg`:'';
   const rc=fRecent();$('#fRecent').innerHTML=rc.length?`<span class="mut">ค้นล่าสุด:</span>${rc.map(r=>`<button type="button" class="chip" data-frc="${esc(r)}">${esc(r)}</button>`).join('')}`:'';
   $('#fRes').innerHTML=!raw?'<div class="empty">พิมพ์ชื่อ Grade, Lot, สี หรือสแกน QR เพื่อหาว่าของอยู่ Rack ไหน<br>แล้วแตะถุงเพื่อออกใบเบิกให้ผู้ช่วย</div>'
-    :rows.length?rows.slice(0,fLim).map(i=>{const [c,t]=stLabel(i,pend,jw),can=ok(i);return `<button type="button" class="fr${can?'':' dim'}${fSel===i.id?' sel':''}" ${can?`data-fs="${esc(i.id)}"`:'disabled'}><span class="rbox"><small>${i.loc?'RACK':'เดิม'}</small><b>${esc(i.loc||i.lastLoc||'?')}</b></span><span><b style="font-size:16px">${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span>${fifo.has(i.id)?` <span class="st in">${i.exp?'หมดอายุก่อน':'เก่าสุด'} ใช้ก่อน</span>`:''}${expTag(i)}${i.cat==='RM'&&sdsHzTxt(i.name)?` <span class="st hzs">${esc(sdsHzTxt(i.name))}</span>`:''}<br><span class="d">${i.lot?'Lot '+esc(i.lot)+' · ':''}${own(i)?esc(own(i))+' · ':''}เข้า ${dmy(i.date)} ${ageTxt(i)}${c==='out'?' · <b style="color:var(--blu)">'+esc(t)+'</b>':''}</span></span><span class="k">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}<span class="mut" style="font-size:12px"> kg</span></span></button>`}).join('')+(rows.length>fLim?`<button type="button" class="lk" id="fMore">แสดงอีก ${rows.length-fLim} ถุง</button>`:'')
+    :rows.length?fBody(rows.slice(0,fLim),i=>{const [c,t]=stLabel(i,pend,jw),can=ok(i);return `<button type="button" class="fr${can?'':' dim'}${fSel===i.id?' sel':''}" ${can?`data-fs="${esc(i.id)}"`:'disabled'}><span class="rbox"><small>${i.loc?'RACK':'เดิม'}</small><b>${esc(i.loc||i.lastLoc||'?')}</b></span><span><b style="font-size:16px">${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span>${fifo.has(i.id)?` <span class="st in">${i.exp?'หมดอายุก่อน':'เก่าสุด'} ใช้ก่อน</span>`:''}${expTag(i)}${i.cat==='RM'&&sdsHzTxt(i.name)?` <span class="st hzs">${esc(sdsHzTxt(i.name))}</span>`:''}<br><span class="d">${i.lot?'Lot '+esc(i.lot)+' · ':''}${own(i)?esc(own(i))+' · ':''}เข้า ${dmy(i.date)} ${ageTxt(i)}${c==='out'?' · <b style="color:var(--blu)">'+esc(t)+'</b>':''}</span></span><span class="k">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}<span class="mut" style="font-size:12px"> kg</span></span></button>`},i=>{const [c,t]=stLabel(i,pend,jw),can=ok(i);return fCardH(i,c,t,can,fifo.has(i.id))})+(rows.length>fLim?`<button type="button" class="lk" id="fMore">แสดงอีก ${rows.length-fLim} ถุง</button>`:'')
     :'<div class="empty">ไม่พบ RM / FG ที่ตรงกับการค้นหา</div>';
   const i=S.items.find(x=>x.id===fSel);
   if(!$('#fForm').contains(document.activeElement)||!i)$('#fForm').innerHTML=i?`<h2>ออกใบเบิกให้ผู้ช่วย</h2>
@@ -2151,6 +2173,8 @@ let fT;$('#fQ').addEventListener('input',()=>{clearTimeout(fT);fT=setTimeout(()=
 H.fQ=v=>{$('#fQ').value=v;fLim=60;renderFind();const ok=[...document.querySelectorAll('#fRes [data-fs]')];if(ok.length===1)ok[0].click()};
 $('#fCatS').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;fCat=b.dataset.c;$('#fCatS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFind()});
 $('#v-find').addEventListener('click',async e=>{
+  const fv=e.target.closest('[data-fv]');if(fv){lss('whFView',fv.dataset.fv);renderFind();return}
+  const fc=e.target.closest('[data-fcol]');if(fc){fCol=fc.dataset.fcol;renderFind();return}
   const rc=e.target.closest('[data-frc]');if(rc){$('#fQ').value=rc.dataset.frc;fLim=60;renderFind();$('#fQ').focus();return}
   const r=e.target.closest('[data-fs]');if(r){fSel=r.dataset.fs;{const it=S.items.find(y=>y.id===fSel),raw=$('#fQ').value.trim();fRemember(parseQR(raw)?it?.name:raw)}renderFind();setTimeout(()=>$('#fKg')?.focus(),30);return}
   if(e.target.closest('#fMore')){fLim+=200;renderFind();return}
