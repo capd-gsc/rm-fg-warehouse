@@ -534,7 +534,6 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
       </details>
       <div id="k2Msg"></div>
       <div id="k2Out"></div>
-      <p class="mut" style="margin:16px 0 0">ขั้นต่อไป: เมื่อได้สคริปต์ที่อัดจาก SAP แล้ว ไฟล์ Excel จะอ่านรายการนี้แล้วคีย์ใน SAP ให้ หยุดให้ตรวจก่อนกด Save ทุกครั้ง</p>
     </div>
   </section>
 
@@ -1284,8 +1283,8 @@ function renderK2(){const el=$('#k2Out');if(!el)return;const L2=K2.lines;if(!L2.
       ${route.length?`<div class="cList">${route.map(({r,b,kg})=>`<div class="cRow ok"><div><span class="tag">${esc(b.loc||'?')}</span> <span class="mut">${k2Line(b.lot)?'ทดลอง '+k2Line(b.lot):'FG Prod'}</span> <b>${esc(b.name)}</b> ${esc(r.color)} · Lot ${esc(b.lot||'-')}${k2Any(r)?' <span class="mut">(Any Lot · เก่าสุดก่อน)</span>':''}</div><b>${kgf(kg)} kg</b></div>`).join('')}</div>${route.some(({r})=>k2Short(r)>0)?'<p class="mut" style="margin:6px 0 0">บรรทัดที่ในคลังมีไม่พอ ส่วนที่ขาดอยู่ในรายการเบิก SAP ด้านล่างแล้ว</p>':''}
       <div class="row" style="margin-top:10px"><button type="button" class="btn" id="k2Jobs">ออกใบเบิกให้ผู้ช่วย ${route.length} รายการ</button></div>`:'<div class="msg ok" style="margin:0">ทุกบรรทัดที่มีในคลังออกใบเบิกแล้ว หรือติ๊กไว้ให้เบิกจาก SAP</div>'}`})()}
    <h2 style="margin:18px 0 8px">3. นำไปเบิกใน SAP</h2>
-   <div class="msg" style="margin:0 0 10px">ปุ่ม <b>หาใน SAP</b> ในแต่ละบรรทัด: คัดลอก Grade · Color · จำนวน ไว้ แล้วไปที่ไฟล์ Excel (งาน FG_Find) กด <b>Ctrl+Shift+F</b> มาโครจะกรอกใน SAP ที่ login ไว้ แล้วหยุดให้เลือก Lot กับ Packing เอง <span class="mut">· มาโครยังรอสคริปต์ที่อัดจาก SAP</span></div>
-   <div class="row"><button type="button" class="btn" id="k2Copy">คัดลอกไปวางใน Excel</button><button type="button" class="btn sec" id="k2Csv">ดาวน์โหลด CSV</button></div>
+   <div class="msg" style="margin:0 0 10px"><b>หาใน SAP ทั้งหมด</b>: คัดลอกทุกบรรทัดที่ต้องเบิกจาก SAP ไปพร้อมกัน แล้วไปที่ไฟล์ Excel กด <b>Ctrl+Shift+F</b> มาโครจะค้นทีละบรรทัด เลือก Lot (ตามใบงาน หรือ Lot เก่าสุดถ้าเป็น Any Lot) และ Packing (ถุงเต็มก่อน) ให้ สรุปในชีต FG_Find ตรวจแล้วกด <b>Ctrl+Shift+G</b> เพื่อกรอกใน SAP มาโครไม่กด Save ให้ <span class="mut">· ส่วนที่คลิกใน SAP ยังรอสคริปต์ที่อัดจากคอมโรงงาน</span></div>
+   <div class="row">${k2Rows().length?`<button type="button" class="btn" id="k2SapAll">หาใน SAP ทั้งหมด (${k2Rows().length} รายการ)</button>`:''}<button type="button" class="btn sec" id="k2Copy">คัดลอกไปวางใน Excel</button><button type="button" class="btn sec" id="k2Csv">ดาวน์โหลด CSV</button></div>
    <p class="mut" style="margin:8px 0 4px">ข้อความสำหรับคีย์ใน SAP (เกรด สี Lot):</p><pre class="k2pre">${esc((rs=>{const w=Math.max(0,...rs.map(r=>`${r.grade} ${r.color} ${r.lot}`.length))+3;return rs.map(r=>`${r.grade} ${r.color} ${r.lot}`.padEnd(w)+`${kgf(r.qty)} ${r.unit}`.padStart(9)+(r.part?'  (ส่วนที่ขาด)':'')).join('\n')})(k2Rows()))||'—'}</pre>`}
 const k2Short=r=>!r.on&&(k2Any(r)||!k2Line(r.lot))&&r.unit==='KG'&&k2Stock(r).length&&!k2Job(r)?Math.max(0,Math.round((+r.qty-k2Alloc(r).reduce((a,x)=>a+x.kg,0))*1000)/1000):0;
 /* เครื่องสแกนที่ต่อคอมพิมพ์เป็นแป้นพิมพ์: ถ้า Windows ตั้งภาษาไทยอยู่ ตัวอักษรจะออกมาเป็นไทย แปลงกลับเป็นอังกฤษ (แป้นเกษมณี) */
@@ -1309,6 +1308,7 @@ H.k2Scan=raw=>{const inp=$('#k2Scan');inp.value='';const ls=String(raw).split(/\
   say(add?`<span style="color:var(--ok)">✓ เพิ่ม ${add} รายการ</span> · รวม ${K2.lines.length} รายการ${dup?` · ข้ามที่ยิงซ้ำ ${dup}`:''}${K2.lines.some(x=>!x.qty)?' · <b>บางบรรทัดไม่มีจำนวน ใส่ในตารางด้านล่าง</b>':''}`:dup?'ยิงซ้ำ รายการนี้มีอยู่แล้ว':'');
   k2Say(K2.doc?`ใบงาน <b>${esc(K2.doc)}</b>`:'','ok');renderK2();inp.focus()};
 const k2SapClip=r=>['FGFIND',r.grade,r.color,r.part?r.qty:(k2Short(r)>0?k2Short(r):r.qty),r.unit||'KG',k2Any(r)?'':r.lot,K2.doc||''].join('\t');
+const k2SapAllClip=()=>{const rs=k2Rows();return [['FGFIND_BATCH',K2.doc||'',rs.length].join('\t'),...rs.map((r,i)=>[r.no??i+1,r.grade,r.color,r.qty,r.unit||'KG',k2Any(r)?'':r.lot,r.part?1:0].join('\t'))].join('\r\n')};
 const k2Rows=()=>K2.lines.flatMap(r=>r.on?[r]:k2Short(r)>0?[{...r,qty:k2Short(r),part:true}]:[]).filter(r=>r.grade&&r.lot);
 async function k2MakeJobs(btn){const pk=k2Pickable();if(!pk.length)return;if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');return}btn.disabled=true;const t=Date.now();
   let n=0;const ops=pk.flatMap((r,x)=>k2Alloc(r).map(({b,kg})=>({col:'jobs',id:uid(),data:{name:b.name,lot:b.lot||'',loc:norm(b.loc),kg,note:`${K2.doc||'K2'} #${r.no??x+1}${k2Any(r)?' (Any Lot)':''}`,by:me(),t:t+n++,state:'รอเบิก',want:b.id}})));
@@ -1322,6 +1322,8 @@ $('#v-sap').addEventListener('click',async e=>{const t=e.target;
   if(t.id==='k2Clear'){$('#k2Txt').value='';K2={doc:'',lines:[],src:''};k2Say('');$('#k2ScanMsg').innerHTML='';renderK2();$('#k2Scan').focus();return}
   if(t.dataset.k2sap!=null){const r=K2.lines[+t.dataset.k2sap];try{await navigator.clipboard.writeText(k2SapClip(r));t.textContent='✓ คัดลอกแล้ว';setTimeout(()=>{if(t.isConnected)t.textContent='หาใน SAP'},2500);
       toast(`คัดลอก ${r.grade} ${r.color} แล้ว · ไปที่ Excel กด Ctrl+Shift+F`,4000);try{await tx([L({act:'หาใน SAP',name:r.grade,lot:k2Any(r)?'':r.lot,note:`${K2.doc||'K2'} · ${r.color} · ${r.qty} ${r.unit}`})])}catch(e){}}catch(err){toast('คัดลอกไม่ได้ เบราว์เซอร์ไม่อนุญาต ลองกดอีกครั้ง')}return}
+  if(t.id==='k2SapAll'){const rs=k2Rows();try{await navigator.clipboard.writeText(k2SapAllClip());t.textContent='✓ คัดลอกแล้ว';setTimeout(()=>{if(t.isConnected)t.textContent=`หาใน SAP ทั้งหมด (${rs.length} รายการ)`},2500);
+      toast(`คัดลอก ${rs.length} รายการแล้ว · ไปที่ Excel กด Ctrl+Shift+F`,4000);k2Done('หาใน SAP ทั้งหมด')}catch(err){toast('คัดลอกไม่ได้ เบราว์เซอร์ไม่อนุญาต ลองกดอีกครั้ง')}return}
   if(t.id==='k2Jobs'){k2MakeJobs(t);return}
   if(t.id==='k2Copy'||t.id==='k2Csv'){const rs=k2Rows();if(!rs.length){toast('ยังไม่ได้เลือกรายการที่จะเบิก');return}
     if(t.id==='k2Copy'){const tsv=[k2Head,...rs.map(k2Cells)].map(r=>r.join('\t')).join('\r\n');try{await navigator.clipboard.writeText(tsv);toast(`คัดลอก ${rs.length} รายการแล้ว ไปวาง (Ctrl+V) ในไฟล์ Excel ได้เลย`,4000);k2Done('คัดลอก')}catch(err){toast('คัดลอกไม่ได้ ใช้ ดาวน์โหลด CSV แทน')}return}
