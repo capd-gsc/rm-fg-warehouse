@@ -128,6 +128,7 @@ body[data-v=dash] #kpi,body[data-v=mine] #kpi,body[data-v=find] #kpi,body[data-v
 .tnext .rk{background:var(--head);color:#fff;border-radius:8px;padding:3px 10px;font:700 15px "IBM Plex Mono",monospace}.tnext .kg{font-size:26px;color:var(--blu)}
 .tnext .nm{font-size:22px}.tnext .d{font-size:14px;color:var(--mut)}.tnext .btn{margin-top:6px;min-height:54px;font-size:16px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.k2scan{background:var(--blub);border-radius:10px;padding:12px 14px;margin-bottom:12px}.k2scan label{display:block;margin-bottom:6px}.k2other{margin:4px 0 0}.k2other summary{cursor:pointer;color:var(--blu);padding:6px 0;min-height:32px}.k2other[open] summary{margin-bottom:8px}
 .k2drop textarea{width:100%;box-sizing:border-box;font:13px/1.5 "IBM Plex Mono",monospace;min-height:120px}.k2drop.over textarea{outline:3px dashed var(--blu)}
 .k2t{width:100%;border-collapse:collapse;font-size:14px}.k2t th{text-align:start;font-weight:500;color:var(--mut);padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}.k2t td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .k2t input:not([type=checkbox]){font:13.5px "IBM Plex Mono",monospace;min-height:36px;padding:2px 8px;width:100%;box-sizing:border-box;min-width:90px}.st.ln{background:var(--blub);color:var(--blu);border-color:transparent}.k2t tr.off td{opacity:.55}.k2lots{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:13px}.k2lots .use{color:var(--ok);font-weight:500}.k2lots .use::after{content:' ← หยิบ'}.k2t tr.rk td{background:color-mix(in srgb,var(--ok) 7%,var(--bg))}.k2t tr.chk td{background:var(--warnb)}
@@ -507,9 +508,13 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
   <section class="view" id="v-sap">
     <div class="pan">
       <h2 style="margin-top:0">1. ใส่ใบงาน K2</h2>
+      <div class="k2scan"><label for="k2Scan"><b>ยิง QR / บาร์โค้ดที่ใบงาน</b> <span class="mut">ใช้เครื่องสแกนที่ต่อคอม คลิกช่องนี้แล้วยิงได้เลย ยิงหลายบรรทัดต่อกันได้</span></label>
+        <div class="sr"><input id="k2Scan" data-scan class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LA611T-PCR-P12|202B|6X124E91|5" enterkeyhint="done"><button type="button" class="cam" data-for="k2Scan">สแกนกล้อง</button></div><div id="k2ScanMsg" class="mut" style="margin-top:4px"></div></div>
+      <details class="k2other"><summary>ไม่มี QR? วางตาราง / ไฟล์ PDF / รูปใบงาน</summary>
       <p class="mut" style="margin-top:0">ใช้กับของที่ไม่มีในระบบคลังนี้ ต้องเบิกจาก SAP เอง · <b>คัดลอกตารางจากหน้า K2</b> (ลากคลุมทั้งตาราง แล้ว Ctrl+C) มาวางในช่องนี้ หรือ<b>ลากไฟล์ PDF</b> ของใบงานมาวาง ถ่ายรูปใบงานกระดาษก็ได้ แต่ต้องตรวจ Lot ทุกบรรทัด</p>
       <div class="k2drop" id="k2Drop"><label for="k2Txt" class="sr-only">ข้อความจากใบงาน K2</label><textarea id="k2Txt" rows="6" placeholder="วาง (Ctrl+V) ตารางจากใบงาน K2 ที่นี่ หรือลากไฟล์ PDF มาวาง" spellcheck="false"></textarea></div>
       <div class="row" style="margin-top:8px"><button type="button" class="btn sec" id="k2Pick">เลือกไฟล์ PDF / รูปใบงาน</button><button type="button" class="btn sec sm" id="k2Clear">ล้าง</button><input type="file" id="k2File" accept=".pdf,application/pdf,image/*" hidden></div>
+      </details>
       <div id="k2Msg"></div>
       <div id="k2Out"></div>
       <p class="mut" style="margin:16px 0 0">ขั้นต่อไป: เมื่อได้สคริปต์ที่อัดจาก SAP แล้ว ไฟล์ Excel จะอ่านรายการนี้แล้วคีย์ใน SAP ให้ หยุดให้ตรวจก่อนกด Save ทุกครั้ง</p>
@@ -1239,6 +1244,26 @@ function renderK2(){const el=$('#k2Out');if(!el)return;const L2=K2.lines;if(!L2.
    <div class="row"><button type="button" class="btn" id="k2Copy">คัดลอกไปวางใน Excel</button><button type="button" class="btn sec" id="k2Csv">ดาวน์โหลด CSV</button></div>
    <p class="mut" style="margin:8px 0 4px">ข้อความสำหรับคีย์ใน SAP (เกรด สี Lot):</p><pre class="k2pre">${esc((rs=>{const w=Math.max(0,...rs.map(r=>`${r.grade} ${r.color} ${r.lot}`.length))+3;return rs.map(r=>`${r.grade} ${r.color} ${r.lot}`.padEnd(w)+`${kgf(r.qty)} ${r.unit}`.padStart(9)+(r.part?'  (ส่วนที่ขาด)':'')).join('\n')})(k2Rows()))||'—'}</pre>`}
 const k2Short=r=>!r.on&&(k2Any(r)||!k2Line(r.lot))&&r.unit==='KG'&&k2Stock(r).length&&!k2Job(r)?Math.max(0,Math.round((+r.qty-k2Alloc(r).reduce((a,x)=>a+x.kg,0))*1000)/1000):0;
+/* เครื่องสแกนที่ต่อคอมพิมพ์เป็นแป้นพิมพ์: ถ้า Windows ตั้งภาษาไทยอยู่ ตัวอักษรจะออกมาเป็นไทย แปลงกลับเป็นอังกฤษ (แป้นเกษมณี) */
+const TH_EN=(()=>{const th='ๅ/-ภถุึคตจขชๆไำพะัีรนยบลฃฟหกดเ้่าสวงผปแอิืทมใฝ+๑๒๓๔ู฿๕๖๗๘๙๐"ฎฑธํ๊ณฯญฐ,ฅฤฆฏโฌ็๋ษศซ.()ฉฮฺ์?ฒฬฦ',en='1234567890-=qwertyuiop[]\\asdfghjkl;\'zxcvbnm,./!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:"ZXCVBNM<>?';const m={};[...th].forEach((c,i)=>m[c]=en[i]);return m})();
+const k2Fix=v=>{const s=String(v||''),th=(s.match(/[\u0E00-\u0E7F]/g)||[]).length;return th&&th>=s.replace(/\s/g,'').length*0.3?[...s].map(c=>TH_EN[c]??c).join('').toUpperCase():s};
+const K2DOC=/^[A-Z]{2,5}-[A-Z]{2,5}-\d{4}-\d{3,6}$/i;
+function k2ScanLine(raw){const v=k2Norm(k2Fix(raw)).trim();if(!v)return null;
+  if(/^K2\|/i.test(v)){const t=v.split('|').map(x=>x.trim());return {head:true,doc:(t[1]||'').toUpperCase()}}
+  let t=v.includes('|')?v.split('|'):v.includes('\t')?v.split('\t'):v.split(/\s+/);t=t.map(x=>x.trim()).filter((x,i)=>x!==''||i<4);
+  let doc='';if(K2DOC.test(t[0]||'')){doc=t.shift().toUpperCase()}
+  if(t.length>=5){const r=k2Row(t);if(r)return {doc,...r}}
+  if(t.length<3)return null;const qty=t[3]!=null&&/^\d+(?:[.,]\d+)?$/.test(String(t[3]).replace(/kg$/i,''))?+String(t[3]).replace(/kg$/i,'').replace(',','.'):0;
+  const lot=t[2].toUpperCase(),any=K2ANY.test(lot);return {doc,no:null,grade:t[0].toUpperCase(),color:t[1].toUpperCase(),lot:any?'ANY LOT':lot,any,type:'',qty,unit:'KG',chk:!qty}}
+H.k2Scan=raw=>{const inp=$('#k2Scan');inp.value='';const ls=String(raw).split(/\r?\n/).map(k2ScanLine).filter(Boolean),say=m=>$('#k2ScanMsg').innerHTML=m;
+  if(!ls.length){say('<span style="color:var(--bad)">อ่านไม่ออก ต้องเป็น GRADE|COLOR|LOT|จำนวน เช่น LA611T-PCR-P12|202B|6X124E91|5</span>');return}
+  let add=0,dup=0;for(const r of ls){if(r.head){if(r.doc&&r.doc!==K2.doc){K2={doc:r.doc,lines:[],src:'scan'}}continue}
+    if(r.doc&&r.doc!==K2.doc&&K2.lines.length&&K2.src==='scan'&&K2.doc){/* ใบงานใหม่ */K2={doc:r.doc,lines:[],src:'scan'}}else if(r.doc&&!K2.doc)K2.doc=r.doc;
+    if(K2.src!=='scan'){K2={doc:r.doc||'',lines:[],src:'scan'}}
+    if(K2.lines.some(x=>k2Key(x.grade)===k2Key(r.grade)&&k2Key(x.color)===k2Key(r.color)&&k2Key(x.lot)===k2Key(r.lot)&&x.qty===r.qty)){dup++;continue}
+    const {doc,head,...row}=r;row.no=K2.lines.length+1;row.on=!k2Line(row.lot)&&!k2Any(row)&&!k2Stock(row).length;if(k2Any(row))row.on=!k2Stock(row).length;K2.lines.push(row);add++}
+  say(add?`<span style="color:var(--ok)">✓ เพิ่ม ${add} รายการ</span> · รวม ${K2.lines.length} รายการ${dup?` · ข้ามที่ยิงซ้ำ ${dup}`:''}${K2.lines.some(x=>!x.qty)?' · <b>บางบรรทัดไม่มีจำนวน ใส่ในตารางด้านล่าง</b>':''}`:dup?'ยิงซ้ำ รายการนี้มีอยู่แล้ว':'');
+  k2Say(K2.doc?`ใบงาน <b>${esc(K2.doc)}</b>`:'','ok');renderK2();inp.focus()};
 const k2Rows=()=>K2.lines.flatMap(r=>r.on?[r]:k2Short(r)>0?[{...r,qty:k2Short(r),part:true}]:[]).filter(r=>r.grade&&r.lot);
 async function k2MakeJobs(btn){const pk=k2Pickable();if(!pk.length)return;if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');return}btn.disabled=true;const t=Date.now();
   let n=0;const ops=pk.flatMap((r,x)=>k2Alloc(r).map(({b,kg})=>({col:'jobs',id:uid(),data:{name:b.name,lot:b.lot||'',loc:norm(b.loc),kg,note:`${K2.doc||'K2'} #${r.no??x+1}${k2Any(r)?' (Any Lot)':''}`,by:me(),t:t+n++,state:'รอเบิก',want:b.id}})));
