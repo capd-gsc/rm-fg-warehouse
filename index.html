@@ -387,6 +387,19 @@ body:not([data-me=admin]) #kRecv{display:none!important}.pcNote{display:none}
 .phG{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.phT{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #d0d5dd;cursor:pointer;display:block;background:#f2f4f7}.phF{margin:0;display:grid;gap:2px;font-size:11px;max-width:96px}.lnk{background:none;border:0;padding:0;color:#c0392b;cursor:pointer;font:inherit;text-decoration:underline}
 .sdsT{display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap;cursor:pointer;background:none;font-family:inherit}.sdsT.ok{color:#1e7b4f;border-color:#9fd6b9;background:#eefaf3}.sdsT.no{color:#a35200;border-color:#f3c48b;background:#fff5e8}.sdsT.old{color:#a35200;border-color:#f3c48b;background:#fff5e8}.hz{font-size:12px;color:#b42318;font-weight:600}.cList{display:grid;gap:6px;margin-top:10px}.cRow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-left-width:4px;border-radius:8px}.cRow.ok{border-left-color:#1e7b4f}.cRow.warn{border-left-color:#f79009}.cRow.bad{border-left-color:#d92d20}.cSt{font-size:13px;color:var(--mut);margin-top:2px}.hzW{margin-top:6px}.hzW b{color:var(--bad)}.hzAuto{outline:2px solid #2e90fa;background:#eff8ff}
 body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
+/* ===== ธีมแบบ A: แดง / เทา องค์กร ===== */
+:root{--red:#e2231a;--redi:#c01b13;--info:#1d4ed8;--infob:#e4ecff;--blu:#e2231a;--blub:#fdecea;--acc:#e2231a;--bad:#c01b13;--badb:#fdecea;--hb:#ffffff;--hb2:#f1f2f4;--hbm:#5b6270;--side:#f7f7f8;--page:#f6f7f9}
+:root[data-theme=dark]{--red:#e8382f;--redi:#ff8a80;--blu:#ff6b5e;--blub:#3a1f1f;--acc:#ff6b5e;--bad:#ff8a80;--badb:#3a1f1f;--info:#9db8ff;--infob:#1f2c4a;--hb:#16181c;--hb2:#24272d;--hbm:#aeb4bf;--side:#16181c;--page:#1d2025}
+header .top{color:var(--ink)}header #toMt{color:var(--ink)!important}
+@media(min-width:821px){header .top{border-bottom:3px solid var(--red)}header nav{background:var(--side)!important}#nav button[aria-selected=true]{background:var(--blub);color:var(--redi)}#nav button[aria-selected=true] svg{color:var(--redi)}}
+.st.out,.st.ln{background:var(--infob)!important;color:var(--info)!important}
+.sbar .ok{background:#6b7280}
+:root{--c-stock:#e2231a}
+.bar i,.cell.ok .gauge i,.dot.ok,.rk2.ok .bar i{background:#6b7280}:root[data-theme=dark] .bar i,:root[data-theme=dark] .cell.ok .gauge i,:root[data-theme=dark] .dot.ok,:root[data-theme=dark] .rk2.ok .bar i{background:#8b93a1}
+.dbar,.thead .tag{background:#1f2328!important;color:#fff}nav button[aria-selected=true],nav button[aria-selected=true] svg{color:var(--redi)!important}.dbar .mut,.dbar small{color:#c3c7ce}
+header .brandI{border:0!important;background:var(--red)!important;color:#fff!important;border-radius:8px!important}
+header .mechip,header .mechip.tap,header .gsrch input{color:var(--ink)!important}header .gsrch:focus-within{outline-color:var(--red)!important}
+header .roles button[aria-pressed=true]{background:var(--red)!important;color:#fff!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
