@@ -129,7 +129,8 @@ body[data-v=dash] #kpi,body[data-v=mine] #kpi,body[data-v=find] #kpi,body[data-v
 .tnext .nm{font-size:22px}.tnext .d{font-size:14px;color:var(--mut)}.tnext .btn{margin-top:6px;min-height:54px;font-size:16px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .k2scan{background:var(--blub);border-radius:10px;padding:12px 14px;margin-bottom:12px}.k2scan label{display:block;margin-bottom:6px}.k2other{margin:4px 0 0}.k2other summary{cursor:pointer;color:var(--blu);padding:6px 0;min-height:32px}.k2other[open] summary{margin-bottom:8px}
-.k2drop textarea{width:100%;box-sizing:border-box;font:13px/1.5 "IBM Plex Mono",monospace;min-height:120px}.k2drop.over textarea{outline:3px dashed var(--blu)}
+.k2ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-radius:12px}.k2ways.over{outline:3px dashed var(--blu);outline-offset:4px}.k2way{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.k2way h3{margin:0;font-size:16px}.k2way p{margin:0;font-size:13.5px;flex:1}.k2way .btn{align-self:flex-start}@media(max-width:900px){.k2ways{grid-template-columns:1fr}}
+.k2txt,.k2drop textarea{width:100%;box-sizing:border-box;font:13px/1.5 "IBM Plex Mono",monospace;min-height:120px}.k2drop.over textarea{outline:3px dashed var(--blu)}
 .k2t{width:100%;border-collapse:collapse;font-size:14px}.k2t th{text-align:start;font-weight:500;color:var(--mut);padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}.k2t td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .k2t input:not([type=checkbox]){font:13.5px "IBM Plex Mono",monospace;min-height:36px;padding:2px 8px;width:100%;box-sizing:border-box;min-width:90px}.st.ln{background:var(--blub);color:var(--blu);border-color:transparent}.k2t tr.off td{opacity:.55}.k2lots{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:13px}.k2lots .use{color:var(--ok);font-weight:500}.k2lots .use::after{content:' ← หยิบ'}.k2t tr.rk td{background:color-mix(in srgb,var(--ok) 7%,var(--bg))}.k2t tr.chk td{background:var(--warnb)}
 .k2pre{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;margin:0;max-height:240px;overflow:auto}
@@ -508,12 +509,18 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
   <section class="view" id="v-sap">
     <div class="pan">
       <h2 style="margin-top:0">1. ใส่ใบงาน K2</h2>
-      <div class="k2scan"><label for="k2Scan"><b>ยิง QR / บาร์โค้ดที่ใบงาน</b> <span class="mut">ใช้เครื่องสแกนที่ต่อคอม คลิกช่องนี้แล้วยิงได้เลย ยิงหลายบรรทัดต่อกันได้</span></label>
-        <div class="sr"><input id="k2Scan" data-scan class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LA611T-PCR-P12|202B|6X124E91|5" enterkeyhint="done"><button type="button" class="cam" data-for="k2Scan">สแกนกล้อง</button></div><div id="k2ScanMsg" class="mut" style="margin-top:4px"></div></div>
-      <details class="k2other"><summary>ไม่มี QR? วางตาราง / ไฟล์ PDF / รูปใบงาน</summary>
-      <p class="mut" style="margin-top:0">ใช้กับของที่ไม่มีในระบบคลังนี้ ต้องเบิกจาก SAP เอง · <b>คัดลอกตารางจากหน้า K2</b> (ลากคลุมทั้งตาราง แล้ว Ctrl+C) มาวางในช่องนี้ หรือ<b>ลากไฟล์ PDF</b> ของใบงานมาวาง ถ่ายรูปใบงานกระดาษก็ได้ แต่ต้องตรวจ Lot ทุกบรรทัด</p>
-      <div class="k2drop" id="k2Drop"><label for="k2Txt" class="sr-only">ข้อความจากใบงาน K2</label><textarea id="k2Txt" rows="6" placeholder="วาง (Ctrl+V) ตารางจากใบงาน K2 ที่นี่ หรือลากไฟล์ PDF มาวาง" spellcheck="false"></textarea></div>
-      <div class="row" style="margin-top:8px"><button type="button" class="btn sec" id="k2Pick">เลือกไฟล์ PDF / รูปใบงาน</button><button type="button" class="btn sec sm" id="k2Clear">ล้าง</button><input type="file" id="k2File" accept=".pdf,application/pdf,image/*" hidden></div>
+      <p class="mut" style="margin-top:0">ใช้ได้ 3 แบบ เลือกแบบที่สะดวก ทุกแบบได้ตารางให้ตรวจเหมือนกัน</p>
+      <div class="k2ways" id="k2Drop">
+        <div class="k2way"><h3>① ยิง QR / บาร์โค้ด</h3><p class="mut">ใช้เครื่องสแกนที่ต่อคอม คลิกช่องแล้วยิง ยิงหลายบรรทัดต่อกันได้</p>
+          <div class="sr"><input id="k2Scan" data-scan class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GRADE|COLOR|LOT|kg" enterkeyhint="done" aria-label="ยิง QR หรือบาร์โค้ดที่ใบงาน"><button type="button" class="cam" data-for="k2Scan">กล้อง</button></div><div id="k2ScanMsg" class="mut" style="margin-top:4px"></div></div>
+        <div class="k2way"><h3>② ไฟล์ PDF</h3><p class="mut">ไฟล์ใบงานจาก K2 อ่านได้ตรงทุกตัวอักษร หรือลากไฟล์มาวางในกรอบนี้</p>
+          <button type="button" class="btn" id="k2PickPdf">เลือกไฟล์ PDF</button></div>
+        <div class="k2way"><h3>③ รูปใบงาน</h3><p class="mut"><b>กด Ctrl+V วางรูปได้เลย</b> ไม่ต้องบันทึกไฟล์ (แคปหน้าจอ / รูปจากไลน์) หรือถ่ายรูปใบงาน · มี QR ในรูปจะอ่าน QR ก่อน</p>
+          <button type="button" class="btn sec" id="k2PickImg">ถ่ายรูป / เลือกรูป</button></div>
+        <input type="file" id="k2File" accept=".pdf,application/pdf,image/*" hidden>
+      </div>
+      <details class="k2other"><summary>หรือวางข้อความที่คัดลอกจากหน้า K2</summary>
+        <label for="k2Txt" class="sr-only">ข้อความจากใบงาน K2</label><textarea id="k2Txt" class="k2txt" rows="6" placeholder="ลากคลุมตารางในหน้า K2 กด Ctrl+C แล้ววาง (Ctrl+V) ที่นี่" spellcheck="false"></textarea>
       </details>
       <div id="k2Msg"></div>
       <div id="k2Out"></div>
@@ -1230,7 +1237,7 @@ function k2Set(raw,src){const p=k2Parse(raw);K2={doc:p.doc,src,lines:p.lines.map
   renderK2()}
 function renderK2(){const el=$('#k2Out');if(!el)return;const L2=K2.lines;if(!L2.length){el.innerHTML='';return}
   const on=L2.filter(r=>r.on),kg=on.filter(r=>r.unit==='KG').reduce((a,r)=>a+(+r.qty||0),0);
-  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline;margin:14px 0 8px"><h2 style="margin:0">2. ตรวจรายการ ${K2.doc?`<span class="tag" style="font-size:14px">${esc(K2.doc)}</span>`:''}</h2><span class="mut">ทั้งหมด ${L2.length} รายการ (Line ทดลอง ${L2.filter(r=>k2Line(r.lot)).length} · FG Production ${L2.filter(r=>!k2Line(r.lot)).length}) · พบใน Rack ของเรา ${L2.filter(r=>k2Stock(r).length).length} · เบิก SAP ${k2Rows().length} (${kgf(k2Rows().filter(r=>r.unit==='KG').reduce((a,r)=>a+(+r.qty||0),0))} kg)</span></div>
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline;margin:14px 0 8px"><h2 style="margin:0">2. ตรวจรายการ ${K2.doc?`<span class="tag" style="font-size:14px">${esc(K2.doc)}</span>`:''}</h2><span class="row" style="gap:10px;align-items:baseline"><button type="button" class="btn sec sm" id="k2Clear">เริ่มใบงานใหม่</button></span></div><div class="mut" style="margin:-4px 0 8px;text-align:end">ทั้งหมด ${L2.length} รายการ (Line ทดลอง ${L2.filter(r=>k2Line(r.lot)).length} · FG Production ${L2.filter(r=>!k2Line(r.lot)).length}) · พบใน Rack ของเรา ${L2.filter(r=>k2Stock(r).length).length} · เบิก SAP ${k2Rows().length} (${kgf(k2Rows().filter(r=>r.unit==='KG').reduce((a,r)=>a+(+r.qty||0),0))} kg)</div>
    <div class="scroll"><table class="k2t"><thead><tr><th title="ติ๊ก = เบิกจาก SAP"><input type="checkbox" id="k2All" aria-label="เบิกจาก SAP ทั้งหมด"${on.length===L2.length?' checked':''}> SAP</th><th>#</th><th>Grade</th><th>Color</th><th>Lot No.</th><th class="num">Qty</th><th>Unit</th><th>ในระบบคลัง RM/FG</th></tr></thead><tbody>${L2.map((r,i)=>{const st=k2Stock(r);
      return `<tr class="${r.on?'':st.length?'rk':k2Line(r.lot)?'':'off'}${r.chk?' chk':''}"><td><input type="checkbox" data-k2on="${i}"${r.on?' checked':''} aria-label="เบิกบรรทัด ${i+1}"></td><td>${r.no??i+1}</td>
       ${['grade','color','lot'].map(f=>`<td><input data-k2="${i}" data-f="${f}"${f==='grade'?' style="min-width:160px"':''} value="${esc(r[f])}" aria-label="${f} บรรทัด ${i+1}" autocomplete="off" spellcheck="false"></td>`).join('')}
@@ -1255,7 +1262,7 @@ function k2ScanLine(raw){const v=k2Norm(k2Fix(raw)).trim();if(!v)return null;
   if(t.length>=5){const r=k2Row(t);if(r)return {doc,...r}}
   if(t.length<3)return null;const qty=t[3]!=null&&/^\d+(?:[.,]\d+)?$/.test(String(t[3]).replace(/kg$/i,''))?+String(t[3]).replace(/kg$/i,'').replace(',','.'):0;
   const lot=t[2].toUpperCase(),any=K2ANY.test(lot);return {doc,no:null,grade:t[0].toUpperCase(),color:t[1].toUpperCase(),lot:any?'ANY LOT':lot,any,type:'',qty,unit:'KG',chk:!qty}}
-H.k2Scan=raw=>{const inp=$('#k2Scan');inp.value='';const ls=String(raw).split(/\r?\n/).map(k2ScanLine).filter(Boolean),say=m=>$('#k2ScanMsg').innerHTML=m;
+H.k2Scan=raw=>{const inp=$('#k2Scan');inp.value='';const ls=String(raw).split(/\r?\n|;|~/).map(k2ScanLine).filter(Boolean),say=m=>$('#k2ScanMsg').innerHTML=m;
   if(!ls.length){say('<span style="color:var(--bad)">อ่านไม่ออก ต้องเป็น GRADE|COLOR|LOT|จำนวน เช่น LA611T-PCR-P12|202B|6X124E91|5</span>');return}
   let add=0,dup=0;for(const r of ls){if(r.head){if(r.doc&&r.doc!==K2.doc){K2={doc:r.doc,lines:[],src:'scan'}}continue}
     if(r.doc&&r.doc!==K2.doc&&K2.lines.length&&K2.src==='scan'&&K2.doc){/* ใบงานใหม่ */K2={doc:r.doc,lines:[],src:'scan'}}else if(r.doc&&!K2.doc)K2.doc=r.doc;
@@ -1273,8 +1280,8 @@ const k2Mark=()=>{try{const h=JSON.parse(lsg('whK2')||'{}');if(K2.doc){h[K2.doc]
 async function k2Done(how){const rs=k2Rows();k2Mark();
   try{await tx([L({act:'เตรียมเบิก SAP',name:K2.doc||'ใบงาน K2',lot:'',loc:'',note:`${how} · ${rs.length} รายการ · ${kgf(rs.filter(r=>r.unit==='KG').reduce((a,r)=>a+(+r.qty||0),0))} kg · ${rs.map(r=>r.grade+' '+r.lot).slice(0,10).join(', ')}`})])}catch(e){console.warn(e)}}
 $('#v-sap').addEventListener('click',async e=>{const t=e.target;
-  if(t.id==='k2Pick'){$('#k2File').value='';$('#k2File').click();return}
-  if(t.id==='k2Clear'){$('#k2Txt').value='';K2={doc:'',lines:[],src:''};k2Say('');renderK2();$('#k2Txt').focus();return}
+  if(t.id==='k2PickPdf'||t.id==='k2PickImg'){const f=$('#k2File');f.value='';f.accept=t.id==='k2PickPdf'?'.pdf,application/pdf':'image/*';if(t.id==='k2PickImg')f.setAttribute('capture','environment');else f.removeAttribute('capture');f.click();return}
+  if(t.id==='k2Clear'){$('#k2Txt').value='';K2={doc:'',lines:[],src:''};k2Say('');$('#k2ScanMsg').innerHTML='';renderK2();$('#k2Scan').focus();return}
   if(t.id==='k2Jobs'){k2MakeJobs(t);return}
   if(t.id==='k2Copy'||t.id==='k2Csv'){const rs=k2Rows();if(!rs.length){toast('ยังไม่ได้เลือกรายการที่จะเบิก');return}
     if(t.id==='k2Copy'){const tsv=[k2Head,...rs.map(k2Cells)].map(r=>r.join('\t')).join('\r\n');try{await navigator.clipboard.writeText(tsv);toast(`คัดลอก ${rs.length} รายการแล้ว ไปวาง (Ctrl+V) ในไฟล์ Excel ได้เลย`,4000);k2Done('คัดลอก')}catch(err){toast('คัดลอกไม่ได้ ใช้ ดาวน์โหลด CSV แทน')}return}
@@ -1285,8 +1292,19 @@ $('#v-sap').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.k2on!=null){K2.lines[+t.dataset.k2on].on=t.checked;renderK2();return}
   if(t.dataset.k2!=null){const r=K2.lines[+t.dataset.k2],f=t.dataset.f;r[f]=f==='qty'?+t.value:k2Norm(t.value).trim().toUpperCase();if(f==='lot')r.any=K2ANY.test(r[f]);r.chk=false;renderK2()}});
 $('#k2Txt').addEventListener('input',e=>{clearTimeout(k2Set.t);k2Set.t=setTimeout(()=>{const v=e.target.value;if(v.trim())k2Set(v,'paste');else{K2.lines=[];k2Say('');renderK2()}},250)});
-async function k2File(f){if(!f)return;k2Say('⏳ กำลังอ่านใบงาน…');try{const text=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?await k2PdfText(f):(await sdsRead(f,m=>k2Say('⏳ '+m))).text;$('#k2Txt').value=k2Norm(text).trim();k2Set(text,f.name)}
+async function k2QrIn(f,isPdf){try{const jq=await loadJsQR();let cv;
+    if(isPdf){const pj=await loadPdfjs();const d=await pj.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;try{const pg=await d.getPage(1),vp=pg.getViewport({scale:2.5});cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}finally{d.destroy()}}
+    else{const im=await createImageBitmap(f),k=Math.min(1,2400/Math.max(im.width,im.height));cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height)}
+    const id=cv.getContext('2d').getImageData(0,0,cv.width,cv.height),r=jq(id.data,id.width,id.height,{inversionAttempts:'attemptBoth'});return r?.data||''}catch(e){return ''}}
+async function k2File(f){if(!f)return;k2Say('⏳ กำลังอ่านใบงาน…');const isPdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name);
+  const qr=await k2QrIn(f,isPdf);if(qr&&qr.split(/\r?\n|;|~/).some(l=>k2ScanLine(l)&&!k2ScanLine(l).head)){K2={doc:'',lines:[],src:''};H.k2Scan(qr);k2Say(`อ่านจาก QR ในไฟล์ ${K2.lines.length} รายการ${K2.doc?' ใบงาน <b>'+esc(K2.doc)+'</b>':''}`,'ok');return}
+  try{const text=isPdf?await k2PdfText(f):(await sdsRead(f,m=>k2Say('⏳ '+m))).text;$('#k2Txt').value=k2Norm(text).trim();k2Set(text,f.name)}
   catch(err){console.error(err);k2Say('อ่านไฟล์ไม่ได้ ลองคัดลอกตารางจากหน้า K2 มาวางแทน','bad')}}
+document.addEventListener('paste',e=>{if(!$('#v-sap')?.classList.contains('on'))return;const cd=e.clipboardData;if(!cd)return;
+  const f=[...cd.files||[]].find(f=>/^image\/|pdf/.test(f.type))||[...cd.items||[]].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).find(Boolean);
+  if(f){e.preventDefault();k2File(f);return}
+  const t=e.target;if(t.matches?.('input,textarea'))return;const txt=cd.getData('text');if(!txt?.trim())return;e.preventDefault();
+  if(/\t/.test(txt)||/Grade|Lot No|Qty/i.test(txt)){$('.k2other').open=true;$('#k2Txt').value=txt;k2Set(txt,'paste')}else H.k2Scan(txt)});
 $('#k2File').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';k2File(f)});
 $('#k2Drop').addEventListener('dragover',e=>{e.preventDefault();e.currentTarget.classList.add('over')});
 $('#k2Drop').addEventListener('dragleave',e=>e.currentTarget.classList.remove('over'));
