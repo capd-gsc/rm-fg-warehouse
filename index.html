@@ -127,6 +127,12 @@ body[data-v=dash] #kpi,body[data-v=mine] #kpi,body[data-v=find] #kpi,body[data-v
 .tnext{display:flex;flex-direction:column;gap:6px;padding:16px;border:2px solid var(--blu);border-radius:16px;background:var(--bg)}
 .tnext .rk{background:var(--head);color:#fff;border-radius:8px;padding:3px 10px;font:700 15px "IBM Plex Mono",monospace}.tnext .kg{font-size:26px;color:var(--blu)}
 .tnext .nm{font-size:22px}.tnext .d{font-size:14px;color:var(--mut)}.tnext .btn{margin-top:6px;min-height:54px;font-size:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.k2drop textarea{width:100%;box-sizing:border-box;font:13px/1.5 "IBM Plex Mono",monospace;min-height:120px}.k2drop.over textarea{outline:3px dashed var(--blu)}
+.k2t{width:100%;border-collapse:collapse;font-size:14px}.k2t th{text-align:start;font-weight:500;color:var(--mut);padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}.k2t td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.k2t input:not([type=checkbox]){font:13.5px "IBM Plex Mono",monospace;min-height:36px;padding:2px 8px;width:100%;box-sizing:border-box;min-width:90px}.k2t tr.off td{opacity:.55}.k2t tr.rk td{background:color-mix(in srgb,var(--ok) 7%,var(--bg))}.k2t tr.chk td{background:var(--warnb)}
+.k2pre{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;margin:0;max-height:240px;overflow:auto}
+@media(max-width:760px){body:not([data-me=admin]) #nav [data-v=sap]{display:none!important}}
 .today{margin-bottom:16px}.today h2{margin:0 0 10px;font-size:22px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .tcard{display:flex;flex-direction:column;gap:2px;text-align:start;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:44px}
@@ -388,6 +394,7 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
     <button role="tab" data-v="task" data-r="assistant" data-hue="work" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></svg><span>งาน</span><span class="nb" id="tNb"></span></button>
     <button role="tab" data-v="pick" data-r="" data-hue="work" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM117.66,149.66l-32,32a8,8,0,0,1-11.32,0l-16-16a8,8,0,0,1,11.32-11.32L80,164.69l26.34-26.35a8,8,0,0,1,11.32,11.32Zm0-64-32,32a8,8,0,0,1-11.32,0l-16-16A8,8,0,0,1,69.66,90.34L80,100.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM192,168H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Zm0-64H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Z"/></svg><span>เบิกตามใบเบิก</span></button>
     <button role="tab" data-v="ret" data-r="assistant" data-hue="plan" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM90.34,114.34a8,8,0,0,1,11.32,0L120,132.69V72a8,8,0,0,1,16,0v60.69l18.34-18.35a8,8,0,0,1,11.32,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32A8,8,0,0,1,90.34,114.34ZM208,208H48V168H76.69L96,187.32A15.89,15.89,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"/></svg><span>รับของใหม่</span></button>
+    <button role="tab" data-v="sap" data-r="owner staff assistant admin" data-hue="work" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16h48A8,8,0,0,1,160,152Zm0-32a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16h48A8,8,0,0,1,160,120Zm0,64a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16h48A8,8,0,0,1,160,184Z"/></svg><span>เบิกจาก SAP</span></button>
     <button type="button" id="navScan" data-r="assistant" aria-label="สแกน QR"><span class="fab"><svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm-16,80H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96-96H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40ZM144,184a8,8,0,0,0,8-8V144a8,8,0,0,0-16,0v32A8,8,0,0,0,144,184Zm64-32H184v-8a8,8,0,0,0-16,0v56H144a8,8,0,0,0,0,16h32a8,8,0,0,0,8-8V168h24a8,8,0,0,0,0-16Zm0,32a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V192A8,8,0,0,0,208,184Z"/></svg></span><span>สแกน</span></button>
     <div class="side-g" role="presentation">คลัง</div>
     <button role="tab" data-v="dash" data-r="owner staff" data-hue="stock" aria-selected="false"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z"/></svg><span>ภาพรวมคลัง</span></button>
@@ -494,6 +501,18 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
         <h2>ถุงที่เบิกออกอยู่ตอนนี้</h2>
         <div id="outList"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-sap">
+    <div class="pan">
+      <h2 style="margin-top:0">1. ใส่ใบงาน K2</h2>
+      <p class="mut" style="margin-top:0">ใช้กับของที่ไม่มีในระบบคลังนี้ ต้องเบิกจาก SAP เอง · <b>คัดลอกตารางจากหน้า K2</b> (ลากคลุมทั้งตาราง แล้ว Ctrl+C) มาวางในช่องนี้ หรือ<b>ลากไฟล์ PDF</b> ของใบงานมาวาง ถ่ายรูปใบงานกระดาษก็ได้ แต่ต้องตรวจ Lot ทุกบรรทัด</p>
+      <div class="k2drop" id="k2Drop"><label for="k2Txt" class="sr-only">ข้อความจากใบงาน K2</label><textarea id="k2Txt" rows="6" placeholder="วาง (Ctrl+V) ตารางจากใบงาน K2 ที่นี่ หรือลากไฟล์ PDF มาวาง" spellcheck="false"></textarea></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn sec" id="k2Pick">เลือกไฟล์ PDF / รูปใบงาน</button><button type="button" class="btn sec sm" id="k2Clear">ล้าง</button><input type="file" id="k2File" accept=".pdf,application/pdf,image/*" hidden></div>
+      <div id="k2Msg"></div>
+      <div id="k2Out"></div>
+      <p class="mut" style="margin:16px 0 0">ขั้นต่อไป: เมื่อได้สคริปต์ที่อัดจาก SAP แล้ว ไฟล์ Excel จะอ่านรายการนี้แล้วคีย์ใน SAP ให้ หยุดให้ตรวจก่อนกด Save ทุกครั้ง</p>
     </div>
   </section>
 
@@ -1166,6 +1185,78 @@ $('#bkPrev').addEventListener('click',async e=>{if(e.target.id==='bkNo'){BK=null
     try{await tx([L({act:'กู้คืนข้อมูล',name:'ไฟล์สำรอง',note:`จากไฟล์ ${BK.fname} (สำรอง ${cntDT(b.t)}) · ${done} รายการ${withDel?' · ลบรายการหลังวันสำรอง':''}`})])}catch(x){}
     BK=null;$('#bkPrev').innerHTML=`<div class="msg ok">กู้คืนเสร็จ ${done} รายการ</div>`;toast('กู้คืนข้อมูลเสร็จแล้ว',5000);schedule()}
   catch(err){fail(err);btn.disabled=false}});
+
+/* ---------- เบิกจาก SAP: อ่านรายการจากใบงาน K2 (วางข้อความ / PDF / รูป) ----------
+   ได้ตาราง เกรด สี Lot จำนวน ให้ตรวจ แล้วคัดลอกไปวาง Excel หรือดาวน์โหลด CSV ไว้ให้สคริปต์ SAP */
+const K2U=/^(kg|kgs|g|gm|gram|ton|mt|pcs|pc|ea|bag|bags)$/i,K2LOT=/^(?=.*\d)(?=.*[A-Z])[0-9A-Z][0-9A-Z-]{3,15}$/;
+const k2Norm=t=>String(t||'').replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g,'-').replace(/[\u00A0\u2007\u202F]/g,' ').replace(/\r/g,'');
+function k2Row(cells){const t=cells.map(x=>x.trim()).filter(Boolean);if(t.length<5)return null;
+  let k=-1;for(let i=t.length-2;i>=0;i--)if(/^\d+(?:[.,]\d+)?$/.test(t[i])&&K2U.test(t[i+1])){k=i;break}if(k<3)return null;
+  let j=-1;for(let i=k-1;i>=2;i--)if(K2LOT.test(t[i])){j=i;break}if(j<2)return null;
+  const no=/^\d{1,3}$/.test(t[0])?+t[0]:null,grade=t[j-2],color=t[j-1],lot=t[j],type=t.slice(j+1,k).join(' '),qty=+t[k].replace(',','.'),unit=t[k+1];
+  const name=t.slice(no==null?0:1,j-2).join(' '),ok=!name||norm(name)===norm(grade+' '+color)||norm(name)===norm(grade);
+  if(no==null&&!name&&j-2!==0)return null;return {no,grade,color,lot,type,qty,unit:unit.toLowerCase()==='kg'?'KG':unit.toUpperCase(),chk:!ok}}
+function k2Parse(raw){const text=k2Norm(raw),doc=(text.match(/Doc\s*No\.?\s*:?\s*([A-Z]{2,5}-[A-Z]{2,5}-\d{4}-\d{3,6})/i)||text.match(/\b([A-Z]{2,5}-[A-Z]{2,5}-\d{4}-\d{3,6})\b/)||[])[1]||'';
+  const lines=[],seen=new Set();for(const ln of text.split('\n')){const r=k2Row(ln.includes('\t')?ln.split('\t'):ln.split(/\s+/));if(!r)continue;const key=r.grade+'|'+r.color+'|'+r.lot+'|'+r.qty+'|'+r.no;if(seen.has(key))continue;seen.add(key);lines.push(r)}
+  return {doc:doc.toUpperCase(),lines}}
+async function k2PdfText(f){const pj=await loadPdfjs();const doc=await pj.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let out='';
+  try{for(let i=1;i<=Math.min(doc.numPages,10);i++){const c=await (await doc.getPage(i)).getTextContent(),rows=[];
+    for(const it of c.items){if(!it.str.trim())continue;const y=it.transform[5],x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r)rows.push(r={y,c:[]});r.c.push({x,s:it.str})}
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>{out+=r.c.sort((a,b)=>a.x-b.x).map(c=>c.s.trim()).join('\t')+'\n'})}}finally{doc.destroy()}
+  if(out.replace(/\s/g,'').length<80){const r=await sdsRead(f,m=>k2Say('⏳ '+m));return r.text}return out}
+let K2={doc:'',lines:[],src:''};
+const k2Say=(m,c='')=>{$('#k2Msg').innerHTML=m?`<div class="msg ${c}" style="margin:8px 0 0">${m}</div>`:''};
+function k2Stock(r){return S.items.filter(i=>i.status==='ในคลัง'&&norm(i.name)===norm(r.grade)&&(!r.lot||norm(i.lot)===norm(r.lot))).sort(byUse)}
+const k2Near=r=>S.items.filter(i=>i.status==='ในคลัง'&&norm(i.name)===norm(r.grade)&&norm(i.lot)!==norm(r.lot));
+const k2Job=r=>{const ids=new Set(k2Stock(r).map(i=>i.id));return S.jobs.find(j=>j.state==='รอเบิก'&&(ids.has(j.want)||(norm(j.name)===norm(r.grade)&&norm(j.lot)===norm(r.lot))))};
+const k2Pickable=()=>K2.lines.filter(r=>!r.on&&k2Stock(r).length&&!k2Job(r)&&r.unit==='KG'&&+r.qty>0);
+function k2Set(raw,src){const p=k2Parse(raw);K2={doc:p.doc,src,lines:p.lines.map(r=>({...r,on:!k2Stock(r).length}))};
+  if(!p.lines.length)k2Say('ไม่พบตารางรายการ (# · Grade · Color · Lot No. · Qty · Unit) ในข้อความนี้ ลองคัดลอกทั้งตารางรวมหัวตาราง หรือเลือกไฟล์ PDF ของใบงาน','bad');
+  else{const hist=(()=>{try{return JSON.parse(lsg('whK2')||'{}')}catch(e){return{}}})()[p.doc];k2Say(`อ่านได้ ${p.lines.length} รายการ${p.doc?' จากใบงาน <b>'+esc(p.doc)+'</b>':''} ตรวจให้ตรงกับใบงานก่อนใช้${hist?` · <b>ใบงานนี้เคยเตรียมเบิกแล้วเมื่อ ${cntDT(hist.t)} โดย ${esc(hist.by||'')}</b>`:''}`,hist?'bad':'ok')}
+  renderK2()}
+function renderK2(){const el=$('#k2Out');if(!el)return;const L2=K2.lines;if(!L2.length){el.innerHTML='';return}
+  const on=L2.filter(r=>r.on),kg=on.filter(r=>r.unit==='KG').reduce((a,r)=>a+(+r.qty||0),0);
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline;margin:14px 0 8px"><h2 style="margin:0">2. ตรวจรายการ ${K2.doc?`<span class="tag" style="font-size:14px">${esc(K2.doc)}</span>`:''}</h2><span class="mut">ทั้งหมด ${L2.length} รายการ · พบใน Rack ของเรา ${L2.filter(r=>k2Stock(r).length).length} · เบิก SAP ${k2Rows().length} (${kgf(k2Rows().filter(r=>r.unit==='KG').reduce((a,r)=>a+(+r.qty||0),0))} kg)</span></div>
+   <div class="scroll"><table class="k2t"><thead><tr><th title="ติ๊ก = เบิกจาก SAP"><input type="checkbox" id="k2All" aria-label="เบิกจาก SAP ทั้งหมด"${on.length===L2.length?' checked':''}> SAP</th><th>#</th><th>Grade</th><th>Color</th><th>Lot No.</th><th class="num">Qty</th><th>Unit</th><th>ในระบบคลัง RM/FG</th></tr></thead><tbody>${L2.map((r,i)=>{const st=k2Stock(r);
+     return `<tr class="${r.on?'':st.length?'rk':'off'}${r.chk?' chk':''}"><td><input type="checkbox" data-k2on="${i}"${r.on?' checked':''} aria-label="เบิกบรรทัด ${i+1}"></td><td>${r.no??i+1}</td>
+      ${['grade','color','lot'].map(f=>`<td><input data-k2="${i}" data-f="${f}" value="${esc(r[f])}" aria-label="${f} บรรทัด ${i+1}" autocomplete="off" spellcheck="false"></td>`).join('')}
+      <td><input data-k2="${i}" data-f="qty" type="number" step="0.001" min="0" value="${esc(r.qty)}" style="width:90px;text-align:right" aria-label="จำนวน บรรทัด ${i+1}"></td><td><input data-k2="${i}" data-f="unit" value="${esc(r.unit)}" style="width:56px" aria-label="หน่วย บรรทัด ${i+1}"></td>
+      <td>${st.length?`<span class="st in">มีในคลัง ${st.length} ถุง ${kgf(sumKg(st))} kg</span> ${[...new Set(st.map(i=>i.loc))].slice(0,3).map(l=>`<span class="tag">${esc(l)}</span>`).join(' ')}${k2Job(r)?' <span class="st out">มีใบเบิกแล้ว</span>':r.on?' <span class="mut">(ติ๊กไว้ = เบิก SAP)</span>':''}${sumKg(st)<+r.qty&&r.unit==='KG'?` <span class="st warn">ในคลังมีไม่พอ ขาด ${kgf(+r.qty-sumKg(st))} kg</span>`:''}`:k2Near(r).length?`<span class="st warn">มีเกรดนี้แต่คนละ Lot (${esc([...new Set(k2Near(r).map(i=>i.lot||'-'))].slice(0,3).join(', '))})</span> <span class="mut">· เบิกจาก SAP</span>`:'<span class="mut">ไม่มี · เบิกจาก SAP</span>'}${r.chk?'<br><span class="st warn">ชื่อสินค้าไม่ตรงเกรด+สี ตรวจบรรทัดนี้</span>':''}</td></tr>`}).join('')}</tbody></table></div>
+   ${(()=>{const pk=k2Pickable();if(!L2.some(r=>k2Stock(r).length))return '';const route=pk.map(r=>({r,b:k2Stock(r)[0]})).sort((a,b)=>natural(a.b.loc||'~',b.b.loc||'~'));
+     return `<h2 style="margin:18px 0 8px">หยิบจาก Rack ของเรา</h2><p class="mut" style="margin:0 0 8px">บรรทัดที่มีในคลังนี้ ไม่ต้องเบิก SAP ระบบเลือกถุงเก่าสุดหรือหมดอายุก่อนให้ เรียงตาม Rack เพื่อเดินหยิบทีละช่อง</p>
+      ${route.length?`<div class="cList">${route.map(({r,b})=>`<div class="cRow ok"><div><span class="tag">${esc(b.loc||'?')}</span> <b>${esc(r.grade)}</b> ${esc(r.color)} · Lot ${esc(r.lot)}</div><b>${kgf(Math.min(+r.qty,sumKg(k2Stock(r))))} kg</b></div>`).join('')}</div>${route.some(({r})=>k2Short(r)>0)?'<p class="mut" style="margin:6px 0 0">บรรทัดที่ในคลังมีไม่พอ ส่วนที่ขาดอยู่ในรายการเบิก SAP ด้านล่างแล้ว</p>':''}
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="k2Jobs">ออกใบเบิกให้ผู้ช่วย ${route.length} รายการ</button></div>`:'<div class="msg ok" style="margin:0">ทุกบรรทัดที่มีในคลังออกใบเบิกแล้ว หรือติ๊กไว้ให้เบิกจาก SAP</div>'}`})()}
+   <h2 style="margin:18px 0 8px">3. นำไปเบิกใน SAP</h2>
+   <div class="row"><button type="button" class="btn" id="k2Copy">คัดลอกไปวางใน Excel</button><button type="button" class="btn sec" id="k2Csv">ดาวน์โหลด CSV</button></div>
+   <p class="mut" style="margin:8px 0 4px">ข้อความสำหรับคีย์ใน SAP (เกรด สี Lot):</p><pre class="k2pre">${esc((rs=>{const w=Math.max(0,...rs.map(r=>`${r.grade} ${r.color} ${r.lot}`.length))+3;return rs.map(r=>`${r.grade} ${r.color} ${r.lot}`.padEnd(w)+`${kgf(r.qty)} ${r.unit}`.padStart(9)+(r.part?'  (ส่วนที่ขาด)':'')).join('\n')})(k2Rows()))||'—'}</pre>`}
+const k2Short=r=>!r.on&&r.unit==='KG'&&k2Stock(r).length?Math.max(0,Math.round((+r.qty-sumKg(k2Stock(r)))*1000)/1000):0;
+const k2Rows=()=>K2.lines.flatMap(r=>r.on?[r]:k2Short(r)>0?[{...r,qty:k2Short(r),part:true}]:[]).filter(r=>r.grade&&r.lot);
+async function k2MakeJobs(btn){const pk=k2Pickable();if(!pk.length)return;if(!me()){toast('ใส่ชื่อผู้ทำรายการด้านบนก่อน');return}btn.disabled=true;const t=Date.now();
+  const ops=pk.map((r,n)=>{const b=k2Stock(r)[0];return {col:'jobs',id:uid(),data:{name:b.name,lot:b.lot||'',loc:norm(b.loc),kg:Math.min(+r.qty,sumKg(k2Stock(r))),note:`${K2.doc||'K2'} #${r.no??n+1}`,by:me(),t:t+n,state:'รอเบิก',want:b.id}}});
+  try{await tx([...ops,L({act:'เตรียมเบิก SAP',name:K2.doc||'ใบงาน K2',note:`ออกใบเบิกในคลัง ${ops.length} รายการ`})]);k2Mark();toast(`ออกใบเบิกให้ผู้ช่วย ${ops.length} รายการแล้ว`,4000);renderK2()}catch(err){fail(err);btn.disabled=false}}
+const k2Head=['Doc No','Line','Grade','Color','Lot','Qty','Unit','SAP text'],k2Cells=(r,i)=>[K2.doc,r.no??i+1,r.grade,r.color,r.lot,r.qty,r.unit,`${r.grade} ${r.color} ${r.lot}`];
+const k2Mark=()=>{try{const h=JSON.parse(lsg('whK2')||'{}');if(K2.doc){h[K2.doc]={t:Date.now(),by:me()||''};const ks=Object.keys(h);ks.slice(0,Math.max(0,ks.length-200)).forEach(k=>delete h[k]);lss('whK2',JSON.stringify(h))}}catch(e){}};
+async function k2Done(how){const rs=k2Rows();k2Mark();
+  try{await tx([L({act:'เตรียมเบิก SAP',name:K2.doc||'ใบงาน K2',lot:'',loc:'',note:`${how} · ${rs.length} รายการ · ${kgf(rs.filter(r=>r.unit==='KG').reduce((a,r)=>a+(+r.qty||0),0))} kg · ${rs.map(r=>r.grade+' '+r.lot).slice(0,10).join(', ')}`})])}catch(e){console.warn(e)}}
+$('#v-sap').addEventListener('click',async e=>{const t=e.target;
+  if(t.id==='k2Pick'){$('#k2File').value='';$('#k2File').click();return}
+  if(t.id==='k2Clear'){$('#k2Txt').value='';K2={doc:'',lines:[],src:''};k2Say('');renderK2();$('#k2Txt').focus();return}
+  if(t.id==='k2Jobs'){k2MakeJobs(t);return}
+  if(t.id==='k2Copy'||t.id==='k2Csv'){const rs=k2Rows();if(!rs.length){toast('ยังไม่ได้เลือกรายการที่จะเบิก');return}
+    if(t.id==='k2Copy'){const tsv=[k2Head,...rs.map(k2Cells)].map(r=>r.join('\t')).join('\r\n');try{await navigator.clipboard.writeText(tsv);toast(`คัดลอก ${rs.length} รายการแล้ว ไปวาง (Ctrl+V) ในไฟล์ Excel ได้เลย`,4000);k2Done('คัดลอก')}catch(err){toast('คัดลอกไม่ได้ ใช้ ดาวน์โหลด CSV แทน')}return}
+    const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,csv='\uFEFF'+[k2Head,...rs.map(k2Cells)].map(r=>r.map(q).join(',')).join('\r\n');
+    const r=await (await use('downloads')).save({filename:`sap-${(K2.doc||'k2').replace(/[^A-Za-z0-9-]/g,'')}.csv`,data:csv});if(r?.status==='saved'){toast('ดาวน์โหลด CSV แล้ว');k2Done('CSV')}return}});
+$('#v-sap').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='k2All'){K2.lines.forEach(r=>r.on=t.checked);renderK2();return}
+  if(t.dataset.k2on!=null){K2.lines[+t.dataset.k2on].on=t.checked;renderK2();return}
+  if(t.dataset.k2!=null){const r=K2.lines[+t.dataset.k2],f=t.dataset.f;r[f]=f==='qty'?+t.value:k2Norm(t.value).trim().toUpperCase();r.chk=false;renderK2()}});
+$('#k2Txt').addEventListener('input',e=>{clearTimeout(k2Set.t);k2Set.t=setTimeout(()=>{const v=e.target.value;if(v.trim())k2Set(v,'paste');else{K2.lines=[];k2Say('');renderK2()}},250)});
+async function k2File(f){if(!f)return;k2Say('⏳ กำลังอ่านใบงาน…');try{const text=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?await k2PdfText(f):(await sdsRead(f,m=>k2Say('⏳ '+m))).text;$('#k2Txt').value=k2Norm(text).trim();k2Set(text,f.name)}
+  catch(err){console.error(err);k2Say('อ่านไฟล์ไม่ได้ ลองคัดลอกตารางจากหน้า K2 มาวางแทน','bad')}}
+$('#k2File').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';k2File(f)});
+$('#k2Drop').addEventListener('dragover',e=>{e.preventDefault();e.currentTarget.classList.add('over')});
+$('#k2Drop').addEventListener('dragleave',e=>e.currentTarget.classList.remove('over'));
+$('#k2Drop').addEventListener('drop',e=>{e.preventDefault();e.currentTarget.classList.remove('over');k2File(e.dataTransfer.files[0])});
 
 /* ---------- SDS (Safety Data Sheet) ต่อชนิด RM ----------
    ตาราง wh_sds: 1 แถวต่อ RM (key = ชื่อ RM ตัวพิมพ์ใหญ่) · ไฟล์ใน Storage bucket wh-sds (ส่วนตัว) · ตั้งค่าด้วย sds.sql
@@ -2077,7 +2168,7 @@ $('#uList').addEventListener('click',async e=>{const b=e.target.closest('[data-u
 let ROLE='owner';
 function showView(v){const b=document.querySelector(`#nav [data-v="${v}"]`);document.body.dataset.v=v;document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   if(b){let g=b;while(g&&!g.classList.contains('side-g'))g=g.previousElementSibling;$('#crG').textContent=g?.textContent||'';$('#crV').textContent=b.querySelector('span').textContent}
-  if(v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(v==='stk')renderStk();if(v==='clr')showCMode();if(v==='users'){renderUsers();bkRender()}if(v==='sds')renderSds();if(v==='cnt'){renderCnt();setTimeout(()=>$(CN.rack?'#sCnt':'#sCntRack')?.focus(),30)}
+  if(v==='ret'&&!R.item)setTimeout(()=>$('#sRet')?.focus(),30);if(v==='stk')renderStk();if(v==='clr')showCMode();if(v==='users'){renderUsers();bkRender()}if(v==='sds')renderSds();if(v==='sap')renderK2();if(v==='cnt'){renderCnt();setTimeout(()=>$(CN.rack?'#sCnt':'#sCntRack')?.focus(),30)}
   if(v==='mine')renderMine();if(v==='find')renderFind();if(v==='task'){renderTask();setTimeout(()=>{if(matchMedia('(min-width:761px)').matches)$('#tQ')?.focus()},30)}lss('whView_'+ROLE,v);window.scrollTo(0,0)}
 function setRole(r,keepView){ROLE=r;document.body.dataset.role=r;lss('whRole',r);$('#roleSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));
   const adm=ME?.role==='admin';document.querySelectorAll('#nav button').forEach(b=>{const rs=b.dataset.r.split(' ');b.hidden=!(rs.includes(r)||(adm&&rs.includes('admin')))});$('#navScan').hidden=r!=='assistant'||adm;
@@ -2092,7 +2183,7 @@ $('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-role]
 function setMe(u){ME=u;document.body.dataset.me=u.role;who.value=(u.name||u.email.split('@')[0]).trim();$('#meChip').textContent=`${who.value} · ${ROLE_TH[u.role]||u.role}`;$('#meChip').title=u.email||'';
   $('#meChip').classList.toggle('tap',u.role==='assistant');if(u.role==='assistant'&&!helperOk())setTimeout(askHelper,50);
   const r=u.role==='admin'?(lsg('whRole')||'owner'):u.role;setRole(['owner','staff','assistant'].includes(r)?r:'owner')}
-function renderAll(){if($('#v-users')?.classList.contains('on'))bkRender();else bkBadge();if($('#v-sds')?.classList.contains('on'))renderSds();sdsBadge();if($('#v-cnt')?.classList.contains('on')&&!document.activeElement?.matches?.('#cntQ'))renderCnt();else cntBadge();renderDash();renderMine();renderFind();renderTask();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
+function renderAll(){if($('#v-sap')?.classList.contains('on')&&!$('#v-sap').contains(document.activeElement))renderK2();if($('#v-users')?.classList.contains('on'))bkRender();else bkBadge();if($('#v-sds')?.classList.contains('on'))renderSds();sdsBadge();if($('#v-cnt')?.classList.contains('on')&&!document.activeElement?.matches?.('#cntQ'))renderCnt();else cntBadge();renderDash();renderMine();renderFind();renderTask();renderZones();renderKpi();renderQueue();renderOut();renderStock();renderLog();if($('#v-clr').classList.contains('on')){if(cMode==='job')renderJobs();else renderClr()}else $('#cJobN').textContent=(S.clears||[]).filter(c=>c.state==='รอเคลียร์').length?`(${S.clears.filter(c=>c.state==='รอเคลียร์').length})`:'';
   if(P.jobId&&!S.jobs.some(j=>j.id===P.jobId&&j.state==='รอเบิก')){Object.assign(P,{jobId:null,rack:null,item:null});renderPick()}
   if(!$('#pickMain').innerHTML)renderPick();if(!$('#retMain').innerHTML)renderRet()}
 /* ---------- Supabase boot ---------- */
