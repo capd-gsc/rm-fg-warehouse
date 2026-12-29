@@ -40,6 +40,7 @@ header{background:var(--bg);color:var(--ink);padding:14px max(4vw,16px) 0;border
 h1{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,28px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
 .who{display:flex;gap:8px;align-items:center;font-size:14px}
 .who input{width:150px}
+.gsrch{display:none}
 .chip{font:13px "IBM Plex Sans Thai",sans-serif;padding:4px 10px;border-radius:99px;background:var(--pan);color:var(--mut);border:1px solid var(--line);white-space:nowrap}button.chip{cursor:pointer;min-height:32px}
 .kpi{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;font-size:14px;color:var(--mut)}.kpi b{color:var(--ink)}
 .kpi b{font:600 20px "IBM Plex Mono",monospace;margin-inline-end:4px}
@@ -117,18 +118,35 @@ body[data-v=dash] #kpi,body[data-v=mine] #kpi,body[data-v=find] #kpi,body[data-v
 .sbar .over{background:var(--bad)}.sbar .warn{background:var(--warnc);color:#2a1a00}.sbar .ok{background:var(--blu)}.sbar .none{background:var(--line);color:var(--mut)}:root[data-theme=dark] .sbar .ok,:root[data-theme=dark] .sbar .over{color:#0c1220}
 .schips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.schips button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;font:500 14px "IBM Plex Sans Thai",sans-serif;cursor:pointer;min-height:36px}
 .schips button b{font-family:"IBM Plex Mono",monospace}.schips button[aria-pressed=true]{background:var(--blub);border-color:var(--blu);color:var(--blu)}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
-.cell{position:relative;display:grid;gap:1px;align-content:start;text-align:start;border:1px solid var(--line);border-radius:10px;padding:8px 10px 12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;min-height:78px}
+.frecent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px}.frecent:empty{display:none}.frecent .chip{min-height:34px;padding:2px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:13px}
+.st.hzs{background:var(--badb);color:var(--bad);border-color:transparent}
+.tsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.tsum>*{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 2px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:inherit;color:var(--ink);min-height:44px}
+.tsum button[aria-pressed=true]{border:2px solid var(--blu);background:var(--blub)}.tsum button[aria-pressed=true] span{color:var(--blu);font-weight:600}#tTabs{display:none}.tsum b{font:700 22px/1.2 "IBM Plex Mono",monospace}.tsum span{font-size:12px;color:var(--mut);white-space:nowrap}.tsum button{cursor:pointer}
+.tnx{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mut)}
+.tnext{display:flex;flex-direction:column;gap:6px;padding:16px;border:2px solid var(--blu);border-radius:16px;background:var(--bg)}
+.tnext .rk{background:var(--head);color:#fff;border-radius:8px;padding:3px 10px;font:700 15px "IBM Plex Mono",monospace}.tnext .kg{font-size:26px;color:var(--blu)}
+.tnext .nm{font-size:22px}.tnext .d{font-size:14px;color:var(--mut)}.tnext .btn{margin-top:6px;min-height:54px;font-size:16px}
+.today{margin-bottom:16px}.today h2{margin:0 0 10px;font-size:22px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:2px;text-align:start;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:44px}
+button.tcard{cursor:pointer}button.tcard:hover{border-color:var(--mut)}
+@media(max-width:760px){.today h2{font-size:18px}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tcard{padding:10px 12px}.tcard b{font-size:20px}.tcard .ts{font-size:12.5px}}
+.tcard .tl{font-size:14px;font-weight:600}.tcard b{font-size:26px;line-height:1.25}.tcard .ts{font-size:13.5px;color:var(--mut)}
+.tcard.bad{border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}.tcard.bad .tl{color:var(--bad)}
+.tcard.warn{border-color:color-mix(in srgb,var(--warnc) 40%,var(--line))}.tcard.warn .tl{color:var(--warn)}.tcard.info .tl{color:var(--blu)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:6px}
+.cell{position:relative;display:grid;gap:0;align-content:start;text-align:start;border:1px solid var(--line);border-radius:8px;padding:6px 8px 9px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;min-height:60px}
 .cell:hover{border-color:var(--mut)}.cell.sel{outline:3px solid var(--blu);outline-offset:1px}
-.cell .nm{font:600 13px "IBM Plex Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline-end:20px}
-.cell .pc{font:700 22px/1.15 "IBM Plex Mono",monospace}.cell .pc small{font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--mut)}
+.cell .nm{font:600 12.5px "IBM Plex Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cell:has(.hitn) .nm{padding-inline-end:22px}
+.cell .pc{font:700 18px/1.2 "IBM Plex Mono",monospace}.cell .pc small{font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--mut)}
 .cell .sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .gauge{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--line)}.cell .gauge i{display:block;height:100%}
 .cell.ok .gauge i{background:var(--blu)}.cell.warn{background:var(--warnb);border-color:var(--warnc)}.cell.warn .gauge i{background:var(--warnc)}.cell.warn .pc{color:var(--warn)}
 .cell.over{background:var(--badb);border-color:var(--bad)}.cell.over .gauge i{background:var(--bad)}.cell.over .pc{color:var(--bad)}
 .cell.none .pc,.cell.over .pc{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cell .hitn{position:absolute;top:6px;inset-inline-end:6px;min-width:22px;height:22px;border-radius:11px;background:var(--blu);color:#fff;font:700 12px/22px "IBM Plex Mono",monospace;text-align:center;padding:0 5px}
 :root[data-theme=dark] .cell .hitn{color:#0c1220}
-.zgrid{display:flex;flex-wrap:wrap;gap:14px 18px}.zgrid .zone{flex:1 1 calc(var(--n,1)*118px + (var(--n,1) - 1)*8px);min-width:118px;max-width:100%}
+.zgrid{display:flex;flex-wrap:wrap;gap:14px 18px}.zgrid .zone{flex:1 1 calc(var(--n,1)*116px + (var(--n,1) - 1)*6px);min-width:116px;max-width:100%}
 .zgrid .zone h3{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}.zgrid .zone h3 .mut{font-weight:400;font-size:12px}
 .ztab td,.ztab th{padding:6px 8px}.ztab input{width:90px;text-align:end;padding:6px 8px;min-height:36px}.ztab tr.cus td:first-child{font-weight:600}
 .roles{margin-inline:auto}.roles button{min-height:38px;padding:0 14px}.roles button[aria-pressed=true]{background:var(--blub);color:var(--blu);font-weight:700}
@@ -301,13 +319,14 @@ header #themeT,header #logout{display:grid;place-items:center;width:38px;height:
   header .roles{margin:0 0 0 14px;background:var(--hb2);flex:none}header .roles button{min-height:32px;font-size:13.5px;color:var(--hbm)!important}header .roles button[aria-pressed=true]{background:#fff!important;color:#1a2030!important}
   header #toMt{order:5;margin-inline-start:auto;height:38px;padding:0 14px;border:1px solid color-mix(in srgb,var(--hbm) 45%,transparent);border-radius:8px;background:none;color:#fff}header #toMt:hover,header #themeT:hover,header #logout:hover{background:var(--hb2)}
   header #toMt[hidden]~.who{margin-inline-start:auto}
+  header .gsrch{order:4;flex:1 1 300px;max-width:520px;margin:0 16px;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:10px;background:var(--hb2);color:var(--hbm)}header .gsrch input{flex:1;min-width:0;height:36px;border:0;background:none;color:#fff;font-size:14px;padding:0;outline:none}header .gsrch input::placeholder{color:var(--hbm)}header .gsrch:focus-within{outline:2px solid #fff}body[data-role=assistant] header .gsrch{display:none}
   header .who{order:6;gap:6px;flex-wrap:nowrap;min-width:0}header .mechip{background:none;border:0;color:#fff;overflow:hidden;text-overflow:ellipsis;max-width:260px}header .mechip.tap{border:1px solid color-mix(in srgb,var(--hbm) 45%,transparent);border-radius:8px;color:#fff}
   header #themeT,header #logout{color:var(--hbm);flex:none}
   header nav{grid-area:2/1/5/2;position:sticky;top:56px;align-self:start;display:flex;flex-direction:column;flex-wrap:nowrap;gap:1px;height:calc(100vh - 56px);padding:12px 10px 24px;background:var(--bg);border-inline-end:1px solid var(--line);overflow-y:auto}
   #nav .side-g{display:block;margin:14px 10px 4px;font-size:12px;font-weight:700;color:var(--mut)}#nav .side-g[hidden]{display:none}#nav .side-g:first-child{margin-top:4px}
   #nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:4px 10px;font-size:14px;font-weight:400;color:var(--ink);text-align:start;border-radius:8px}
-  #nav button svg{box-sizing:border-box;width:28px;height:28px;padding:5px;border-radius:8px;background:var(--c);color:#fff;flex:none}
-  #nav button[aria-selected=true]{background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--ink);font-weight:600}
+  #nav button svg{box-sizing:border-box;width:28px;height:28px;padding:4px;border-radius:8px;background:none;color:var(--mut);flex:none}#nav button[aria-selected=true] svg{color:var(--blu)}
+  #nav button[aria-selected=true]{background:var(--blub);color:var(--blu);font-weight:600}
   #nav button[hidden],#navScan{display:none!important}#nav .nb{margin-inline-start:auto}
   .crumbs{grid-area:2/2}header .kpi{grid-area:3/2;order:0;width:auto;margin:16px 24px 0}
   main{grid-area:4/2;width:100%;max-width:1320px;margin:0;padding:22px 24px 48px}
@@ -359,6 +378,7 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
   <div class="top">
     <h1><svg class="brandI" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 20v-6h8v6"/></svg><span>คลัง <b>RM / FG</b></span></h1><a class="chip" id="toMt" hidden title="ไปเว็บซ่อมบำรุง" aria-label="ไปเว็บซ่อมบำรุง"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a72,72,0,0,1-100.94,66L79,222.22c-.12.14-.26.29-.39.42a32,32,0,0,1-45.26-45.26c.14-.13.28-.27.43-.39L94,124.94a72.07,72.07,0,0,1,83.54-98.78,8,8,0,0,1,3.93,13.19L144,80l5.66,26.35L176,112l40.65-37.52a8,8,0,0,1,13.19,3.93A72.6,72.6,0,0,1,232,96Z"/></svg><span>ซ่อมบำรุง</span></a>
     <div class="seg roles" id="roleSeg" role="group" aria-label="มุมมองตามบทบาท"><button type="button" data-role="owner" aria-pressed="false">เจ้าของ RM/FG</button><button type="button" data-role="staff" aria-pressed="false">พนักงาน</button><button type="button" data-role="assistant" aria-pressed="false">ผู้ช่วยคลัง</button></div>
+    <div class="gsrch" role="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gQ" type="search" placeholder="ค้นหา: ชื่อ, Lot, Ishida, Rack หรือยิง QR" autocomplete="off" enterkeyhint="search" aria-label="ค้นหาทั้งคลัง"></div>
     <div class="who"><input id="who" type="hidden"><span class="chip mechip" id="meChip"></span><button type="button" class="chip" id="themeT" title="สลับธีมสว่าง / มืด"></button><button type="button" class="chip" id="logout" hidden title="ออกจากระบบ" aria-label="ออกจากระบบ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h12M10 7l-5 5 5 5"/></svg></button></div>
   </div>
   <nav role="tablist" id="nav" aria-label="เมนูหลัก">
@@ -406,6 +426,7 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
       <div>
         <h2 class="hx">หาของ</h2>
         <div class="dsearch"><input id="fQ" type="search" placeholder="ค้นหา RM / FG: ชื่อ, Lot, Ishida, สี, เจ้าของ หรือยิง QR" autocomplete="off" enterkeyhint="search" aria-label="ค้นหา RM / FG"><button type="button" class="cam" data-for="fQ">สแกนกล้อง</button></div>
+        <div class="frecent" id="fRecent"></div>
         <div class="row dfil"><div class="seg" id="fCatS" role="group" aria-label="ประเภท"><button type="button" data-c="" aria-pressed="true">ทั้งหมด</button><button type="button" data-c="RM" aria-pressed="false">RM</button><button type="button" data-c="FG" aria-pressed="false">FG</button></div><span class="mut" id="fInfo"></span></div>
         <div id="fRes"></div>
       </div>
@@ -417,6 +438,7 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
   </section>
 
   <section class="view" id="v-task">
+    <div class="tsum" id="tSum"></div>
     <div class="tscan">
       <button type="button" class="cam tbig" data-for="tQ"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/></svg>สแกน QR (ถุง หรือ Rack)</button>
       <div class="sr"><input id="tQ" data-scan autocomplete="off" autocapitalize="characters" placeholder="หรือยิงด้วยเครื่องสแกน / พิมพ์รหัส" enterkeyhint="done" aria-label="รหัสถุงหรือ Rack"></div>
@@ -427,6 +449,8 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
   </section>
 
   <section class="view" id="v-dash">
+    <div id="dToday"></div>
+    <div class="kstrip" id="dTiles"></div>
     <div class="pan sov" id="dOv">
       <div class="sovh"><h2>ภาพรวมพื้นที่เก็บ</h2><span><span class="mut" id="dOvSum"></span> <button type="button" class="lk adm" data-go="cap">ตั้งความจุ</button></span></div>
       <div class="sbar" id="dOvBar"></div>
@@ -435,7 +459,6 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
     </div>
     <div class="dsearch"><input id="dQ" type="search" placeholder="ค้นหา RM / FG: ชื่อ, Lot, Ishida, สี, เจ้าของ, Rack หรือยิง QR" autocomplete="off" enterkeyhint="search" aria-label="ค้นหา RM / FG"><button type="button" class="cam" data-for="dQ">สแกนกล้อง</button></div>
     <div class="row dfil"><div class="seg" id="dCat" role="group" aria-label="ประเภท"><button type="button" data-c="" aria-pressed="true">ทั้งหมด</button><button type="button" data-c="RM" aria-pressed="false">RM</button><button type="button" data-c="FG" aria-pressed="false">FG</button></div><select id="dOwn" aria-label="เจ้าของ"></select><button type="button" class="btn sec sm" id="dClear" hidden>ล้างการค้นหา</button><span class="mut" id="dInfo"></span></div>
-    <div class="kstrip" id="dTiles"></div>
     <div id="dRack"></div>
     <div id="dRes"></div>
     <div class="whome" id="dHome"></div>
@@ -1364,6 +1387,7 @@ function dMatch(){const raw=$('#dQ').value.trim(),q=parseQR(raw),ow=$('#dOwn').v
   return{list:base,active:!!(raw||dCat||ow||dOld||dExp)}}
 function rackState(k,kg){const fl=fgLocs(),cap=fl.has(k)?fl.cap(k):0;if(!cap)return{st:'none',cap:0};const r=kg/cap;return{st:r>1.0001?'over':r>=.8?'warn':'ok',cap,r}}
 const actCls=a=>/เบิก/.test(a)&&!/แก้/.test(a)?'o':/คืน|รับเข้า/.test(a)?'i':/ทิ้ง|หมด|ลบ/.test(a)?'x':'';
+const dTodayOn=()=>ROLE==='owner'||ME?.role==='admin';
 function renderDash(){
   if(!$('#dRes'))return;
   const owl=[...new Set(S.items.map(own).filter(Boolean))].sort(natural),co=$('#dOwn').value;
@@ -1376,10 +1400,21 @@ function renderDash(){
   const tile=(l,v,sub,go,pr)=>go?`<button type="button" class="tile" data-go="${go}"${pr!==undefined?` aria-pressed="${pr}"`:''}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${sub}</div></button>`:`<div class="tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
   $('#dTiles').innerHTML=tile('ถุงในคลัง',inS.length.toLocaleString(),`RM ${rm.length.toLocaleString()} · FG ${fg.length.toLocaleString()}`)
     +tile('น้ำหนักในคลัง (kg)',kgf(sumKg(inS)),`RM ${kgf(sumKg(rm))} · FG ${kgf(sumKg(fg))}`)
-    +tile(`เก็บนานเกิน ${+CR.age||0} เดือน`,old.length.toLocaleString(),`${kgf(sumKg(old))} kg`,'old',dOld)
+    +(dTodayOn()?(()=>{const rk=new Set(inS.map(i=>norm(i.loc)).filter(Boolean)),cn=[...rk].filter(r=>{const b=inS.filter(i=>norm(i.loc)===r);return b.every(i=>(i.cnt||i.miss?.t)&&Date.now()-(i.cnt||i.miss.t)<=30*864e5)}).length;return tile(`เก็บนานเกิน ${+CR.age||0} เดือน`,old.length.toLocaleString(),`${kgf(sumKg(old))} kg · กดเพื่อดูรายการ`,'old',dOld)+tile('Rack ที่นับแล้ว',`${cn} / ${rk.size}`,'ภายใน 30 วัน','cnt')})():tile(`เก็บนานเกิน ${+CR.age||0} เดือน`,old.length.toLocaleString(),`${kgf(sumKg(old))} kg`,'old',dOld))
     +tile('ใกล้หมดอายุ / หมดอายุ',exs.length.toLocaleString(),exs.length?`หมดแล้ว ${xd} · ใน ${+CR.expd||0} วัน ${exs.length-xd}`:'ไม่มี','exp',dExp)
-    +tile('ใบเบิกรอเบิก',pj.length,`เบิกออกอยู่ ${out} ถุง`,'pick')
-    +tile('ใบงานเคลียร์รอ',cj.length,cj.length?`${cj.reduce((x,c)=>x+(c.items||[]).filter(i=>!i.st).length,0)} ถุงยังไม่เคลียร์`:'ไม่มีงานค้าง','clr');
+    +(dTodayOn()?'':tile('ใบเบิกรอเบิก',pj.length,`เบิกออกอยู่ ${out} ถุง`,'pick')
+    +tile('ใบงานเคลียร์รอ',cj.length,cj.length?`${cj.reduce((x,c)=>x+(c.items||[]).filter(i=>!i.st).length,0)} ถุงยังไม่เคลียร์`:'ไม่มีงานค้าง','clr'));
+  {const ms=inS.filter(i=>i.miss),nsds=[...new Set(rm.filter(i=>sdsState(i.name)==='none').map(i=>norm(i.name)))],T=[];
+   if(ms.length)T.push(['bad','นับไม่พบ',`${ms.length} ถุง`,`${ms.slice(0,2).map(i=>esc(i.name)).join(', ')}${ms.length>2?' …':''} · ${kgf(sumKg(ms))} kg · ตรวจแล้วกด เจอแล้ว / ตัดยอด`,'cnt']);
+   if(xd)T.push(['bad','หมดอายุแล้ว',`${xd} ถุง`,'ห้ามใช้ ตรวจและเคลียร์ออก','exp']);
+   if(exs.length-xd)T.push(['warn','ใกล้หมดอายุ',`${exs.length-xd} ถุง`,`ภายใน ${+CR.expd||0} วัน · ใช้ก่อน`,'exp']);
+   if(old.length)T.push(['warn',`เก็บนานเกิน ${+CR.age||0} เดือน`,`${old.length} ถุง`,`${kgf(sumKg(old))} kg · ควรใช้ก่อนหรือเคลียร์`,'old']);
+   if(over.length)T.push(['bad','Rack เกินความจุ',`${over.length} ช่อง`,over.slice(0,3).map(esc).join(', ')+' · ย้ายของออก','']);
+   if(nsds.length&&ROLE==='owner')T.push(['warn','RM ยังไม่มี SDS',`${nsds.length} ชนิด`,'อัปโหลดไฟล์ที่หน้า SDS สารเคมี','sds']);
+   if(pj.length)T.push(['info','ใบเบิกรอเบิก',`${pj.length} ใบ`,'ผู้ช่วยคลังกำลังทำ','pick']);
+   if(cj.length)T.push(['info','ใบงานเคลียร์รอ',`${cj.length} ใบ`,'รอผู้ช่วยคลังเคลียร์','clr']);
+   const nAct=T.filter(t=>t[0]!=='info').length,card=t=>{const b=`<span class="tl">${t[1]}</span><b>${t[2]}</b><span class="ts">${t[3]}</span>`;return t[4]?`<button type="button" class="tcard ${t[0]}" data-go="${t[4]}">${b}</button>`:`<div class="tcard ${t[0]}">${b}</div>`};
+   $('#dToday').innerHTML=dTodayOn()?`<div class="today"><h2>${me()?'สวัสดี '+esc(me())+' · ':''}${nAct?`วันนี้ต้องดู ${nAct} เรื่อง`:'วันนี้ไม่มีเรื่องต้องจัดการ'}</h2>${T.length?`<div class="tgrid">${T.slice(0,6).map(card).join('')}</div>`:''}</div>`:''}
   $('#dClear').hidden=!active&&!dSel;
   $('#dInfo').textContent=active?`พบ ${list.length.toLocaleString()} ถุง`:'';
   const tagB=i=>i.loc?`<button type="button" class="tag" data-dr="${esc(norm(i.loc))}" title="ดู Rack นี้">${esc(i.loc)}</button>`:`<span class="mut">${esc(i.lastLoc?'เดิม '+i.lastLoc:'ไม่ระบุ')}</span>`;
@@ -1939,6 +1974,8 @@ $('#v-mine').addEventListener('click',e=>{if(e.target.matches('input'))return;
 
 /* ---------- STAFF: หาของ / ออกใบเบิก ---------- */
 let fCat='',fSel=null,fLim=60;
+const fRecent=()=>{try{return JSON.parse(lsg('whRecent')||'[]').slice(0,6)}catch(e){return[]}};
+const fRemember=v=>{v=String(v||'').trim();if(!v||v.length>40)return;lss('whRecent',JSON.stringify([v,...fRecent().filter(x=>norm(x)!==norm(v))].slice(0,6)))};
 function renderFind(){if(!$('#v-find').classList.contains('on'))return;
   const raw=$('#fQ').value.trim(),pend=pendingIds(),jw=jobWant();let rows=[];
   if(raw){const q=parseQR(raw);let base=S.items.filter(i=>i.status==='ในคลัง'||i.status==='เบิกออก');if(fCat)base=base.filter(i=>i.cat===fCat);
@@ -1948,8 +1985,9 @@ function renderFind(){if(!$('#v-find').classList.contains('on'))return;
   const first=new Set();const fifo=new Set();rows.forEach(i=>{const k=norm(i.name)+'|'+i.cat;if(i.status==='ในคลัง'&&expSt(i)!=='expired'&&!first.has(k)){first.add(k);fifo.add(i.id)}});
   const ok=i=>i.status==='ในคลัง'&&!pend.has(i.id)&&!jw.has(i.id);if(fSel&&!S.items.some(i=>i.id===fSel&&ok(i)))fSel=null;
   $('#fInfo').textContent=raw?`พบ ${rows.length} ถุง · ในคลัง ${kgf(sumKg(rows.filter(i=>i.status==='ในคลัง')))} kg`:'';
+  const rc=fRecent();$('#fRecent').innerHTML=rc.length?`<span class="mut">ค้นล่าสุด:</span>${rc.map(r=>`<button type="button" class="chip" data-frc="${esc(r)}">${esc(r)}</button>`).join('')}`:'';
   $('#fRes').innerHTML=!raw?'<div class="empty">พิมพ์ชื่อ Grade, Lot, สี หรือสแกน QR เพื่อหาว่าของอยู่ Rack ไหน<br>แล้วแตะถุงเพื่อออกใบเบิกให้ผู้ช่วย</div>'
-    :rows.length?rows.slice(0,fLim).map(i=>{const [c,t]=stLabel(i,pend,jw),can=ok(i);return `<button type="button" class="fr${can?'':' dim'}${fSel===i.id?' sel':''}" ${can?`data-fs="${esc(i.id)}"`:'disabled'}><span class="rbox"><small>${i.loc?'RACK':'เดิม'}</small><b>${esc(i.loc||i.lastLoc||'?')}</b></span><span><b style="font-size:16px">${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span>${fifo.has(i.id)?` <span class="st in">${i.exp?'หมดอายุก่อน':'เก่าสุด'} ใช้ก่อน</span>`:''}${expTag(i)}<br><span class="d">${i.lot?'Lot '+esc(i.lot)+' · ':''}${own(i)?esc(own(i))+' · ':''}เข้า ${dmy(i.date)} ${ageTxt(i)}${c==='out'?' · <b style="color:var(--blu)">'+esc(t)+'</b>':''}</span></span><span class="k">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}<span class="mut" style="font-size:12px"> kg</span></span></button>`}).join('')+(rows.length>fLim?`<button type="button" class="lk" id="fMore">แสดงอีก ${rows.length-fLim} ถุง</button>`:'')
+    :rows.length?rows.slice(0,fLim).map(i=>{const [c,t]=stLabel(i,pend,jw),can=ok(i);return `<button type="button" class="fr${can?'':' dim'}${fSel===i.id?' sel':''}" ${can?`data-fs="${esc(i.id)}"`:'disabled'}><span class="rbox"><small>${i.loc?'RACK':'เดิม'}</small><b>${esc(i.loc||i.lastLoc||'?')}</b></span><span><b style="font-size:16px">${esc(i.name)}</b>${i.color?' · '+esc(i.color):''} <span class="mut">${i.cat}</span>${fifo.has(i.id)?` <span class="st in">${i.exp?'หมดอายุก่อน':'เก่าสุด'} ใช้ก่อน</span>`:''}${expTag(i)}${i.cat==='RM'&&sdsHzTxt(i.name)?` <span class="st hzs">${esc(sdsHzTxt(i.name))}</span>`:''}<br><span class="d">${i.lot?'Lot '+esc(i.lot)+' · ':''}${own(i)?esc(own(i))+' · ':''}เข้า ${dmy(i.date)} ${ageTxt(i)}${c==='out'?' · <b style="color:var(--blu)">'+esc(t)+'</b>':''}</span></span><span class="k">${kgf(i.status==='เบิกออก'?(i.outKg??i.kg):i.kg)}<span class="mut" style="font-size:12px"> kg</span></span></button>`}).join('')+(rows.length>fLim?`<button type="button" class="lk" id="fMore">แสดงอีก ${rows.length-fLim} ถุง</button>`:'')
     :'<div class="empty">ไม่พบ RM / FG ที่ตรงกับการค้นหา</div>';
   const i=S.items.find(x=>x.id===fSel);
   if(!$('#fForm').contains(document.activeElement)||!i)$('#fForm').innerHTML=i?`<h2>ออกใบเบิกให้ผู้ช่วย</h2>
@@ -1959,13 +1997,15 @@ function renderFind(){if(!$('#v-find').classList.contains('on'))return;
       <div class="row"><button type="button" class="btn" id="fGo" style="flex:1">ส่งใบเบิกให้ผู้ช่วย</button><button type="button" class="btn sec" id="fX">ยกเลิก</button></div>`
     :'<h2>ออกใบเบิกให้ผู้ช่วย</h2><p class="mut">ค้นหาของ แล้วแตะถุงที่ต้องการ</p>';
   const mineJ=S.jobs.filter(j=>j.by===me()&&(j.state==='รอเบิก'||Date.now()-(j.doneT||j.t||0)<864e5)).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,12);
+  const qAll=S.jobs.filter(j=>j.state==='รอเบิก').sort((a,b)=>(a.t||0)-(b.t||0)),qn=j=>qAll.indexOf(j)+1;
   const nw=mineJ.filter(j=>j.state==='รอเบิก').length,nd=mineJ.filter(j=>j.state==='เบิกแล้ว').length;
-  $('#fMine').innerHTML=`<h2>ใบเบิกที่ฉันส่ง <span class="mut">วันนี้</span></h2><div class="row" style="margin-bottom:8px"><span class="st out">รอเบิก ${nw}</span><span class="st in">เบิกแล้ว ${nd}</span></div>${mineJ.length?mineJ.map(j=>`<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(j.name)}</b> <span class="tag">${esc(j.loc||'?')}</span><br><span class="mut" style="font-size:13px">${kgf(j.kg)} kg · ${esc(j.note||'')} · ${hm(j.t)} · ${j.state==='เบิกแล้ว'?'เบิกแล้วโดย '+esc(j.doneBy||''):esc(j.state)}</span></span>${j.state==='รอเบิก'?`<button type="button" class="btn sec sm" data-fx="${esc(j.id)}">ยกเลิก</button>`:''}</div>`).join(''):'<p class="mut">ยังไม่มี</p>'}`}
+  $('#fMine').innerHTML=`<h2>ใบเบิกที่ฉันส่ง <span class="mut">วันนี้</span></h2><div class="row" style="margin-bottom:8px"><span class="st out">รอเบิก ${nw}</span><span class="st in">เบิกแล้ว ${nd}</span></div>${mineJ.length?mineJ.map(j=>`<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(j.name)}</b> <span class="tag">${esc(j.loc||'?')}</span><br><span class="mut" style="font-size:13px">${kgf(j.kg)} kg · ${esc(j.note||'')} · ${hm(j.t)} · ${j.state==='เบิกแล้ว'?'เบิกแล้วโดย '+esc(j.doneBy||''):esc(j.state)+(qn(j)?' · คิวที่ '+qn(j):'')}</span></span>${j.state==='รอเบิก'?`<button type="button" class="btn sec sm" data-fx="${esc(j.id)}">ยกเลิก</button>`:''}</div>`).join(''):'<p class="mut">ยังไม่มี</p>'}`}
 let fT;$('#fQ').addEventListener('input',()=>{clearTimeout(fT);fT=setTimeout(()=>{fLim=60;renderFind()},150)});
 H.fQ=v=>{$('#fQ').value=v;fLim=60;renderFind();const ok=[...document.querySelectorAll('#fRes [data-fs]')];if(ok.length===1)ok[0].click()};
 $('#fCatS').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;fCat=b.dataset.c;$('#fCatS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFind()});
 $('#v-find').addEventListener('click',async e=>{
-  const r=e.target.closest('[data-fs]');if(r){fSel=r.dataset.fs;renderFind();setTimeout(()=>$('#fKg')?.focus(),30);return}
+  const rc=e.target.closest('[data-frc]');if(rc){$('#fQ').value=rc.dataset.frc;fLim=60;renderFind();$('#fQ').focus();return}
+  const r=e.target.closest('[data-fs]');if(r){fSel=r.dataset.fs;{const it=S.items.find(y=>y.id===fSel),raw=$('#fQ').value.trim();fRemember(parseQR(raw)?it?.name:raw)}renderFind();setTimeout(()=>$('#fKg')?.focus(),30);return}
   if(e.target.closest('#fMore')){fLim+=200;renderFind();return}
   if(e.target.closest('#fX')){fSel=null;renderFind();return}
   const x=e.target.closest('[data-fx]');if(x){const j=S.jobs.find(y=>y.id===x.dataset.fx);if(!j||j.state!=='รอเบิก')return;if(!x.dataset.sure){x.dataset.sure=1;x.textContent='กดอีกครั้ง';return}
@@ -1982,11 +2022,14 @@ let tTab='job',tRack='';
 function renderTask(){const pj=S.jobs.filter(j=>j.state==='รอเบิก'),out=S.items.filter(i=>i.status==='เบิกออก'),cj=(S.clears||[]).filter(c=>c.state==='รอเคลียร์');
   const nC=cj.reduce((a,c)=>a+(c.items||[]).filter(i=>!i.st).length,0);$('#tNb').textContent=pj.length||'';
   if(!$('#v-task').classList.contains('on'))return;
+  {const d0=new Date();d0.setHours(0,0,0,0);const dn=S.logs.filter(l=>l.t>=d0.getTime()&&l.by===me()&&['เบิก','คืน','ใช้หมด','รับเข้า','เคลียร์'].includes(l.act)).length;
+   $('#tSum').innerHTML=[['รอเบิก',pj.length,'job'],['รอเก็บคืน',out.length,'ret'],['รอเคลียร์',nC,'clr'],['ฉันทำวันนี้',dn,'']].map(([t,n,k])=>k?`<button type="button" data-tt="${k}" aria-pressed="${tTab===k}"><b>${n}</b><span>${t}</span></button>`:`<div><b>${n}</b><span>${t}</span></div>`).join('')}
   $('#tTabs').innerHTML=[['job','เบิก',pj.length],['ret','เก็บคืน',out.length],['clr','เคลียร์',nC]].map(([k,t,n])=>`<button type="button" data-tt="${k}" aria-pressed="${tTab===k}">${t} <b class="mono">${n}</b></button>`).join('');
   const rf=tRack?`<div class="msg ok" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px">เฉพาะงานที่ Rack ${esc(tRack)}<button type="button" class="btn sec sm" id="tRx">ดูทั้งหมด</button></div>`:'';
   let h='';
   if(tTab==='job'){const a=pj.filter(j=>!tRack||norm(j.loc)===tRack).sort((x,y)=>natural(x.loc||'~',y.loc||'~')||(x.t-y.t));
-    h=a.length?'<p class="mut" style="margin:0 0 6px">เรียงตาม Rack เพื่อเดินเบิกทีละช่อง</p>'+a.map((j,n)=>`<button type="button" class="tc" data-tj="${esc(j.id)}"><span class="no">${n+1}</span><span><span class="tag">${esc(j.loc||'?')}</span><br><span class="nm">${esc(j.name)}</span>${j.lot?` <span class="d">Lot ${esc(j.lot)}</span>`:''}<br><span class="d">${j.note?'ส่ง '+esc(j.note)+' · ':''}${hm(j.t)} · ${esc(j.by||'')}</span></span><span class="k">${kgf(j.kg)}</span></button>`).join(''):'<div class="empty">ไม่มีใบเบิกรอเบิก</div>'}
+    const hz=j=>sdsHzTxt(j.name)?` <span class="st hzs">${esc(sdsHzTxt(j.name))}</span>`:'';
+    h=a.length?(()=>{const j=a[0];return `<p class="tnx">งานถัดไป</p><div class="tnext"><div class="row" style="justify-content:space-between;align-items:center"><span class="rk">${esc(j.loc||'?')}</span><b class="kg">${kgf(j.kg)} kg</b></div><b class="nm">${esc(j.name)}</b>${j.lot?` <span class="d">Lot ${esc(j.lot)}</span>`:''}${hz(j)}<span class="d">${j.note?'ส่ง '+esc(j.note)+' · ':''}${esc(j.by||'')} · รอ ${Math.max(1,Math.round((Date.now()-(j.t||Date.now()))/60000))} นาที</span><button type="button" class="btn" data-tj="${esc(j.id)}">เริ่มเบิก · สแกนที่ Rack</button></div>`})()+(a.length>1?'<p class="mut" style="margin:14px 0 6px">ต่อจากนี้ เรียงตาม Rack เพื่อเดินเบิกทีละช่อง</p>':'')+a.slice(1).map((j,n)=>`<button type="button" class="tc" data-tj="${esc(j.id)}"><span class="no">${n+2}</span><span><span class="tag">${esc(j.loc||'?')}</span><br><span class="nm">${esc(j.name)}</span>${j.lot?` <span class="d">Lot ${esc(j.lot)}</span>`:''}${hz(j)}<br><span class="d">${j.note?'ส่ง '+esc(j.note)+' · ':''}${hm(j.t)} · ${esc(j.by||'')}</span></span><span class="k">${kgf(j.kg)}</span></button>`).join(''):'<div class="empty">ไม่มีใบเบิกรอเบิก</div>'}
   else if(tTab==='ret'){const a=out.filter(i=>!tRack||norm(i.lastLoc)===tRack).sort((x,y)=>(x.outT||0)-(y.outT||0));
     h=a.length?'<p class="mut" style="margin:0 0 6px">ของที่เบิกออกไป ใช้เหลือแล้วนำกลับเข้าคลัง</p>'+a.map((i,n)=>`<button type="button" class="tc" data-tr="${esc(i.id)}"><span class="no">${n+1}</span><span><span class="nm">${esc(i.name)}</span>${i.lot?` <span class="d">Lot ${esc(i.lot)}</span>`:''}<br><span class="d">จาก ${esc(i.lastLoc||'?')} · ${esc(i.outBy||'')} ${i.outT?hm(i.outT):''}${i.outFor?' · '+esc(i.outFor):''}</span></span><span class="k">${kgf(i.outKg??i.kg)}</span></button>`).join(''):'<div class="empty">ไม่มีของที่ต้องเก็บคืน</div>'}
   else{h=cj.length?cj.map(c=>{const it=c.items||[],dn=it.filter(i=>i.st).length,left=[...new Set(it.filter(i=>!i.st).map(i=>i.loc).filter(Boolean))];
@@ -2042,6 +2085,8 @@ function setRole(r,keepView){ROLE=r;document.body.dataset.role=r;lss('whRole',r)
   if((r==='assistant'||ME?.role!=='admin')&&cMode!=='job'){cMode='job'}
   const first={owner:'mine',staff:'find',assistant:'task'}[r],saved=lsg('whView_'+r),ok=v=>v&&!document.querySelector(`#nav [data-v="${v}"]`)?.hidden;
   if(!keepView)showView(ok(saved)?saved:first)}
+$('#gQ').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const v=e.target.value.trim();if(!v)return;e.target.value='';
+  if(ROLE==='staff'){showView('find');$('#fQ').value=v;fLim=60;renderFind();fRemember(v)}else{showView('dash');H.dQ(v);setTimeout(()=>$('#dRes').scrollIntoView({behavior:'smooth',block:'start'}),60)}});
 $('#nav').addEventListener('click',e=>{if(e.target.closest('#navScan')){showView('task');return document.querySelector('#v-task .tbig')?.click()}const b=e.target.closest('button[data-v]');if(b)showView(b.dataset.v)});
 $('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b)setRole(b.dataset.role)});
 function setMe(u){ME=u;document.body.dataset.me=u.role;who.value=(u.name||u.email.split('@')[0]).trim();$('#meChip').textContent=`${who.value} · ${ROLE_TH[u.role]||u.role}`;$('#meChip').title=u.email||'';
