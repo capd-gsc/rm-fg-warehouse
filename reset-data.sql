@@ -35,5 +35,14 @@ select
 -- ทางที่แนะนำ: ให้ผู้ช่วยกด "เก็บคืน" ในเว็บ (หน้า งาน → รอเก็บคืน) ประวัติจะถูกต้อง
 
 
+-- ===== แบบ 4: ลบประวัติช่วงทดลอง (ตามวันที่ เวลาไทย) =====
+-- 4.1 ดูจำนวนประวัติแต่ละวันก่อน (ไม่ลบอะไร)
+-- select (to_timestamp((data->>'t')::bigint / 1000) at time zone 'Asia/Bangkok')::date as วัน, count(*) as จำนวน
+--   from wh_logs group by 1 order by 1;
+-- 4.2 ลบ: แก้วันที่เริ่ม / วันที่สิ้นสุด (รวมทั้งวัน) แล้วลบ -- หน้า delete
+-- delete from wh_logs
+--  where (to_timestamp((data->>'t')::bigint / 1000) at time zone 'Asia/Bangkok')::date between date '2026-12-01' and date '2026-12-29';
+
+
 -- วิธีใช้: ลบเครื่องหมาย -- หน้าบรรทัด delete หรือ truncate ของแบบที่ต้องการ แล้วกด Run
 -- จากนั้นกด Ctrl+F5 ที่หน้าเว็บ แล้วนำเข้า CSV ใหม่

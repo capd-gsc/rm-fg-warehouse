@@ -60,7 +60,7 @@ label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .btn{font:700 16px "IBM Plex Sans Thai",sans-serif;border:0;border-radius:10px;min-height:48px;padding:10px 18px;cursor:pointer;background:var(--blu);color:#fff}:root[data-theme=dark] .btn:not(.sec){color:#0c1220}
 .btn.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
-.btn.blu{background:var(--blu);color:#fff}
+.btn.blu{background:var(--blu);color:#fff}.btn.danger{background:var(--bad);color:#fff}
 .btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -665,6 +665,11 @@ body:not([data-me=admin]):not([data-role=owner]) .sdsEd{display:none!important}
       <div class="row" style="margin-top:10px"><button type="button" class="btn" id="bkDl">ดาวน์โหลดไฟล์สำรอง</button><button type="button" class="btn sec" id="bkUp">กู้คืนจากไฟล์สำรอง…</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <div id="bkPrev"></div>
     </div>
+    <div class="pan" id="wpPan" style="margin-top:16px">
+      <h2>ล้างใบเบิก / ใบงาน (ช่วงทดลอง)</h2>
+      <p class="mut" style="margin-top:0">ลบใบเบิก คิวรอเบิก SAP และใบงานเคลียร์ที่เลือก · <b>ถุงในคลังและประวัติไม่ถูกลบ</b> · ถุงที่ทดลองเบิกออกยังเป็น "เบิกออก" ให้ผู้ช่วยกดเก็บคืน · ลบแล้วกู้คืนไม่ได้ ดาวน์โหลดไฟล์สำรองด้านบนก่อน</p>
+      <div id="wpBox"></div>
+    </div>
     <details class="pan adm" id="ruleBox" style="margin-top:16px;scroll-margin-top:70px"><summary><b>กติกาพื้นที่และความจุ Rack</b> <span class="mut">(เห็นเฉพาะผู้ดูแลระบบ)</span></summary>
           <div style="margin-top:10px">
           <div class="f">
@@ -1168,7 +1173,17 @@ async function bkBuild(prog=()=>{}){const b={app:'rm-fg-warehouse',v:1,t:Date.no
   return b}
 const BKT={items:'ถุง',jobs:'ใบเบิก',logs:'ประวัติ',clears:'เคลียร์',config:'ตั้งค่า'};const bkCount=b=>BKC.map(c=>`${BKT[c]} ${(b.tables[c]||[]).length}`).join(' · ')+(b.sds?` · SDS ${b.sds.length}`:'');
 const bkLast=()=>(S.config||[]).find(x=>x.id==='backup');
-function bkRender(){const el=$('#bkLast');if(!el)return;const l=bkLast(),old=!l||Date.now()-l.t>BKDAY*864e5;
+function wpRender(){const el=$('#wpBox');if(!el||el.contains(document.activeElement)&&document.activeElement.id==='wpGo')return;const J=S.jobs.filter(j=>!j.sap),Q=S.jobs.filter(j=>j.sap),C=S.clears||[],ck=id=>$('#'+id)?.checked??true;
+  el.innerHTML=`<div class="row" style="gap:16px;flex-wrap:wrap">${[['wpJ','ใบเบิก',J],['wpQ','คิวรอเบิก SAP',Q],['wpC','ใบงานเคลียร์',C]].map(([id,t,a])=>`<label class="ck"><input type="checkbox" id="${id}"${ck(id)?' checked':''}${a.length?'':' disabled'}> <span>${t} <b>${a.length}</b>${a.length?` <span class="mut">(ค้าง ${a.filter(x=>['รอเบิก','รอเบิก SAP','ส่ง SAP แล้ว','รอเคลียร์'].includes(x.state)).length})</span>`:''}</span></label>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn danger" id="wpGo"${J.length+Q.length+C.length?'':' disabled'}>ล้างข้อมูลที่เลือก</button><span class="mut" id="wpMsg"></span></div>`}
+$('#wpBox').addEventListener('click',async e=>{const b=e.target.closest('#wpGo');if(!b)return;if(ME&&ME.role!=='admin'){toast('เฉพาะผู้ดูแลระบบ');return}
+  const ops=[...($('#wpJ').checked?S.jobs.filter(j=>!j.sap).map(j=>({col:'jobs',id:j.id})):[]),...($('#wpQ').checked?S.jobs.filter(j=>j.sap).map(j=>({col:'jobs',id:j.id})):[]),...($('#wpC').checked?(S.clears||[]).map(c=>({col:'clears',id:c.id||c.no})):[])];
+  if(!ops.length){toast('ยังไม่ได้เลือก');return}const l=bkLast(),fresh=l&&Date.now()-l.t<864e5;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`กดอีกครั้งเพื่อลบ ${ops.length} รายการ${fresh?'':' (ยังไม่ได้สำรองวันนี้)'}`;return}
+  b.disabled=true;const nJ=ops.filter(o=>o.col==='jobs').length,nC=ops.length-nJ;let done=0;
+  try{for(let i=0;i<ops.length;i+=5){const part=ops.slice(i,i+5).map(o=>({...o,del:true}));const last=i+5>=ops.length;await tx(last?[...part,L({act:'ล้างข้อมูลทดลอง',name:'ใบเบิก / ใบงาน',lot:'',loc:'',note:`ลบใบเบิก ${nJ} · ใบงานเคลียร์ ${nC}`})]:part);done+=part.length;$('#wpMsg').textContent=`ลบแล้ว ${done}/${ops.length}`}
+    toast(`ล้างแล้ว ${ops.length} รายการ`);renderAll()}catch(err){fail(err);toast(`ลบได้ ${done} จาก ${ops.length} รายการ กดอีกครั้งเพื่อลบที่เหลือ`,5000)}finally{delete b.dataset.sure;b.disabled=false;wpRender()}});
+function bkRender(){wpRender();const el=$('#bkLast');if(!el)return;const l=bkLast(),old=!l||Date.now()-l.t>BKDAY*864e5;
   el.innerHTML=l?`<div class="msg ${old?'bad':'ok'}" style="margin:0">สำรองล่าสุด ${cntDT(l.t)} โดย ${esc(l.by||'')} · ${esc(l.n||'')}${old?` · <b>เกิน ${BKDAY} วันแล้ว ควรสำรองใหม่</b>`:''}</div>`:`<div class="msg bad" style="margin:0"><b>ยังไม่เคยสำรองข้อมูล</b> กดดาวน์โหลดไฟล์สำรองเก็บไว้</div>`;bkBadge()}
 function bkBadge(){const b=$('#bkNb');if(!b)return;const l=bkLast();b.hidden=!(ME?.role==='admin'||!sb)||!!(l&&Date.now()-l.t<=BKDAY*864e5)}
 const bkName=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return `rm-fg-backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`};
